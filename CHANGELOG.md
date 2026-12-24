@@ -2,6 +2,12 @@
 
 Changes in this fork compared with the official [AirBattery](https://github.com/lihaoyun6/AirBattery) releases.
 
+## Unreleased
+
+### Changes
+
+- **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
+
 ## 1.14.4 — 2026-12-24 (pre-release)
 
 ### Fixes
@@ -13,7 +19,6 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Changes
 
-- **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
 - **Your Mac stays at the top of the list** whatever the sort order (menu bar, Dock and widgets). It was sorted like any other device.
 
 ## 1.14.3 — 2026-10-30 (pre-release)
