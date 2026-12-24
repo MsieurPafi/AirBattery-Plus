@@ -4,7 +4,7 @@
         <title>AirBattery Plus</title>
         <item>
             <title>1.14.4</title>
-            <pubDate>Thu, 24 Dec 2026 12:43:32 +0100</pubDate>
+            <pubDate>Thu, 24 Dec 2026 12:59:48 +0100</pubDate>
             <link>https://github.com/MsieurPafi/AirBattery-Plus</link>
             <sparkle:fullReleaseNotesLink>https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
             <sparkle:version>1144</sparkle:version>
@@ -12,10 +12,10 @@
             <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
             <description><![CDATA[<h3>Fixes</h3>
 <ul>
-<li><strong>Third-party Bluetooth devices show their battery again on recent macOS versions</strong>: macOS can write the level with a non-breaking space ("62 %"), which the app couldn't read. Keyboards, mice and headsets of other brands could be missing from the list, and an AirPods part missing from their Bluetooth advertisement had no fallback level.</li>
+<li><strong>Third-party Bluetooth devices show their battery when macOS writes it with a non-breaking space</strong> ("62 %", seen on macOS 27.2.1 in French), which the app couldn't read. Keyboards, mice and headsets of other brands could be missing from the list, and an AirPods part missing from their Bluetooth advertisement had no fallback level.</li>
 <li><strong>An iPhone read over Bluetooth shows its exact model's icon right away</strong> (iPhone Duo, for instance): the model could arrive before the battery level and be lost, leaving the generic iPhone icon until the next read.</li>
 <li><strong>An Apple Watch no longer shows up several times</strong> when two iPhones have the same name (an old iPhone being reset is called "iPhone" again): it appeared under each of them, and twice as many times with a sort order.</li>
-<li><strong>An Apple Vision Pro shows its own icon</strong> instead of the generic Bluetooth one: for a device macOS keeps connected over Bluetooth LE, the app read only the battery, not the model. A model read before the battery level or the vendor is also no longer lost.</li>
+<li><strong>An Apple Vision Pro should show its own icon</strong> instead of the generic Bluetooth one (not yet confirmed on a real device): for a device macOS keeps connected over Bluetooth LE, the app read only the battery, not the model. A model read before the battery level or the vendor is also no longer lost.</li>
 </ul>
 <h3>Changes</h3>
 <ul>
