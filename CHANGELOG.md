@@ -2,7 +2,7 @@
 
 Changes in this fork compared with the official [AirBattery](https://github.com/lihaoyun6/AirBattery) releases.
 
-## Unreleased
+## 1.14.4 — 2026-12-24 (pre-release)
 
 ### New
 
@@ -10,6 +10,7 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Fixes
 
+- **Third-party Bluetooth devices show their battery when macOS writes it with a non-breaking space** ("62 %", seen on macOS 27.2.1 in French), which the app couldn't read. Keyboards, mice and headsets of other brands could be missing from the list, and an AirPods part missing from their Bluetooth advertisement had no fallback level.
 - **An iPhone read over Bluetooth shows its exact model's icon right away** (iPhone Duo, for instance): the model could arrive before the battery level and be lost, leaving the generic iPhone icon until the next read.
 - **An Apple Watch no longer shows up several times** when two iPhones have the same name (an old iPhone being reset is called "iPhone" again): it appeared under each of them, and twice as many times with a sort order.
 - **An Apple Vision Pro shows its own icon** instead of the generic Bluetooth one: for a device macOS keeps connected over Bluetooth LE, the app read only the battery, not the model. A model read before the battery level or the vendor is also no longer lost.
