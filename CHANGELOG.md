@@ -2,11 +2,13 @@
 
 Changes in this fork compared with the official [AirBattery](https://github.com/lihaoyun6/AirBattery) releases.
 
-## 1.14.4 — 2026-12-24 (pre-release)
+## Unreleased
 
 ### New
 
 - **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
+
+## 1.14.4 — 2026-12-24 (pre-release)
 
 ### Fixes
 
