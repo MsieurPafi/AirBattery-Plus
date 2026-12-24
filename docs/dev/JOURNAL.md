@@ -1581,3 +1581,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 **Testé sur appareil réel :** non.
 **Pistes ouvertes :** source qui lit la DualSense ; « comptest timed out after 15 s », 3 fois en 24 h, sans crash.
 **Prochaine étape :** test du DMG par Côme, puis son accord pour publier, puis fusion de l'appcast.
+
+### Suite : tests de la 1.14.4 par Côme, tri, DualSense
+
+- **Testé par Côme :** Mac en tête OK, Watch affichée une seule fois OK. Vision Pro non testé (déchargé). Icône de l'iPhone : pas de retour.
+- **« Aucun tri ne semble fonctionner » : pas de régression trouvée.** Dans la 1.14.4 installée, réglage `sortDevices` changé temporairement par `defaults` puis remis à `levelDesc`, et `data.json` relu : « par défaut », « par nom » et « la plus faible d'abord » donnent Mac, AirPods (61 / 94 %), iPhone (90 %) + Watch (74 %) ; « la plus élevée d'abord » donne Mac, iPhone + Watch, AirPods. Trois tris sur quatre donnent donc le même ordre par coïncidence. Les groupes sont triés par leur niveau **le plus bas** (74 contre 61), comme avant la PR #86. Le menu lui-même n'a pas été regardé : seul le fichier exporté l'a été.
+- **DualSense absente :** voir IDEAS. Échec : un script lisant `IOBluetoothDevice` depuis le shell est arrêté par macOS (TCC, pas d'autorisation Bluetooth).
+- **CI de la PR #87 en échec sans avoir démarré :** « The job was not acquired by Runner of type hosted even after multiple attempts » (aucune machine `xcode-27` attribuée par GitHub). Relancé.

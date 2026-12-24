@@ -8,7 +8,7 @@ Pistes **non engagées**. Rien ici ne s'implémente sans le feu vert de Côme.
 | Batterie PS Vita (plugin taiHEN + provider Mac) | Côme | Repo séparé pour le plugin |
 | Export MQTT / Home Assistant (auto-discovery) | Côme | Broker MQTT dans son homelab. **Fonction phare de la 2.0** (D-032) ; dépend des identifiants stables (#56) |
 | Historique et courbes de décharge (SQLite) | Côme | Utilité mise en doute par Côme le 2026-12-24. Déjà dans le fork MorpheusBattery |
-| Manettes via `GameController` | Côme | DualSense, DualShock 4, Switch Pro. **La DualSense de Côme s'affiche déjà** en Bluetooth (constaté par lui, 2026-12-24) : aucun code propre aux manettes, elle passe par les sources Bluetooth générales, type `Gamepad` (icône prévue dans `getDeviceIcon`). Source exacte à relever manette connectée. `GameController` ne servirait qu'aux manettes absentes de la liste ou à l'état de charge ; `shouldMonitorBackgroundEvents` vaut NO par défaut |
+| Manettes via `GameController` | Côme | DualSense, DualShock 4, Switch Pro. **La DualSense de Côme ne s'affiche pas** (testé avec la 1.14.4 le 2026-12-24 ; il pensait l'avoir vue). `system_profiler` et `ioreg` la voient connectée mais sans batterie, et `bluetoothd` ne consigne pas de niveau. **Prototype concluant** : `GCController.battery` donne 75 %, en décharge, depuis une app sans fenêtre (`.accessory`) avec `shouldMonitorBackgroundEvents = true`. Nouvelle source à décider par Côme (D-031) |
 | Signature + notarisation via GitHub Actions | Côme | Le jour où il y aura un compte payant |
 | Bascule du mode d'énergie + apps énergivores | upstream PR #211 | Hors périmètre a priori |
 | ~~Tri du widget par batterie la plus faible~~ | upstream #188 | Fait en 1.7.2 (réglage « Trier les appareils ») |
