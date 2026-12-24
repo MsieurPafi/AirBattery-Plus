@@ -56,4 +56,20 @@ final class DeviceOrderTests: XCTestCase {
         let speaker = Item(hasBattery: false, deviceID: "speaker", deviceName: "A speaker", batteryLevel: 0)
         XCTAssertEqual(DeviceOrder.sorted([speaker, mouse], order: "levelAsc", thisMac: nil), [mouse, speaker])
     }
+
+    func testNestedRows() {
+        let list = [
+            Item(deviceID: DeviceOrder.macID, deviceName: "Mac", batteryLevel: 100),
+            Item(deviceID: "m", deviceName: "Mouse", batteryLevel: 50, parentName: "Mac"),
+            Item(deviceID: "c", deviceName: "Case", batteryLevel: 58),
+            Item(deviceID: "l", deviceName: "Left", batteryLevel: 94, parentName: "Case"),
+            Item(deviceID: "r", deviceName: "Right", batteryLevel: 71, parentName: "Case"),
+            Item(deviceID: "p", deviceName: "iPhone", batteryLevel: 90),
+            Item(deviceID: "w", deviceName: "Watch", batteryLevel: 74, parentName: "iPhone"),
+            Item(deviceID: "o", deviceName: "Other earbuds", batteryLevel: 40, parentName: "Missing case"),
+        ]
+        XCTAssertEqual(list.indices.map { DeviceOrder.isNested($0, in: list) },
+                       [false, false, false, true, true, false, true, false])
+        XCTAssertFalse(DeviceOrder.isNested(list.count, in: list))
+    }
 }
