@@ -1594,3 +1594,13 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Vision Pro testé par Côme** avec la 1.14.4 (macOS 27.2.1) : sa propre icône s'affiche (capture, 6 %). Notes de version remises à l'affirmative, `appcast.xml` régénéré, DMG inchangé.
 - **Tri confirmé par Côme** (AirPods groupés avec leur boîtier). Affichage en retrait des appareils liés : maquette validée, PR #89, pour la version suivante.
 - **CI bloqué par GitHub** : jobs `xcode-27` abandonnés après 15 min sans machine, aucune étape exécutée. Pénurie de machines macOS (actions/runner-images, issue 15291). À relancer en espaçant les essais.
+
+## 2026-12-24 (suite) — Assistant de démarrage qui rouvre l'app, icône perdue avec Thaw
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `89108b3`. Côme teste la copie de `build/test-manette` (PR #90). Branche `fix/login-helper-exit`.
+
+- **« Je n'arrive pas à quitter l'ancienne » :** l'app installée s'était fermée normalement ; c'était déjà la copie de test (même icône, même numéro). Fermetures forcées depuis le Moniteur d'activité : `AirBatteryHelper` tué aussi, relancé par launchd (`launchctl print gui/501/io.github.msieurpafi.AirBatteryHelper` : `semaphores = { successful exit => 0 }`), et il rouvre l'app s'il ne la voit pas. Correctif : l'assistant se termine une fois l'app ouverte (sortie normale, donc pas de relance), sauf sur macOS 12.
+- **Icône absente de la barre des menus :** Thaw. Journal : « relaunched under a live restriction and has no menu bar item after 4.0 seconds; rebuilding the restriction to adopt it » (19:55:26), puis après une nouvelle relance « still stranded, but an adoption rebuild ran recently; deferring » (19:55:37), sans autre tentative vue. Pas un bogue de l'app ; relancer Thaw proposé à Côme, non vérifié.
+- **À retenir :** une copie de test doit être reconnaissable (numéro ou nom différent), et l'élément d'ouverture peut pointer vers elle : la supprimer après le test.
+
+**Testé :** 40 tests, `ci-checks.sh`, build Debug ; assistant lancé seul avec l'app déjà ouverte : il se ferme sans rien ouvrir. **Non testé :** ouverture de l'app à l'ouverture de session (redémarrage, par Côme), macOS 12.

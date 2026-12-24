@@ -8,7 +8,7 @@ Carte du code, à enrichir au fil des sessions. Point de départ : relevé du 19
 | --- | --- | --- | --- |
 | AirBattery | `AirBattery/` | App principale (SwiftUI + AppKit) | non |
 | widget | `widget/` | Extension WidgetKit (3 tailles) | oui |
-| AirBatteryHelper | `AirBatteryHelper/` | Lancement au login : inscrit par `LoginItem` (`AirBatteryApp.swift`), via `SMAppService.loginItem` sur macOS 13+ et `SMLoginItemSetEnabled` sur macOS 12 | |
+| AirBatteryHelper | `AirBatteryHelper/` | Lancement au login : inscrit par `LoginItem` (`AirBatteryApp.swift`), via `SMAppService.loginItem` sur macOS 13+ et `SMLoginItemSetEnabled` sur macOS 12 ; se termine une fois l'app ouverte (macOS 13+ ; sur macOS 12 il reste actif, `LoginItem.isEnabled` s'y fie) | |
 | abt | `abt/` | CLI, produit `abtp` (D-017) | |
 
 Réglages : `MACOSX_DEPLOYMENT_TARGET = 12.0` (D-007), `SWIFT_VERSION = 5.0`, hardened runtime. Dépendances SPM : Sparkle 2.6.2 (D-026), MultipeerKit 0.4.0, swift-argument-parser 1.5.0.
