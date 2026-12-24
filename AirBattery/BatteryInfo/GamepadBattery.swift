@@ -13,16 +13,28 @@ import GameController
 /// Main thread only, like GCController.
 final class GamepadBattery {
     static let shared = GamepadBattery()
-    static let idPrefix = "gamepad:"
     @AppStorage("readBTDevice") var readBTDevice = true
+
+    private let refreshQueue = DispatchQueue(label: "\(AppIdentifiers.app).gamepad")
+    /// Last update this source wrote for each device ID: a record with another date comes from
+    /// another source.
+    private var written: [String: Double] = [:]
+    /// Bluetooth identity last found for each controller name, kept while the controller is
+    /// plugged in with USB: macOS then no longer lists it as a Bluetooth device.
+    private var known: [String: GamepadIdentity] = [:]
 
     /// GCController.shouldMonitorBackgroundEvents stays off (its default): the battery is still
     /// reported, and the app doesn't receive the buttons pressed in games.
     func startScan() {
         Log.bluetooth.notice("Start watching game controllers")
         NotificationCenter.default.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] _ in
-            // The battery may come a moment after the controller itself
-            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self?.read() }
+            // The battery may come a moment after the controller itself, and the Bluetooth report
+            // must list the controller to give its address.
+            self?.refreshQueue.asyncAfter(deadline: .now() + 2) {
+                guard let self = self, self.readBTDevice else { return }
+                SPBluetoothDataModel.shared.refreshData(completion: { _ in })
+                DispatchQueue.main.async { self.read() }
+            }
         }
         read()
     }
@@ -30,19 +42,35 @@ final class GamepadBattery {
     func read() {
         guard readBTDevice else { return }
         let controllers = GCController.controllers()
-        let names = GamepadReading.uniqueNames(controllers.map { $0.vendorName ?? $0.productCategory })
-        let now = Date().timeIntervalSince1970
-        // Controllers another source already reads (Bluetooth LE, for instance): leave them alone,
-        // or the two sources would take turns on the same record.
-        let others = AirBatteryModel.Devices.filter {
-            $0.deviceType == "Gamepad" && !$0.deviceID.hasPrefix(Self.idPrefix) && now - $0.lastUpdate < 600
+        guard !controllers.isEmpty else { return }
+        let names = controllers.map { $0.vendorName ?? $0.productCategory }
+        let bluetooth = SPBluetoothDataModel.shared.connectedDevices.compactMap { device -> GamepadIdentity.BluetoothDevice? in
+            guard let address = device.info["device_address"] as? String else { return nil }
+            return (device.name, address, device.info["device_minorType"] as? String == "Gamepad")
         }
-        for (controller, name) in zip(controllers, names) {
+        let identities = GamepadIdentity.resolve(names, bluetooth: bluetooth, known: known)
+        let now = Date().timeIntervalSince1970
+
+        for (index, controller) in controllers.enumerated() {
+            let identity = identities[index]
+            if identity.isBluetooth {
+                known[names[index]] = identity
+                // Read before its address was known: one record only
+                AirBatteryModel.removeDevice(id: GamepadIdentity.fallbackID(names[index]))
+            }
             guard let battery = controller.battery,
                   let reading = GamepadReading(level: battery.batteryLevel, state: battery.batteryState.rawValue) else { continue }
-            if others.contains(where: { DeviceIdentity.sameName($0.deviceName, name) }) || (controllers.count == 1 && !others.isEmpty) { continue }
-            AirBatteryModel.updateDevice(Device(deviceID: Self.idPrefix + name, deviceType: "Gamepad", deviceName: name, deviceModel: controller.productCategory, batteryLevel: reading.level, isCharging: reading.isCharging ? 1 : 0, lastUpdate: now))
-            Log.bluetooth.debug("Read a game controller: \(reading.level)%, charging: \(reading.isCharging)")
+            // Another source reads this controller (Bluetooth LE, for instance): leave its record
+            // alone, or the two sources would take turns on it.
+            let records = AirBatteryModel.Devices
+            if let match = DeviceIdentity.matchIndex(id: identity.id, name: identity.name, in: records.map { ($0.deviceID, $0.deviceName) }) {
+                let record = records[match]
+                if written[record.deviceID] != record.lastUpdate && now - record.lastUpdate < 600
+                    && !identity.isOtherController(than: record.deviceID) { continue }
+            }
+            AirBatteryModel.updateDevice(Device(deviceID: identity.id, deviceType: "Gamepad", deviceName: identity.name, deviceModel: controller.productCategory, batteryLevel: reading.level, isCharging: reading.charging, lastUpdate: now))
+            written[identity.id] = now
+            Log.bluetooth.debug("Read a game controller: \(reading.level)%, charging: \(reading.charging), Bluetooth address found: \(identity.isBluetooth)")
         }
     }
 }
