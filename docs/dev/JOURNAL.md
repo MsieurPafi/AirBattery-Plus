@@ -1565,3 +1565,32 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 - `BLEBattery` : les périphériques que macOS garde connectés lisent aussi le service `180A` (`connectedPeripheralServices`, à la connexion et quand le niveau n'est pas en cache). Modèle gardé par nom (`bleDevicesModel`) ; `applyReportedModel` donne le type du modèle Apple une fois le fabricant et le modèle connus et l'appareil listé, appelé après `2A24`, `2A29` et chaque lecture de niveau (même course que l'iPhone, PR #82). Les autres fabricants ne passent plus par là : l'ancien chemin `2A24` leur redonnait `getType`, qui ne pouvait que les ramener au type générique ; `2A19` rafraîchit déjà un type générique.
 - Build Debug et `scripts/ci-checks.sh` OK, copie de build désenregistrée. **Non testé avec le Vision Pro** : la valeur de `2A24` (« RealityDevice… » attendu) et celle de `2A29` (« Apple Inc. » attendu) ne sont pas vérifiées. Un Vision Pro déjà connecté garde les services en cache jusqu'au relancement de l'app.
+
+## 2026-12-24 — État des lieux, espace insécable dans les pourcentages, 1.14.4 préparée
+
+**Contexte :** macOS **27.2.1 (26B131)**, **Xcode 27.3 (27C47)**, 1.14.3 installée et lancée depuis 37 jours, aucun rapport de crash. `main` @ `a213298`. Branches `fix/battery-percent-nbsp` (PR #87) et `release/1.14.4`.
+
+**Fait :**
+- **Bogue trouvé** (piste : PR upstream #221) : `system_profiler SPBluetoothDataType -json` écrit les niveaux avec une espace insécable (`62` `c2 a0` `%`, vérifié avec `xxd` sur les AirPods de Côme). `MagicBattery.getOtherBTBattery()` et `BLEBattery.getLevel()` ne retiraient que l'espace simple : `Int("62\u{a0}")` → `nil`, appareil ignoré. Effet de la version de macOS ou de la langue du système : **non tranché**. Correctif : `BatteryParsing.percentage`, 2 tests (40 au total).
+- **Release 1.14.4 préparée** (1144), avec #82 et #86 : DMG `AirBattery-Plus-1.14.4.dmg`, `hdiutil verify` OK, SHA-256 `46fb3484ae85d46f79402e41614404553c9809930ef62023d9da4d157aa68d09`. App et widget 1144, flux et clé du fork, `NSBonjourServices`, `codesign --verify --deep --strict` OK, exigence de signature de la 1.14.3 installée satisfaite, pas de mode démo. `appcast.xml` : 1.14.4 ajoutée (signature identique à `sign_update`). Copies de build désenregistrées, `build/DerivedData-release` supprimé. Première version construite avec Xcode 27.3.
+- **Veille :** fork MorpheusBattery (créé le 2026-12-01, notarisé, macOS 15 minimum : historique, Raccourcis/Siri, récepteurs Logitech). PR upstream #227 : lit `CBPowerSource`, avec une souris Xiaomi que les autres sources manquent (à relier à l'issue #84).
+
+**Échecs :** premier jet des tests dans un nouveau fichier `BatteryParsingTests.swift` → « invalid redeclaration of 'BatteryParsingTests' » (la classe existe dans `DeviceIdentityTests.swift`) ; tests ajoutés à cette classe.
+**Contournements :** aucun.
+**Décisions :** D-032.
+**Testé sur appareil réel :** non.
+**Pistes ouvertes :** source qui lit la DualSense ; « comptest timed out after 15 s », 3 fois en 24 h, sans crash.
+**Prochaine étape :** test du DMG par Côme, puis son accord pour publier, puis fusion de l'appcast.
+
+### Suite : tests de la 1.14.4 par Côme, tri, DualSense
+
+- **Testé par Côme :** Mac en tête OK, Watch affichée une seule fois OK. Vision Pro non testé (déchargé). Icône de l'iPhone : pas de retour.
+- **« Aucun tri ne semble fonctionner » : pas de régression trouvée.** Dans la 1.14.4 installée, réglage `sortDevices` changé temporairement par `defaults` puis remis à `levelDesc`, et `data.json` relu : « par défaut », « par nom » et « la plus faible d'abord » donnent Mac, AirPods (61 / 94 %), iPhone (90 %) + Watch (74 %) ; « la plus élevée d'abord » donne Mac, iPhone + Watch, AirPods. Trois tris sur quatre donnent donc le même ordre par coïncidence. Les groupes sont triés par leur niveau **le plus bas** (74 contre 61), comme avant la PR #86. Le menu lui-même n'a pas été regardé : seul le fichier exporté l'a été.
+- **DualSense absente :** voir IDEAS. Échec : un script lisant `IOBluetoothDevice` depuis le shell est arrêté par macOS (TCC, pas d'autorisation Bluetooth).
+- **CI de la PR #87 en échec sans avoir démarré :** « The job was not acquired by Runner of type hosted even after multiple attempts » (aucune machine `xcode-27` attribuée par GitHub). Relancé.
+
+### Suite : Vision Pro, tri, CI
+
+- **Vision Pro testé par Côme** avec la 1.14.4 (macOS 27.2.1) : sa propre icône s'affiche (capture, 6 %). Notes de version remises à l'affirmative, `appcast.xml` régénéré, DMG inchangé.
+- **Tri confirmé par Côme** (AirPods groupés avec leur boîtier). Affichage en retrait des appareils liés : maquette validée, PR #89, pour la version suivante.
+- **CI bloqué par GitHub** : jobs `xcode-27` abandonnés après 15 min sans machine, aucune étape exécutée. Pénurie de machines macOS (actions/runner-images, issue 15291). À relancer en espaçant les essais.

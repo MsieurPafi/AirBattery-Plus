@@ -66,6 +66,23 @@ final class DeviceIdentityTests: XCTestCase {
 }
 
 final class BatteryParsingTests: XCTestCase {
+    func testPercentageFormats() {
+        XCTAssertEqual(BatteryParsing.percentage("62%"), 62)
+        XCTAssertEqual(BatteryParsing.percentage("62 %"), 62)
+        XCTAssertEqual(BatteryParsing.percentage("62\u{a0}%"), 62) // macOS 27.2.1
+        XCTAssertEqual(BatteryParsing.percentage("62\u{202f}%"), 62)
+        XCTAssertEqual(BatteryParsing.percentage("%\u{a0}62"), 62)
+        XCTAssertEqual(BatteryParsing.percentage("0%"), 0)
+        XCTAssertEqual(BatteryParsing.percentage("100\u{a0}%"), 100)
+    }
+
+    func testPercentageRejectsAnythingElse() {
+        XCTAssertNil(BatteryParsing.percentage(""))
+        XCTAssertNil(BatteryParsing.percentage("%"))
+        XCTAssertNil(BatteryParsing.percentage("101%"))
+        XCTAssertNil(BatteryParsing.percentage("99999999999999999999%"))
+    }
+
     func testIdeviceinfoOutput() {
         let output = ["BatteryCurrentCapacity: 85", "BatteryIsCharging: true", "ExternalChargeCapable: true"]
         let result = BatteryParsing.ideviceBattery(output)

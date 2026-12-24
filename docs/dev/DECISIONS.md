@@ -316,3 +316,15 @@ Journal des décisions du fork (ADR léger). On ajoute, on n'efface pas : une d�
 **Pourquoi :** stabiliser et rendre fiable l'existant avant d'élargir le périmètre ; garder une frontière claire entre « l'app d'origine, réparée » et « AirBattery Plus ».
 **Conséquences :** une piste qui ajoute une fonction (nouvelle source comme `CBPowerSource`, santé de la batterie du Mac…) reste dans IDEAS ou dans une issue jusqu'à la 2.0, sauf si elle corrige un manque constaté. Les critères de passage à la 2.0 (sortie des pre-releases) restent à définir avec Côme.
 **Validée par Côme :** oui (2026-10-30)
+
+## D-032 — Critères de sortie des pre-releases et contenu de la 2.0   (2026-12-24, statut : acceptée ; complète D-031)
+**Contexte :** D-031 laissait les critères de passage à la 2.0 à définir. État des lieux fait avec Côme le 2026-12-24.
+**Décision (Côme) :** on quitte les pre-releases quand ces quatre conditions sont réunies :
+- 15 jours sans crash (Claude proposait un mois) ;
+- identifiants stables pour les appareils (issue #56) ;
+- site GitHub Pages en ligne ;
+- question du compte Apple Developer tranchée. Côme est d'accord pour le payer (99 $ par an), quand son salaire sera arrivé ; **pas encore souscrit**, D-003 reste donc valable d'ici là.
+
+Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut être pas mal »). L'historique est mis en doute par Côme (utilité).
+**Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
+**Validée par Côme :** oui (2026-12-24)

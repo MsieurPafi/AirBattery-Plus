@@ -729,7 +729,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
     func getLevel(_ name: String, _ side: String) -> UInt8 {
         guard let device = SPBluetoothDataModel.shared.connectedDevices.first(where: { $0.name == name }),
               let level = device.info["device_batteryLevel" + side] as? String else { return 255 }
-        return UInt8(level.replacingOccurrences(of: "%", with: "")) ?? 255
+        return BatteryParsing.percentage(level).map { UInt8($0) } ?? 255
     }
     
     /// Services read on a device macOS keeps connected: battery, and Device Information for its
