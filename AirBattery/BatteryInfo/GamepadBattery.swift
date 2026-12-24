@@ -22,17 +22,25 @@ final class GamepadBattery {
     /// Bluetooth identity last found for each controller name, kept while the controller is
     /// plugged in with USB: macOS then no longer lists it as a Bluetooth device.
     private var known: [String: GamepadIdentity] = [:]
+    /// Last system_profiler run started by a connection, for each controller name.
+    private var lastRefresh: [String: Date] = [:]
 
     /// GCController.shouldMonitorBackgroundEvents stays off (its default): the battery is still
     /// reported, and the app doesn't receive the buttons pressed in games.
     func startScan() {
         Log.bluetooth.notice("Start watching game controllers")
-        NotificationCenter.default.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] _ in
+        NotificationCenter.default.addObserver(forName: .GCControllerDidConnect, object: nil, queue: .main) { [weak self] notification in
             // The battery may come a moment after the controller itself, and the Bluetooth report
             // must list the controller to give its address.
-            self?.refreshQueue.asyncAfter(deadline: .now() + 2) {
-                guard let self = self, self.readBTDevice else { return }
-                SPBluetoothDataModel.shared.refreshData(completion: { _ in })
+            guard let self = self, self.readBTDevice else { return }
+            // A controller reconnecting in a loop must not run system_profiler each time: at most
+            // once per controller and per minute, like deviceIsConnected.
+            let controller = notification.object as? GCController
+            let name = controller?.vendorName ?? controller?.productCategory ?? ""
+            let refresh = self.lastRefresh[name].map { Date().timeIntervalSince($0) >= 60 } ?? true
+            if refresh { self.lastRefresh[name] = Date() }
+            self.refreshQueue.asyncAfter(deadline: .now() + 2) {
+                if refresh { SPBluetoothDataModel.shared.refreshData(completion: { _ in }) }
                 DispatchQueue.main.async { self.read() }
             }
         }

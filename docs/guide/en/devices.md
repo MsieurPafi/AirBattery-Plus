@@ -47,7 +47,7 @@ If one of yours is missing:
 
 ## Game controllers
 
-A controller connected to the Mac (tested with a PlayStation 5 DualSense) shows up with its battery, when macOS reports it to apps. It's part of **Discover BT and BLE devices**. The level may move in steps: some controllers only report it roughly.
+A controller connected to the Mac (tested with a PlayStation 5 DualSense) shows up with its battery, when macOS reports it to apps. It's part of **Discover BT and BLE devices**. The level may move in steps: some controllers only report it roughly. Two identical controllers show as "Name" and "Name 2", and may swap when they reconnect.
 
 ## Other Macs
 

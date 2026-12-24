@@ -47,7 +47,7 @@ Si l'un des vôtres manque :
 
 ## Manettes de jeu
 
-Une manette connectée au Mac (testé avec une DualSense de PlayStation 5) apparaît avec sa batterie, si macOS la communique aux apps. Cela fait partie de **Rechercher les appareils BT et BLE**. Le niveau peut avancer par paliers : certaines manettes ne le donnent qu'approximativement.
+Une manette connectée au Mac (testé avec une DualSense de PlayStation 5) apparaît avec sa batterie, si macOS la communique aux apps. Cela fait partie de **Rechercher les appareils BT et BLE**. Le niveau peut avancer par paliers : certaines manettes ne le donnent qu'approximativement. Deux manettes identiques apparaissent comme « Nom » et « Nom 2 », et peuvent s'échanger à la reconnexion.
 
 ## Autres Mac
 
