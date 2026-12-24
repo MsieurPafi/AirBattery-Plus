@@ -21,7 +21,10 @@ class HelperAppDelegate: NSObject, NSApplicationDelegate {
             for _ in 1...4 {
                 path = path.deletingLastPathComponent()
             }
-            NSWorkspace.shared.openApplication(at: path, configuration: NSWorkspace.OpenConfiguration(), completionHandler: { _, _ in
+            NSWorkspace.shared.openApplication(at: path, configuration: NSWorkspace.OpenConfiguration(), completionHandler: { _, error in
+                if let error = error {
+                    Log.app.error("Couldn't open the app from the login helper: \(error.localizedDescription, privacy: .public)")
+                }
                 DispatchQueue.main.async { self.quit() }
             })
         }
