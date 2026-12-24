@@ -1603,3 +1603,8 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Vérifié :** 44 tests, `ci-checks.sh`, build Debug ; DualSense lue à 75 % dans une copie de test signée, adresse trouvée. **Non vérifié :** charge en USB, extinction automatique, autres manettes, macOS 12.
 
 **Prochaine étape :** CI des PR #89 et #90, l'une après l'autre ; test de la manette par Côme.
+
+### Suite : test de la DualSense par Côme
+
+- **Testé par Côme** (copie de test, `fa3baeb`) : manette dans la liste et le widget à 75 %, une seule fois ; éclair en moins d'une minute en USB ; extinction automatique normale une fois débranchée.
+- **Défaut :** débranchée et éteinte, elle restait « en charge » (8 min au moins). Journal : déconnexion reçue par GameController à 20:03:34, que l'app ne traitait pas. Correctif : à la déconnexion, l'éclair disparaît ; le dernier niveau reste, comme pour les autres appareils (« ⚠︎ » après 10 min, retrait après « Remove Offline Device », 20 min par défaut).

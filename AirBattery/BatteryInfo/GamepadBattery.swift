@@ -44,7 +44,29 @@ final class GamepadBattery {
                 DispatchQueue.main.async { self.read() }
             }
         }
+        NotificationCenter.default.addObserver(forName: .GCControllerDidDisconnect, object: nil, queue: .main) { [weak self] notification in
+            guard let controller = notification.object as? GCController else { return }
+            self?.disconnected(controller)
+        }
         read()
+    }
+
+    /// Like the other Bluetooth devices, a disconnected controller keeps its last level until the
+    /// "Remove Offline Device" delay; but it is no longer charging (a DualSense unplugged from USB
+    /// turns off, and kept its bolt).
+    private func disconnected(_ controller: GCController) {
+        let name = controller.vendorName ?? controller.productCategory
+        // Still there another way (Bluetooth and USB), or an identical controller
+        if GCController.controllers().contains(where: { $0 !== controller && ($0.vendorName ?? $0.productCategory) == name }) {
+            read()
+            return
+        }
+        let id = known[name]?.id ?? GamepadIdentity.fallbackID(name)
+        guard var device = AirBatteryModel.Devices.first(where: { $0.deviceID == id }),
+              device.isCharging != 0, written[id] == device.lastUpdate else { return }
+        device.isCharging = 0
+        AirBatteryModel.updateDevice(device)
+        Log.bluetooth.debug("Game controller disconnected: no longer charging")
     }
 
     func read() {
