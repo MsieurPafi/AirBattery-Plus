@@ -23,4 +23,17 @@ enum BatteryParsing {
         let pluggedIn = value("ExternalConnected").flatMap { Bool($0) } ?? false
         return (min(100, max(0, level)), charging, charging ? 1 : (pluggedIn ? 5 : 0))
     }
+
+    /// Level from a percentage written by `system_profiler`: "62%", "62 %", or "62\u{a0}%" with
+    /// a non-breaking space (seen on macOS 27.2.1). Reads the first run of digits, whatever
+    /// surrounds it. Nil if there is none, or if it's not between 0 and 100.
+    static func percentage(_ text: String) -> Int? {
+        let digits = text.drop(while: { $0.wholeNumberValue == nil })
+            .prefix(while: { $0.wholeNumberValue != nil })
+            .prefix(4)
+            .compactMap(\.wholeNumberValue)
+        guard !digits.isEmpty else { return nil }
+        let level = digits.reduce(0) { $0 * 10 + $1 }
+        return level <= 100 ? level : nil
+    }
 }

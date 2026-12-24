@@ -227,7 +227,7 @@ class MagicBattery {
                   let id = device.info["device_address"] as? String,
                   let type = device.info["device_minorType"] as? String,
                   (device.info["device_vendorID"] as? String) != "0x004C",
-                  let batLevel = Int(level.replacingOccurrences(of: " ", with: "").replacingOccurrences(of: "%", with: "")) else { continue }
+                  let batLevel = BatteryParsing.percentage(level) else { continue }
             AirBatteryModel.updateDevice(Device(deviceID: id, deviceType: type, deviceName: device.name, batteryLevel: batLevel, isCharging: 0, lastUpdate: Date().timeIntervalSince1970))
         }
     }
