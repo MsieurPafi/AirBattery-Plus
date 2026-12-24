@@ -45,6 +45,10 @@ Si l'un des vôtres manque :
 - **Rechercher plus d'appareils BT** lit davantage d'appareils Bluetooth d'autres marques. Leur batterie se met à jour quand ils se reconnectent au Mac ou quand le Mac sort de veille.
 - **Rechercher plus d'appareils BLE** essaie de lire la batterie de n'importe quel appareil Bluetooth basse consommation à proximité (par exemple une souris Logitech MX). C'est une fonction en bêta. Si un appareil qui n'est pas à vous demande un jumelage, masquez-le (voir [Utiliser l'app](using-the-app.md#masquer-un-appareil)).
 
+## Manettes de jeu
+
+Une manette connectée au Mac (testé avec une DualSense de PlayStation 5) apparaît avec sa batterie, si macOS la communique aux apps. Cela fait partie de **Rechercher les appareils BT et BLE**. Le niveau peut avancer par paliers : certaines manettes ne le donnent qu'approximativement.
+
 ## Autres Mac
 
 Avec [Nearcast](nearcast.md), la batterie de vos autres Mac, et celle de leurs propres appareils, apparaît aussi.

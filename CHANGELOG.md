@@ -4,6 +4,10 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ## Unreleased
 
+### New
+
+- **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
+
 ### Fixes
 
 - **An iPhone read over Bluetooth shows its exact model's icon right away** (iPhone Duo, for instance): the model could arrive before the battery level and be lost, leaving the generic iPhone icon until the next read.
