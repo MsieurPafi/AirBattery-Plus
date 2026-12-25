@@ -42,6 +42,17 @@ enum DeviceOrder {
         return order.map { list[$0] }
     }
 
+    /// Whether the device at `index` is shown indented under its parent: its parent, or another
+    /// child of it, must be the row just above. A child whose parent isn't listed (earbuds
+    /// without their case) is a normal row, and so is a peripheral that has a Mac as parent.
+    static func isNested<D: ListedDevice>(_ index: Int, in list: [D]) -> Bool {
+        guard list.indices.contains(index), list[index].parentName != "" else { return false }
+        let parent = list[index].parentName
+        var above = index - 1
+        while above >= 0, list[above].deviceName != parent, list[above].parentName == parent { above -= 1 }
+        return above >= 0 && list[above].deviceName == parent && list[above].deviceID != macID
+    }
+
     /// The list sorted by `order` ("default", "name", "levelAsc" or "levelDesc"). Groups are
     /// sorted as a whole: a device with its children. A group's level is its lowest one; groups
     /// without a battery go last. This Mac stays first, whatever the order: "default" keeps the
