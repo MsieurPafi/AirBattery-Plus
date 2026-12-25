@@ -1594,3 +1594,17 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Vision Pro testé par Côme** avec la 1.14.4 (macOS 27.2.1) : sa propre icône s'affiche (capture, 6 %). Notes de version remises à l'affirmative, `appcast.xml` régénéré, DMG inchangé.
 - **Tri confirmé par Côme** (AirPods groupés avec leur boîtier). Affichage en retrait des appareils liés : maquette validée, PR #89, pour la version suivante.
 - **CI bloqué par GitHub** : jobs `xcode-27` abandonnés après 15 min sans machine, aucune étape exécutée. Pénurie de machines macOS (actions/runner-images, issue 15291). À relancer en espaçant les essais.
+
+### Suite : 1.14.4 publiée, batterie des manettes
+
+- **1.14.4 publiée** : pre-release `v1.14.4` (tag sur `1eb368c`), DMG testé par Côme, SHA-256 du fichier téléchargé identique (`46fb3484…`), même `CDHash` que l'app installée. PR #88 fusionnée (`main` @ `89108b3`) avec un CI vert ; elle contenait les commits de la #87, dont le CI n'a jamais obtenu de machine. Flux vérifié sur `main`.
+- **Batterie des manettes** (`feat/game-controllers`, PR #90) : `GamepadBattery.swift`, règles pures dans `Shared/Core/GamepadReading.swift`. Mesure (programme séparé, 20 s, DualSense connectée) : la batterie est lue avec `shouldMonitorBackgroundEvents` à vrai comme à faux, 0,002 s de CPU dans les deux cas ; laissé à faux. Corrige la note précédente, qui le croyait nécessaire.
+- **Doublons** (revue) : l'adresse Bluetooth, trouvée dans `system_profiler`, sert d'identifiant commun avec les autres sources ; `system_profiler` lancé au plus une fois par minute et par manette à la connexion.
+- **Vérifié :** 44 tests, `ci-checks.sh`, build Debug ; DualSense lue à 75 % dans une copie de test signée, adresse trouvée. **Non vérifié :** charge en USB, extinction automatique, autres manettes, macOS 12.
+
+**Prochaine étape :** CI des PR #89 et #90, l'une après l'autre ; test de la manette par Côme.
+
+### Suite : test de la DualSense par Côme
+
+- **Testé par Côme** (copie de test, `fa3baeb`) : manette dans la liste et le widget à 75 %, une seule fois ; éclair en moins d'une minute en USB ; extinction automatique normale une fois débranchée.
+- **Défaut :** débranchée et éteinte, elle restait « en charge » (8 min au moins). Journal : déconnexion reçue par GameController à 20:03:34, que l'app ne traitait pas. Correctif : à la déconnexion, l'éclair disparaît ; le dernier niveau reste, comme pour les autres appareils (« ⚠︎ » après 10 min, retrait après « Remove Offline Device », 20 min par défaut).

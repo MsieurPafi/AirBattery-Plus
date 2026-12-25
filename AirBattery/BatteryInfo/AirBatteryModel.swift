@@ -78,6 +78,11 @@ class AirBatteryModel {
         }
     }
 
+    static func removeDevice(id: String) {
+        devicesLock.lock(); defer { devicesLock.unlock() }
+        _devices.removeAll { $0.deviceID == id }
+    }
+
     static func hideDevice(_ name: String) {
         devicesLock.lock(); defer { devicesLock.unlock() }
         for index in _devices.indices {

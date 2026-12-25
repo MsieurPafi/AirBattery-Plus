@@ -4,6 +4,10 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ## Unreleased
 
+### New
+
+- **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
+
 ### Changes
 
 - **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
