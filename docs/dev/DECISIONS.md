@@ -328,3 +328,14 @@ Journal des décisions du fork (ADR léger). On ajoute, on n'efface pas : une d�
 Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut être pas mal »). L'historique est mis en doute par Côme (utilité).
 **Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
 **Validée par Côme :** oui (2026-12-24)
+
+## D-033 — Site : page statique dans `site/`, sans dépendance ni service tiers   (2026-12-25, statut : acceptée)
+**Contexte :** D-031 et D-032 demandent un site GitHub Pages avant la 2.0. Côme voulait « un truc un peu rigolo ».
+**Options envisagées :** A. même genre de page que l'AirBattery d'origine / B. page qui est elle-même une batterie : elle se vide au défilement et se recharge quand on télécharge, avec une fausse barre des menus.
+**Décision :** B, sur maquette validée par Côme.
+- HTML, CSS et JavaScript simples, sans étape de build. Anglais à la racine, français dans `fr/`.
+- Police Unbounded (OFL 1.1) servie avec le site : aucune requête vers un service tiers au chargement. Seul le clic sur Télécharger interroge l'API de GitHub, pour trouver le dernier DMG (toutes les versions sont des pre-releases, donc `/releases/latest` répond 404), avec repli sur la page des versions. Les versions dont le tag contient « beta » sont ignorées.
+- Icônes d'appareils redessinées : d'après des développeurs sur les forums d'Apple (fils 650900, 739742, 837003), la licence des SF Symbols ne permet pas de les utiliser telles quelles sur un site ; une capture de l'app devrait passer. Texte de la licence **non lu**.
+
+**Conséquences :** GitHub Pages ne sert une branche que depuis la racine ou `/docs`. `site/` évite de publier `docs/dev/`, mais demandera un workflow de déploiement. Il sera ajouté au moment de la mise en ligne, avec l'accord de Côme. Le site montre la DualSense (PR #90) et la liste en retrait (PR #89) : ne pas le mettre en ligne avant la 1.15.0.
+**Validée par Côme :** oui (2026-12-25) pour le concept, les icônes et la préparation de la PR ; mise en ligne : pas encore.

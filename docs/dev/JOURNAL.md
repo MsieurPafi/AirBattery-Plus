@@ -1594,3 +1594,18 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Vision Pro testé par Côme** avec la 1.14.4 (macOS 27.2.1) : sa propre icône s'affiche (capture, 6 %). Notes de version remises à l'affirmative, `appcast.xml` régénéré, DMG inchangé.
 - **Tri confirmé par Côme** (AirPods groupés avec leur boîtier). Affichage en retrait des appareils liés : maquette validée, PR #89, pour la version suivante.
 - **CI bloqué par GitHub** : jobs `xcode-27` abandonnés après 15 min sans machine, aucune étape exécutée. Pénurie de machines macOS (actions/runner-images, issue 15291). À relancer en espaçant les essais.
+
+## 2026-12-25 — Site web : maquette validée, version du dépôt
+
+**Contexte :** travail fait dans un conteneur Linux, pas sur le Mac. `main` @ `89108b3`, branche `feature/project-thread-5ct4l0`. L'app n'est pas touchée.
+
+**Fait :**
+- Maquette en trois versions avec Côme : idée validée, fausse barre des menus corrigée (le curseur clique sur la batterie du Mac, ouvre la liste, puis épingle l'iPhone). Côme ne connaissait pas l'épinglage : la fonction existe (`refreshPinnedBar`), non retestée ce jour.
+- `site/` : pages anglaise et française, images de partage, police hébergée (D-033).
+- Vérifié avec Chromium (Playwright) en 1280 et 390 px, dans les deux langues : aucune erreur JavaScript, pas de défilement horizontal, aucune requête externe avant le clic sur Télécharger, DMG le plus récent choisi en ignorant une bêta (réponse de l'API simulée).
+
+**Échecs :** aucun.
+**Contournements :** aucun.
+**Décisions :** D-033.
+**Testé sur appareil réel :** non. Safari et Firefox non testés, ni la lecture de la vraie batterie du visiteur (Chrome et Edge), ni un vrai téléchargement.
+**Prochaine étape :** relecture par Côme, 1.15.0, vraie capture de l'app, puis workflow de déploiement et activation de Pages avec son accord.

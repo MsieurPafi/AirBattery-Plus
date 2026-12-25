@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>AirBattery Plus : la batterie de tous vos appareils sur Mac</title>
+<meta name="description" content="App Mac gratuite et open source : la batterie de vos AirPods, iPhone, Apple Watch, souris et manettes dans la barre des menus, le Dock et les widgets.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://msieurpafi.github.io/AirBattery-Plus/fr/">
+<link rel="alternate" hreflang="en" href="https://msieurpafi.github.io/AirBattery-Plus/"><link rel="alternate" hreflang="fr" href="https://msieurpafi.github.io/AirBattery-Plus/fr/"><link rel="alternate" hreflang="x-default" href="https://msieurpafi.github.io/AirBattery-Plus/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://msieurpafi.github.io/AirBattery-Plus/fr/"><meta property="og:title" content="AirBattery Plus : la batterie de tous vos appareils sur Mac"><meta property="og:description" content="App Mac gratuite et open source : la batterie de vos AirPods, iPhone, Apple Watch, souris et manettes dans la barre des menus, le Dock et les widgets.">
+<meta property="og:image" content="https://msieurpafi.github.io/AirBattery-Plus/assets/share-fr.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bolt" viewBox="0 0 16 22"><path d="M10.6.8 1.3 12.1c-.4.5-.1 1.1.5 1.1h4.6L4.600 20.600c-.2.800.7 1.200 1.200.6L14.900 9.900c.4-.5.1-1.100-.5-1.100H9.700l2.100-7.400c.2-.8-.7-1.200-1.200-.6z"/></symbol></defs></svg>
+
+<header>
+ <a href="#top"><img src="../assets/icon.png" alt=""><b>AirBattery Plus</b></a>
+ <a class="nav" href="#appareils">Appareils</a><a class="nav" href="#mac">Sur le Mac</a><a class="nav" href="#nearcast">Nearcast</a><a class="nav" href="#install">Installer</a>
+ <span class="sp"></span>
+ <a href="../" hreflang="en" lang="en">English</a>
+ <button id="mbtn" aria-expanded="false" aria-controls="pop" aria-label="Ouvrir la liste des batteries"><span class="num" data-n></span><span class="b" data-b></span></button>
+ <time id="clk"></time>
+</header>
+<div id="pop" hidden role="region" aria-label="Liste des batteries"><button class="x" aria-label="Fermer la liste"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="8.500"/><path d="m7 7 6 6m0-6-6 6"/></svg></button><ul></ul><p>Cliquez sur un appareil pour le brancher.</p></div>
+<div id="al" hidden role="status"><img src="../assets/icon.png" alt=""><div><strong></strong><span></span></div><button></button></div>
+
+<main>
+<section id="top">
+ <div class="hero"><h1>La batterie de tous vos appareils, dans la barre des menus</h1>
+ <div><p class="lead">AirPods, iPhone, Apple Watch, souris, manette… et cette page. Elle se vide pendant que vous la lisez.</p>
+ <div class="cta"><a class="btn" href="#install"><svg><use href="#bolt"/></svg>Télécharger</a><small>Gratuit et open source<br>macOS 12 ou plus récent</small></div></div></div>
+ <div class="pile" role="img" aria-label="La batterie de cette page"><i></i><b><span class="n" style="font-size:1em;letter-spacing:inherit">100</span><span>&nbsp;%</span></b><svg viewBox="0 0 16 22"><use href="#bolt"/></svg></div>
+</section>
+
+<section id="appareils"><h2>Ils ont tous une batterie. Aucun ne prévient au bon moment.</h2>
+ <p class="lead">AirBattery Plus lit les appareils Apple et beaucoup d'accessoires Bluetooth, puis vous alerte avant la panne. Branchez-en un pour voir.</p>
+ <div class="g"></div><p class="say" role="status"></p></section>
+
+<section id="mac"><h2>Là où vous regardez déjà</h2>
+ <figure class="mac" role="img" aria-label="Un écran de Mac où une souris clique sur l'icône de batterie de la barre des menus et ouvre la liste des appareils, puis épingle l'iPhone à côté des AirPods, avec un widget et l'icône du Dock"><div class="scr">
+  <div class="mb"><b>Finder</b></div><div class="ml"><ul></ul></div><i class="rg"></i><svg class="cur" viewBox="0 0 22 30"><path d="M2 2v21l5.200-4.700 3.400 8.200 4.200-1.800-3.400-8H19z" fill="#0b0f0f" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg><div class="wg"></div><div class="dk"><span></span><span></span><span></span><span></span></div></div></figure>
+ <div class="c3"><div><h3>Barre des menus</h3><p>Un clic ouvre la liste. Épinglez un appareil et il garde sa propre icône en haut de l'écran.</p></div>
+ <div><h3>Widgets</h3><p>En petit, moyen ou grand : tous vos appareils, ou un seul que vous choisissez.</p></div>
+ <div><h3>Dock</h3><p>L'icône de l'app devient elle-même un indicateur de batterie.</p></div></div></section>
+
+<section id="nearcast"><div class="duo"><div><h2>Vos Mac se passent le mot</h2><p class="lead">Avec Nearcast, chaque Mac affiche aussi les batteries des autres. L'iPad resté dans le salon n'a plus de secret pour le bureau.</p><p class="lead">Tout reste sur votre réseau local, chiffré. Un code relie vos Mac entre eux.</p></div>
+ <div class="net" role="img" aria-label="Deux Mac qui partagent leurs niveaux de batterie"><div class="lap"><div><ul id="m1"></ul></div><p>Bureau</p></div><svg class="wv" viewBox="0 0 64 60"><path d="M14 20q8 10 0 20"/><path d="M29 13q13 17 0 34"/><path d="M44 6q18 24 0 48"/></svg><div class="lap"><div><ul id="m2"></ul></div><p>Salon</p></div></div></div></section>
+
+<section id="eco"><div class="eco"><div><h2>Bientôt à plat, alors on fait court</h2><p class="lead">L'app aussi va à l'essentiel : elle lit des batteries et garde le résultat sur votre Mac.</p>
+ <pre aria-label="Exemple de la commande abtp"></pre><p style="margin-top:12px">La commande <strong>abtp</strong> donne les mêmes niveaux dans le Terminal, en tableau, JSON ou CSV.</p></div>
+ <dl><div><dt>0</dt><dd>statistique d'usage envoyée</dd></div><div><dt>1</dt><dd>seul accès à internet : la recherche de mises à jour, sur GitHub</dd></div><div><dt>0&nbsp;€</dt><dd>et un code ouvert, sous licence AGPL‑3.0</dd></div><div><dt>2</dt><dd>langues à jour, français et anglais, plus une traduction chinoise plus ancienne</dd></div></dl></div></section>
+
+<section id="install"><h2 id="it">Vite, branchez-la</h2><p class="lead" id="ip">Cette page est à 1&nbsp;%. Téléchargez l'app et tout le monde repart.</p>
+ <button class="pr" aria-label="Brancher ou débrancher la page"><svg viewBox="0 0 900 220" fill="none">
+  <g id="fiche"><path d="M-900 150H60c120 0 90-40 200-40h180" stroke="#8b9693" stroke-width="16" stroke-linecap="round"/><path d="M-900 146H60c120 0 90-40 200-40h180" stroke="#c9d3d0" stroke-width="4" stroke-linecap="round"/>
+   <rect x="415" y="92" width="52" height="36" rx="10" fill="#b9c4c1"/><rect x="452" y="54" width="104" height="112" rx="26" fill="#f4f7f6"/><path d="M456 124h100v16c0 14-12 26-26 26h-52c-14 0-22-12-22-26z" fill="#cbd5d2"/><path d="M556 84h50M556 136h50" stroke="#aab5b2" stroke-width="13" stroke-linecap="round"/></g>
+  <rect x="664" y="20" width="136" height="180" rx="34" fill="#f4f7f6"/><path d="M664 150h136v16c0 19-15 34-34 34h-68c-19 0-34-15-34-34z" fill="#d5dedb"/><rect x="684" y="40" width="96" height="140" rx="24" fill="#e3eae8"/>
+  <g id="trous" fill="#0b1716"><circle cx="732" cy="84" r="9"/><circle cx="732" cy="136" r="9"/></g>
+  <g id="eclair"><circle cx="732" cy="110" r="42" fill="#062e2c"/><svg x="714" y="85" width="36" height="50" viewBox="0 0 16 22"><use href="#bolt" fill="#8defb2"/></svg></g></svg></button>
+ <div class="dl"><a class="btn" id="go" href="https://github.com/MsieurPafi/AirBattery-Plus/releases"><svg><use href="#bolt"/></svg><span>Télécharger</span></a><span id="note">Gratuit, pour macOS 12 ou plus récent</span><button class="l" id="off" hidden>Débrancher la page</button></div>
+ <ol class="st"><li><h3>Glissez</h3><p>Ouvrez le DMG et glissez AirBattery Plus dans Applications.</p></li><li><h3>Autorisez</h3><p>L'app n'est pas encore notarisée par Apple. Au premier lancement, passez par Réglages Système › Confidentialité et sécurité › Ouvrir quand même.</p></li><li><h3>Regardez</h3><p>La plupart des appareils apparaissent seuls. Pour l'iPhone, l'iPad et la Watch, branchez une fois l'iPhone ou l'iPad en USB.</p></li></ol>
+ <div class="cmd"><div>À lancer une fois dans le Terminal, pour que l'app puisse se mettre à jour seule :<code id="cmd">xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"</code></div><button id="cp">Copier</button></div>
+</section></main>
+<footer><div><p>AirBattery Plus est un fork maintenu d'<a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a>, créée par lihaoyun6. Projet indépendant, sans lien avec Apple. Les niveaux affichés sur cette page sont des exemples.</p>
+<nav><a href="https://github.com/MsieurPafi/AirBattery-Plus">GitHub</a><a href="https://github.com/MsieurPafi/AirBattery-Plus/blob/main/docs/guide/fr/README.md">Guide</a><a href="https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md">Nouveautés</a></nav></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>
