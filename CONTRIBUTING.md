@@ -90,6 +90,7 @@ open "build/DerivedData/Build/Products/Debug/AirBattery Plus.app" --args -demoDe
 | `Shared/` | Code shared by all targets: identifiers, logging. |
 | `scripts/` | `build-libimobiledevice.sh` rebuilds the bundled iPhone/iPad/Watch tools from pinned sources; `icon/` generates the app icon artwork. |
 | `docs/guide/` | User guide. |
+| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `index.html` is English, `fr/index.html` French. Preview: `python3 -m http.server -d site`. |
 | `docs/dev/` | The maintainers' working notes (in French): journal, decisions, compatibility notes. |
 
 The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.sh`; their versions are listed in `AirBattery/libimobiledevice/VERSIONS.txt`. Don't replace them with binaries built another way.
@@ -105,6 +106,7 @@ The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.
 
 - **The app** is in English and French, with Chinese (simplified and traditional) translations that are out of date: updates are welcome. Translations live in String Catalogs (`AirBattery/Localizable.xcstrings`, `AirBattery/InfoPlist.xcstrings`): open them in Xcode to see, language by language, which phrases are missing.
 - **The user guide** is written in English (`docs/guide/en/`) and mirrored in French (`docs/guide/fr/`), like the README (`README.fr.md`). A change to either updates both languages in the same pull request.
+- **The website** follows the same rule: `site/index.html` and `site/fr/index.html`, plus the `T` table at the top of `site/assets/app.js`.
 
 ## Releases
 
