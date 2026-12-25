@@ -1609,3 +1609,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 **Décisions :** D-033.
 **Testé sur appareil réel :** non. Safari et Firefox non testés, ni la lecture de la vraie batterie du visiteur (Chrome et Edge), ni un vrai téléchargement.
 **Prochaine étape :** relecture par Côme, 1.15.0, vraie capture de l'app, puis workflow de déploiement et activation de Pages avec son accord.
+
+### Suite : corrections de la revue (PR #92)
+
+- **Titre français cassé :** `T.fr.h` valait « Vite, setPlugz-la » (reste d'un rechercher-remplacer), non vu car les captures de l'étape d'installation n'avaient été relues qu'en anglais. Corrigé.
+- Téléchargement : délai maximal de 4 s sur l'API, message différent quand on se replie sur la page des versions, Cmd/Ctrl-clic laissé au navigateur. Alerte à 10 % affichée après la fermeture de la liste.
+- Textes alignés sur le guide : iPhone (Se fier, Wi-Fi dans le Finder), alertes à régler, tailles des widgets, relance après `xattr`, en-tête de la sortie d'`abtp`.
+- Vérifié avec Chromium : API muette, erreur 403, API simulée correcte, Ctrl-clic, largeur de 320 px.

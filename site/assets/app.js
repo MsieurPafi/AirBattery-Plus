@@ -4,13 +4,13 @@ const RELEASES='https://github.com/MsieurPafi/AirBattery-Plus/releases';
 const T={
 fr:{pc:'\u00a0%',date:'fr-FR',page:'Cette page',case:'AirPods Pro (boîtier)',caseS:'AirPods (boîtier)',me:'Votre appareil, en vrai',office:'Bureau',living:'Salon',
  off:n=>n+' : débranché.',low:'Batterie faible',lowT:'Cette page est descendue à 10\u00a0%.',plug:'Brancher',full:'Charge terminée',fullT:'Cette page est pleine. Remontez, elle est toute verte.',
- h:'Vite, setPlugz-la',p:"Cette page est à 1\u00a0%. Téléchargez l'app et tout le monde repart.",h1:'Merci, ça va beaucoup mieux',p1:'La page se recharge. Au tour de votre Mac.',
- dl:'Télécharger',all:'Voir les versions sur GitHub',free:'Gratuit, pour macOS 12 ou plus récent',started:'Le téléchargement démarre. Sinon, prenez le DMG sur la page des versions.',copy:'Copier',copied:'Copié',sel:'Sélectionné',
+ h:'Vite, branchez-la',p:"Cette page est à 1\u00a0%. Téléchargez l'app et tout le monde repart.",h1:'Merci, ça va beaucoup mieux',p1:'La page se recharge. Au tour de votre Mac.',
+ dl:'Télécharger',all:'Voir les versions sur GitHub',free:'Gratuit, pour macOS 12 ou plus récent',finding:'Recherche de la dernière version…',started:'Le téléchargement démarre. Sinon, prenez le DMG sur la page des versions.',fallback:'La page des versions va s\'ouvrir : prenez le DMG le plus récent.',copy:'Copier',copied:'Copié',sel:'Sélectionné',
  ok:["L'iPhone charge. Il vous en est reconnaissant.",'La Watch charge. Vos pas ne comptent plus.','Le boîtier charge.','Les écouteurs sont rentrés au boîtier.','La manette charge. Pause obligatoire.','La Magic Mouse charge. Sur le dos, évidemment.',"L'iPad charge.",'Le Vision Pro charge. Il était temps.']},
 en:{pc:'%',date:'en-GB',page:'This page',case:'AirPods Pro (Case)',caseS:'AirPods (Case)',me:'Your device, for real',office:'Office',living:'Living room',
  off:n=>n+': unplugged.',low:'Low Battery',lowT:'This page is down to 10%.',plug:'Plug in',full:'Fully Charged',fullT:'This page is full. Scroll back up, it is all green.',
  h:'Quick, plug it in',p:'This page is at 1%. Download the app and everyone gets going again.',h1:'Thanks, much better',p1:"The page is charging. Your Mac's turn.",
- dl:'Download',all:'See all versions on GitHub',free:'Free, for macOS 12 or later',started:'Your download is starting. If not, get the DMG from the releases page.',copy:'Copy',copied:'Copied',sel:'Selected',
+ dl:'Download',all:'See all versions on GitHub',free:'Free, for macOS 12 or later',finding:'Looking for the latest version…',started:'Your download is starting. If not, get the DMG from the releases page.',fallback:'Opening the releases page: get the newest DMG there.',copy:'Copy',copied:'Copied',sel:'Selected',
  ok:['The iPhone is charging. It is grateful.',"The Watch is charging. Your steps don't count anymore.",'The case is charging.','The earbuds are back in their case.','The controller is charging. Mandatory break.','The Magic Mouse is charging. On its back, of course.','The iPad is charging.','The Vision Pro is charging. About time.']}
 }[root.lang];
 const pct=n=>Math.round(n)+T.pc,col=n=>n<=10?'#ea4e3d':n<=20?'#fcc70f':'#4ece51';
@@ -51,9 +51,9 @@ setInterval(()=>D.forEach((d,i)=>{if(d.on&&d.p<100){d.p=Math.min(100,d.p+1);show
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;const i=+b.dataset.i,d=D[i];d.on=!d.on;show(i);$('.say').textContent=d.on?T.ok[i]:T.off(d.n)});
 
 /* Mac screen */
-$('.mb').innerHTML+=[['phone',82,'new'],['pods',48,'']].map(([k,p,c])=>`<span class="p ${c}">${ic(k)}<span class="num">${p}%</span></span>`).join('')+'<span class="k"><span class="b" style="--p:78;--c:#4ece51"><i></i></span></span>';
+$('.mb').innerHTML+=[['phone',82,'new'],['pods',48,'']].map(([k,p,c])=>`<span class="p ${c}">${ic(k)}<span class="num">${pct(p)}</span></span>`).join('')+'<span class="k"><span class="b" style="--p:78;--c:#4ece51"><i></i></span></span>';
 $('.ml ul').innerHTML=[['mac','MacBook',78],['phone','iPhone',82],['watch','Apple Watch',64,1],['case',T.caseS,73],['pods','AirPods',48,1],['mouse','Magic Mouse',18]].map(([k,n,p,u])=>`<li class="${u?'sub':''}">${ic(k)}<span>${n}</span><span class="num">${pct(p)}</span><span class="b" style="--p:${p};--c:${col(p)}"><i></i></span>${k=='phone'?'<span class="pn"><svg viewBox="0 0 15 17"><path d="M4 1h7v1.500l-1 1V7l2.500 2.500V11H8.300L7.500 16.500 6.700 11H2.500V9.500L5 7V3.500l-1-1z"/></svg></span>':''}</li>`).join('');
-$('.wg').innerHTML=[['mac',78],['phone',82],['watch',64],['case',73],['pods',48],['pad2',36],['mouse',18],['vision',6]].map(([k,p])=>`<div>${arc(`style="stroke:${col(p)};stroke-dasharray:${p} 200"`)}${ic(k)}<small>${p}%</small></div>`).join('');
+$('.wg').innerHTML=[['mac',78],['phone',82],['watch',64],['case',73],['pods',48],['pad2',36],['mouse',18],['vision',6]].map(([k,p])=>`<div>${arc(`style="stroke:${col(p)};stroke-dasharray:${p} 200"`)}${ic(k)}<small>${pct(p)}</small></div>`).join('');
 $('.dk span:nth-child(3)').innerHTML=arc('style="stroke:#4ece51;stroke-dasharray:78 200"')+ic('mac');
 const li=([n,p,c])=>p==null?`<li class="t">${n}</li>`:`<li class="${c||''}"><span>${n}</span><span class="b" style="--p:${p};--c:${col(p)}" title="${p} %"><i></i></span></li>`;
 $('#m1').innerHTML=[['MacBook',78],['iPhone',82],[T.living],['iPad',57,'o'],['DualSense',36,'o']].map(li).join('');
@@ -64,29 +64,30 @@ let plug=false,lvl=100,raf=0,told='';
 const stops=[[100,[141,239,178]],[66,[141,239,178]],[50,[214,232,92]],[36,[252,204,40]],[24,[255,166,56]],[13,[244,112,82]],[0,[238,100,76]]];
 const mix=n=>{for(let i=1;i<stops.length;i++){const [a,A]=stops[i-1],[b,B]=stops[i];if(n>=b){const t=(a-n)/(a-b);return`rgb(${A.map((v,j)=>Math.round(v+(B[j]-v)*t))})`}}};
 const target=()=>{const s=$('#install'),end=Math.max(1,s.offsetTop-innerHeight*.45);return Math.max(1,100-99*Math.min(1,Math.max(0,scrollY)/end))};
-const notify=(k,t,s,b,f)=>{if(told==k)return;told=k;const a=$('#al');a.querySelector('strong').textContent=t;a.querySelector('span').textContent=s;const x=a.querySelector('button');x.textContent=b;x.onclick=()=>{a.hidden=true;f&&f()};a.hidden=!$('#pop').hidden;if(k=='full')setTimeout(()=>{if(told=='full')a.hidden=true},6000)};
+const notify=(k,t,s,b,f)=>{if(told==k||!$('#pop').hidden)return;told=k;const a=$('#al');a.querySelector('strong').textContent=t;a.querySelector('span').textContent=s;const x=a.querySelector('button');x.textContent=b;x.onclick=()=>{a.hidden=true;f&&f()};a.hidden=false;if(k=='full')setTimeout(()=>{if(told=='full')a.hidden=true},6000)};
 const paint=()=>{const n=Math.round(lvl);root.style.setProperty('--page',mix(lvl));root.style.setProperty('--lvl',col(n));root.style.setProperty('--n',lvl);
  $$('[data-n]').forEach(e=>e.textContent=pct(n));$('.pile .n').textContent=n;
  $$('[data-b]').forEach(e=>{e.style.setProperty('--p',n);e.style.setProperty('--c',col(n));e.classList.toggle('on',plug)});
- $('pre').innerHTML=`<b>$</b> abtp\n${T.page.padEnd(14)}${n<=10?`<em>${String(n).padStart(3)}%</em>`:String(n).padStart(3)+'%'}  ${plug?'+':'-'}\niPhone         82%  -\nMagic Mouse    18%  -`;
+ const row=(d,l,t)=>d.padEnd(13)+l+'  '+t+'\n',lv=String(n).padStart(3)+'%';
+ $('pre').innerHTML='<b>$</b> abtp\n'+row('Device','Level ','Status')+row('-------','------','-------')+row(T.page,(n<=10?`<em>${lv}</em>`:lv)+'  ',plug?'+':'-')+row('iPhone',' 82%  ','-')+row('Magic Mouse',' 18%  ','-');
  if(!plug){if(n<=10&&n>1)notify('low',T.low,T.lowT,T.plug,()=>{$('#install').scrollIntoView();setPlug(true)});
   else if(n>12||n<=1){$('#al').hidden=true;if(n>12)told=''}}
  else if(n==100)notify('full',T.full,T.fullT,'OK');};
 const step=()=>{raf=0;const t=plug?100:target(),d=t-lvl;lvl=still||Math.abs(d)<.3?t:plug?Math.min(100,lvl+1.1):lvl+d*.22;paint();if(lvl!=t)raf=requestAnimationFrame(step)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(step)};
-let got=false;
-const texts=()=>{$('#it').textContent=plug?T.h1:T.h;$('#ip').textContent=plug?T.p1:T.p;$('#go span').textContent=got?T.all:T.dl;$('#note').textContent=got?T.started:T.free;$('#off').hidden=!plug;$('.pr').setAttribute('aria-pressed',plug)};
+let got=false,note='free';
+const texts=()=>{$('#it').textContent=plug?T.h1:T.h;$('#ip').textContent=plug?T.p1:T.p;$('#go span').textContent=got?T.all:T.dl;$('#note').textContent=T[note];$('#off').hidden=!plug;$('.pr').setAttribute('aria-pressed',plug)};
 const setPlug=v=>{plug=v;told='';$('#al').hidden=true;root.classList.toggle('plein',v);texts();kick()};
 /* Every release is a pre-release for now, so GitHub's /releases/latest answers 404: ask the API
    for the newest DMG when the visitor clicks, and fall back to the releases page. */
-const download=async()=>{let url=RELEASES;try{const r=await fetch('https://api.github.com/repos/MsieurPafi/AirBattery-Plus/releases?per_page=10');if(r.ok)for(const v of await r.json()){const d=!v.draft&&!/beta/i.test(v.tag_name)&&v.assets.find(a=>a.name.endsWith('.dmg'));if(d){url=d.browser_download_url;break}}}catch{}location.href=url};
-$('#go').addEventListener('click',e=>{if(got)return;e.preventDefault();got=true;setPlug(true);download()});
+const download=async()=>{let url=RELEASES;note='finding';texts();try{const r=await fetch('https://api.github.com/repos/MsieurPafi/AirBattery-Plus/releases?per_page=10',{signal:AbortSignal.timeout(4000)});if(r.ok)for(const v of await r.json()){const d=!v.draft&&!/beta/i.test(v.tag_name)&&v.assets.find(a=>a.name.endsWith('.dmg'));if(d){url=d.browser_download_url;break}}}catch{}note=url==RELEASES?'fallback':'started';texts();location.href=url};
+$('#go').addEventListener('click',e=>{if(got||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();got=true;setPlug(true);download()});
 $('.pr').addEventListener('click',()=>setPlug(!plug));$('#off').addEventListener('click',()=>setPlug(false));
 $('#me').addEventListener('click',()=>setPlug(!plug));
 addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
 
 /* Menu bar */
-const pop=$('#pop'),mb=$('#mbtn'),open=v=>{pop.hidden=!v;mb.setAttribute('aria-expanded',v);if(v)$('#al').hidden=true};
+const pop=$('#pop'),mb=$('#mbtn'),open=v=>{pop.hidden=!v;mb.setAttribute('aria-expanded',v);if(v)$('#al').hidden=true;else paint()};
 mb.addEventListener('click',()=>open(pop.hidden));$('#pop .x').addEventListener('click',()=>{open(false);mb.focus()});
 document.addEventListener('click',e=>{if(!pop.hidden&&!e.target.closest('#pop,#mbtn'))open(false)});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!pop.hidden){open(false);mb.focus()}});
