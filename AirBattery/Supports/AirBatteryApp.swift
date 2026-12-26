@@ -282,6 +282,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         bleBattery.startScan()
         btdBattery.startScan()
         MagicBattery.shared.startScan()
+        GamepadBattery.shared.startScan()
         IDeviceBattery.shared.startScan()
         Scheduler.shared.start()
         PowerSourceMonitor.shared.start()
@@ -624,6 +625,7 @@ final class Scheduler {
         // newly connected device is read right away (deviceIsConnected). It ran every
         // 0.4 × interval, i.e. every 24 s by default.
         every(min(interval, 300)) { self.refreshAccessories() }
+        every(min(interval, 300)) { GamepadBattery.shared.read() }
         // Widgets' data, written only when something shown changed (24 s by default), so it is
         // fresh before each widget reload.
         every(interval * 0.4) { self.dataQueue.async { AirBatteryModel.writeData() } }
