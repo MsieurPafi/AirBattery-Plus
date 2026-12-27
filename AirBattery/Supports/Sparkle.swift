@@ -48,46 +48,36 @@ struct CheckForUpdatesView: View {
     }
     
     var body: some View {
-        Button("Check for Updates…", action: updater.checkForUpdates)
+        Button("Check…", action: updater.checkForUpdates)
             .disabled(!checkForUpdatesViewModel.canCheckForUpdates)
     }
 }
 
 struct UpdaterSettingsView: View {
     private let updater: SPUUpdater
-    /// Updates can't be installed: no beta choice then, its row makes room for the notice. With
-    /// both, the General page could get too tall for the window, which then stays blank
-    /// (COMPAT note 18).
-    private let isBlocked: Bool
     @AppStorage(UpdateChannels.betaKey) private var betaUpdates = false
     
     @State private var automaticallyChecksForUpdates: Bool
     @State private var automaticallyDownloadsUpdates: Bool
     
-    init(updater: SPUUpdater, isBlocked: Bool = false) {
+    init(updater: SPUUpdater) {
         self.updater = updater
-        self.isBlocked = isBlocked
         self.automaticallyChecksForUpdates = updater.automaticallyChecksForUpdates
         self.automaticallyDownloadsUpdates = updater.automaticallyDownloadsUpdates
     }
     
     var body: some View {
-        SToggle("Automatically check for updates", isOn: $automaticallyChecksForUpdates)
+        ToggleRow(title: "Check automatically".local, isOn: $automaticallyChecksForUpdates)
             .onChange(of: automaticallyChecksForUpdates) { newValue in
                 updater.automaticallyChecksForUpdates = newValue
             }
-        Divider().opacity(0.5)
-        SToggle("Automatically download updates", isOn: $automaticallyDownloadsUpdates)
+        ToggleRow(title: "Download automatically".local, isOn: $automaticallyDownloadsUpdates)
             .disabled(!automaticallyChecksForUpdates)
             .onChange(of: automaticallyDownloadsUpdates) { newValue in
                 updater.automaticallyDownloadsUpdates = newValue
             }
-        if !isBlocked {
-            Divider().opacity(0.5)
-            SToggle("Receive beta versions", isOn: $betaUpdates,
-                    tips: "Beta versions bring new features earlier, but are less tested. If you turn this off, you keep the version you have until the next final version.")
-                .onChange(of: betaUpdates) { _ in updater.resetUpdateCycleAfterShortDelay() }
-        }
+        ToggleRow(title: "Receive beta versions".local, detail: "New features earlier, but less tested. If you turn this off, you keep your version until the next final one.".local, isOn: $betaUpdates)
+            .onChange(of: betaUpdates) { _ in updater.resetUpdateCycleAfterShortDelay() }
     }
 }
 
@@ -112,30 +102,26 @@ enum UpdateBlocker {
     }
 }
 
-/// Shown in Settings › Update when updates can't be installed: one row, like the others, with
-/// the explanation behind ⓘ. A taller notice (full text and command) no longer fit in the
-/// Settings window, which then stayed blank. The user runs the command: the app doesn't lift
-/// its own quarantine (D-030).
+/// Shown in Settings › General › Updates when updates can't be installed. The user runs the
+/// command: the app doesn't lift its own quarantine (D-030).
 struct UpdateBlockerNotice: View {
     let blocker: UpdateBlocker
     @State private var copied = false
 
     var body: some View {
-        Divider().opacity(0.5)
-        HStack(spacing: 6) {
-            Image(systemName: "exclamationmark.triangle").foregroundColor(.orange)
-            Text(blocker == .quarantined ? "Updates Blocked" : "Updates can\u{2019}t be installed from here")
-                .lineLimit(1)
-            Spacer()
-            SInfoButton(tips: blocker == .quarantined
-                ? "macOS keeps apps downloaded with a browser in quarantine, which blocks the updater of an app that isn\u{2019}t notarized. Copy the command, run it once in Terminal, then relaunch AirBattery Plus."
-                : "AirBattery Plus is running from a temporary copy. Move it to the Applications folder, then open it from there.")
-            if blocker == .quarantined {
+        if blocker == .quarantined {
+            Row(symbol: StateSymbol.problem.name, color: StateSymbol.problem.color, title: "Updates Blocked".local,
+                detail: "macOS blocks them for an app downloaded with a browser. Copy the command, run it once in Terminal, then relaunch the app.".local,
+                more: Guide.updates, below: {
                 Button(copied ? "Copied" : "Copy Command") {
                     copyToClipboard(UpdateBlocker.command)
                     copied = true
                 }
-            }
+                .padding(.top, Style.detailSpacing)
+            })
+        } else {
+            Row(symbol: StateSymbol.problem.name, color: StateSymbol.problem.color, title: "Updates can\u{2019}t be installed from here".local,
+                detail: "Move AirBattery Plus to the Applications folder, then open it from there.".local)
         }
     }
 }

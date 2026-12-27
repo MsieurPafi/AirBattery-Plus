@@ -152,7 +152,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "À propos d'AirBattery Plus"
+            "value": "À propos d’AirBattery Plus"
           }
         },
         "zh-Hans": {
@@ -179,36 +179,13 @@
         }
       }
     },
-    "After installation, you can run \"abtp\" in your terminal to list all devices.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une fois l'outil installé, la commande « abtp » affiche tous les appareils dans le Terminal."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安装此工具后, 在命令行中执行\"abtp\"即可列出所有设备."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安裝此工具後, 在命令列中執行\"abtp\"即可列出所有裝置."
-          }
-        }
-      }
-    },
     "AirBattery Plus Settings": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Réglages d'AirBattery Plus"
+            "value": "Réglages d’AirBattery Plus"
           }
         },
         "zh-Hans": {
@@ -225,36 +202,13 @@
         }
       }
     },
-    "AirBattery Plus Tips": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Astuce d'AirBattery Plus"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus 小贴士"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus Tips"
-          }
-        }
-      }
-    },
     "AirBattery Plus battery usage widget": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Widget de batterie d'AirBattery Plus"
+            "value": "Widget de batterie d’AirBattery Plus"
           }
         },
         "zh-Hans": {
@@ -277,7 +231,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirBattery Plus n'est pas ouverte\nOuvrez l'app pour que\nle widget fonctionne"
+            "value": "AirBattery Plus n’est pas ouverte\nOuvrez l’app pour que\nle widget fonctionne"
           }
         },
         "zh-Hans": {
@@ -300,7 +254,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirBattery Plus n'est pas ouverte\nOuvrez l'app pour que le widget fonctionne"
+            "value": "AirBattery Plus n’est pas ouverte\nOuvrez l’app pour que le widget fonctionne"
           }
         },
         "zh-Hans": {
@@ -326,7 +280,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirBattery Plus ne se connecte qu'aux appareils autorisés ici. Ne jumelez qu'un iPhone ou un iPad qui vous appartient ; une demande de jumelage du système peut s'afficher une fois."
+            "value": "AirBattery Plus ne se connecte qu’aux appareils autorisés ici. Ne jumelez qu’un iPhone ou un iPad qui vous appartient ; une demande de jumelage du système peut s’afficher une fois."
           }
         },
         "zh-Hans": {
@@ -339,16 +293,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirBattery Plus 只會連線在此處授權的裝置。請僅配對您自己的 iPhone 或 iPad；裝置上可能會顯示一次系統配對請求。"
-          }
-        }
-      }
-    },
-    "Also applies to the Dock icon and the widgets. AirPods stay grouped with their case, an Apple Watch with its iPhone.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "S'applique aussi à l'icône du Dock et aux widgets. Les AirPods restent groupés avec leur boîtier, une Apple Watch avec son iPhone."
           }
         }
       }
@@ -405,7 +349,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La recherche Bluetooth des iPhone et iPad ne prend pas en charge l'Apple Watch."
+            "value": "La recherche Bluetooth des iPhone et iPad ne prend pas en charge l’Apple Watch."
           }
         },
         "zh-Hans": {
@@ -468,29 +412,6 @@
         }
       }
     },
-    "Authorized iOS Bluetooth Devices": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appareils iOS autorisés en Bluetooth"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已授权的 iOS 蓝牙设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已授權的 iOS 藍芽裝置"
-          }
-        }
-      }
-    },
     "Automatic": {
       "extractionState": "manual",
       "localizations": {
@@ -510,52 +431,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "自動切換"
-          }
-        }
-      }
-    },
-    "Automatically check for updates": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher automatiquement les mises à jour"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动检查程序更新"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動檢查程式更新"
-          }
-        }
-      }
-    },
-    "Automatically download updates": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Télécharger automatiquement les mises à jour"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动下载程序更新"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自動下載程式更新"
           }
         }
       }
@@ -589,7 +464,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Style de l'icône de batterie"
+            "value": "Style de l’icône de batterie"
           }
         },
         "zh-Hans": {
@@ -606,35 +481,12 @@
         }
       }
     },
-    "Battery alert for": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alerte de batterie pour"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设置电量提醒"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "設定電量提醒"
-          }
-        }
-      }
-    },
     "Battery: Highest First": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Batterie : la plus élevée d'abord"
+            "value": "Batterie : la plus élevée d’abord"
           }
         }
       }
@@ -644,7 +496,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Batterie : la plus faible d'abord"
+            "value": "Batterie : la plus faible d’abord"
           }
         }
       }
@@ -678,7 +530,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la connexion Bluetooth. Rapprochez l'appareil et réessayez."
+            "value": "Échec de la connexion Bluetooth. Rapprochez l’appareil et réessayez."
           }
         },
         "zh-Hans": {
@@ -817,29 +669,6 @@
         }
       }
     },
-    "Check for Updates…": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher des mises à jour…"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检查程序更新…"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "檢查程式更新…"
-          }
-        }
-      }
-    },
     "Colorful Battery Icon": {
       "extractionState": "manual",
       "localizations": {
@@ -938,7 +767,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Délai de connexion dépassé. Rapprochez l'appareil, déverrouillez-le et ouvrez Partage de connexion, puis réessayez."
+            "value": "Délai de connexion dépassé. Rapprochez l’appareil, déverrouillez-le et ouvrez Partage de connexion, puis réessayez."
           }
         },
         "zh-Hans": {
@@ -961,7 +790,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Impossible de lire la batterie. L'appareil ne prend peut-être pas en charge cette fonction, ou a refusé l'accès."
+            "value": "Impossible de lire la batterie. L’appareil ne prend peut-être pas en charge cette fonction, ou a refusé l’accès."
           }
         },
         "zh-Hans": {
@@ -984,29 +813,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer un élément"
-          }
-        }
-      }
-    },
-    "Cycle through all found devices in the Dock icon": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'icône du Dock fait défiler tous les appareils trouvés"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Dock 图标中循环显示所有已发现的设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Dock 圖示中迴圈顯示所有已發現的裝置"
           }
         }
       }
@@ -1115,7 +921,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Identifiant de l'appareil"
+            "value": "Identifiant de l’appareil"
           }
         }
       }
@@ -1126,7 +932,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Icône de l'appareil"
+            "value": "Icône de l’appareil"
           }
         },
         "zh-Hans": {
@@ -1148,7 +954,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modèle de l'appareil"
+            "value": "Modèle de l’appareil"
           }
         }
       }
@@ -1158,30 +964,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nom de l'appareil"
-          }
-        }
-      }
-    },
-    "Device Name Copied": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nom de l'appareil copié"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备名复制成功"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "裝置名複製成功"
+            "value": "Nom de l’appareil"
           }
         }
       }
@@ -1191,7 +974,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Type d'appareil"
+            "value": "Type d’appareil"
           }
         }
       }
@@ -1202,7 +985,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'appareil n'est plus disponible. Relancez la recherche et réessayez."
+            "value": "L’appareil n’est plus disponible. Relancez la recherche et réessayez."
           }
         },
         "zh-Hans": {
@@ -1215,167 +998,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "裝置已無法使用，請重新掃描後重試。"
-          }
-        }
-      }
-    },
-    "Device name \"%@\" has been copied to the clipboard.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le nom de l'appareil « %@ » a été copié dans le presse-papiers."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备名 \"%@\" 已成功拷贝至剪贴板"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "裝置名 \"%@\" 已成功複製至剪貼簿"
-          }
-        }
-      }
-    },
-    "Discover BT and BLE devices": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher les appareils BT et BLE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描常规和低功耗蓝牙设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描常規和低功耗藍芽裝置"
-          }
-        }
-      }
-    },
-    "Discover iOS devices via Bluetooth": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher les appareils iOS en Bluetooth"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通过蓝牙扫描 iOS 设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "透過藍芽掃描 iOS 裝置"
-          }
-        }
-      }
-    },
-    "Discover iOS devices via Network": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher les appareils iOS sur le réseau"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通过局域网扫描 iOS 设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "透過區域網掃描 iOS 裝置"
-          }
-        }
-      }
-    },
-    "Discover more BLE devices": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher plus d'appareils BLE"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描更多低功耗蓝牙设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描更多低功耗藍芽裝置"
-          }
-        }
-      }
-    },
-    "Discover more BT devices": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rechercher plus d'appareils BT"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描更多常规蓝牙设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描更多常規藍芽裝置"
-          }
-        }
-      }
-    },
-    "Displaying AirBattery Plus on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher AirBattery Plus dans le Dock consomme plus d'énergie : préférez la barre des menus ou les widgets."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在程序坞上显示电池信息会导致能耗增高,\n使用菜单栏模式或小组件可以降低性能占用."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Dock 上顯示電池資訊會導致能耗增高,\n使用選單列模式或小工具可以降低效能佔用."
           }
         }
       }
@@ -1432,7 +1054,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Affiche la batterie d'un appareil choisi"
+            "value": "Affiche la batterie d’un appareil choisi"
           }
         },
         "zh-Hans": {
@@ -1468,29 +1090,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dock"
-          }
-        }
-      }
-    },
-    "Don't remind me again": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ne plus me le rappeler"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不再提醒"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不再提醒"
           }
         }
       }
@@ -1537,29 +1136,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "動態電池圖示"
-          }
-        }
-      }
-    },
-    "Earbud Merging Threshold": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seuil de regroupement des écouteurs"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "立体声耳塞合并阈值"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "立體聲耳塞合併閾值"
           }
         }
       }
@@ -1616,7 +1192,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nom de l'appareil"
+            "value": "Nom de l’appareil"
           }
         },
         "zh-Hans": {
@@ -1702,52 +1278,6 @@
         }
       }
     },
-    "Get the battery usage of more third-party Bluetooth devices\n\nBattery data will be updated when devices are reconnected to the Mac or the Mac wakes up.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lit la batterie de davantage d'appareils Bluetooth d'autres marques\n\nLeur batterie se met à jour quand ils se reconnectent au Mac ou quand le Mac sort de veille."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "获取更多第三方常规蓝牙设备的电量信息\n\n仅当这些设备刚被连接时或 Mac 被唤醒时, 电池数据才会更新."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "獲取更多第三方常規藍芽裝置的電量資訊\n\n僅當這些裝置剛被連線時或 Mac 被喚醒時, 電池資料才會更新."
-          }
-        }
-      }
-    },
-    "Get the battery usage of some Bluetooth peripherals like mouse, keyboard, headphone or etc.\n\nIf some of your device is not shown, try enabling \"Discover more BT devices\" or \"Discover more BLE devices\"": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lit la batterie de périphériques Bluetooth comme les souris, claviers, casques, etc.\n\nSi l'un de vos appareils n'apparaît pas, essayez d'activer « Rechercher plus d'appareils BT » ou « Rechercher plus d'appareils BLE »."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "获取某些受支持的蓝牙设备的电量信息 (鼠标、键盘、耳机等)\n\n如果部分设备没有显示出来, 请尝试启用\"发现更多常规蓝牙设备\" 或 \"发现更多低功耗蓝牙设备\""
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "獲取某些受支援的藍芽裝置的電量資訊 (滑鼠、鍵盤、耳機等)\n\n如果部分裝置沒有顯示出來, 請嘗試啟用\"發現更多常規藍芽裝置\" 或 \"發現更多低功耗藍芽裝置\""
-          }
-        }
-      }
-    },
     "Group ID": {
       "extractionState": "manual",
       "localizations": {
@@ -1800,7 +1330,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'identifiant de groupe a été copié dans le presse-papiers."
+            "value": "L’identifiant de groupe a été copié dans le presse-papiers."
           }
         },
         "zh-Hans": {
@@ -1896,82 +1426,13 @@
         }
       }
     },
-    "If some of your devices shows battery level in the Bluetooth menu, but AirBattery Plus doesn't find it. Try disconnecting and reconnecting it, and wait a few minutes.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si un appareil affiche sa batterie dans le menu Bluetooth mais qu'AirBattery Plus ne le trouve pas, déconnectez-le, reconnectez-le et patientez quelques minutes."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果某些设备在系统蓝牙菜单中有电量显示\n但是在 AirBattery Plus 中没有显示出来的话\n请尝试断开然后重新连接它们并等待几分钟"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果某些裝置在系統藍芽選單中有電量顯示\n但是在 AirBattery Plus 中沒有顯示出來的話\n請嘗試斷開然後重新連線它們並等待幾分鐘"
-          }
-        }
-      }
-    },
-    "If the difference in battery usage between the left and right earbuds is less than this value, AirBattery Plus will show them as one device.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si l'écart de batterie entre les écouteurs gauche et droit est inférieur à cette valeur, AirBattery Plus les affiche comme un seul appareil."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "若一副立体声耳机的左右两侧的电量差距小于此值, AirBattery Plus 会将它们合并显示为一个设备."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "若一副立體聲耳機的左右兩側的電量差距小於此值, AirBattery Plus 會將它們合併顯示為一個裝置."
-          }
-        }
-      }
-    },
-    "If you see a bluetooth pairing request from any device that isn't yours, add it to your blocklist!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Si un appareil qui n'est pas à vous demande un jumelage Bluetooth, ajoutez-le à la liste de blocage !"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果您看到任何来自不属于您的设备的蓝牙配对请求, 将其加入屏蔽列表就能让它消失."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果您看到任何來自不屬於您的裝置的藍芽配對請求, 將其加入遮蔽列表就能讓它消失."
-          }
-        }
-      }
-    },
     "Inside": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dans l'icône"
+            "value": "Dans l’icône"
           }
         },
         "zh-Hans": {
@@ -2141,30 +1602,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Économie d'énergie"
-          }
-        }
-      }
-    },
-    "Manage": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gérer"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "管理"
+            "value": "Économie d’énergie"
           }
         }
       }
@@ -2221,7 +1659,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "D'autres façons d'afficher la batterie de vos appareils"
+            "value": "D’autres façons d’afficher la batterie de vos appareils"
           }
         },
         "zh-Hans": {
@@ -2268,29 +1706,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "附近的 Apple 裝置（類型未確認）"
-          }
-        }
-      }
-    },
-    "Nearby Apple devices may include Macs and Apple Watches. Select only your iPhone or iPad. Open Personal Hotspot and move it close to the Mac before connecting.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les appareils Apple à proximité peuvent inclure des Mac et des Apple Watch. Ne sélectionnez que votre iPhone ou votre iPad. Ouvrez Partage de connexion et approchez-le du Mac avant de vous connecter."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "附近设备可能包含 Mac 和 Apple Watch，请仅选择自己的 iPhone 或 iPad。连接前请打开“个人热点”页面并靠近 Mac。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "附近裝置可能包含 Mac 和 Apple Watch，請僅選擇自己的 iPhone 或 iPad。連線前請開啟「個人熱點」頁面並靠近 Mac。"
           }
         }
       }
@@ -2472,53 +1887,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les notifications sont désactivées pour AirBattery Plus : cette alerte ne s'affichera pas. Vous pouvez les activer dans Réglages Système › Notifications."
-          }
-        }
-      }
-    },
-    "Notify me when battery charged above:": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "M'avertir quand la batterie dépasse :"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当设备充电至高于此电量时发出通知:"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "當裝置充電至高於此電量時發出通知:"
-          }
-        }
-      }
-    },
-    "Notify me when battery goes below:": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "M'avertir quand la batterie passe sous :"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当设备放电至低于此电量时发出通知:"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "當裝置放電至低於此電量時發出通知:"
+            "value": "Les notifications sont désactivées pour AirBattery Plus : cette alerte ne s’affichera pas. Vous pouvez les activer dans Réglages Système › Notifications."
           }
         }
       }
@@ -2563,29 +1932,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir les réglages"
-          }
-        }
-      }
-    },
-    "Others": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autres"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "其他设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "其他設定"
           }
         }
       }
@@ -2708,7 +2054,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Créez ou saisissez un identifiant de groupe valide avant d'utiliser Nearcast !"
+            "value": "Créez ou saisissez un identifiant de groupe valide avant d’utiliser Nearcast !"
           }
         },
         "zh-Hans": {
@@ -2725,36 +2071,13 @@
         }
       }
     },
-    "Read the battery status of the connected Apple Pencil through your iPad\n(It may take 10 minutes or longer to discover the Pencil for the first time)\n\nWARNING: This is a BETA feature and may drain your iPad's battery faster!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lit la batterie de l'Apple Pencil connecté par l'intermédiaire de votre iPad\n(la première détection peut prendre 10 minutes ou plus)\n\nATTENTION : fonction en bêta, qui peut décharger l'iPad plus vite !"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "尝试读取已连接到 iPad 的 Apple Pencil 的电量信息\n(首次可能需要 10 分钟甚至更久才能读取到 Pencil)\n\n请注意: 这是一项测试版功能, 可能会加速 iPad 电池耗尽!"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "嘗試讀取已連線到 iPad 的 Apple Pencil 的電量資訊\n(首次可能需要 10 分鐘甚至更久才能讀取到 Pencil)\n\n請注意: 這是一項測試版功能, 可能會加速 iPad 電池耗盡!"
-          }
-        }
-      }
-    },
     "Refresh Interval": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fréquence d'actualisation"
+            "value": "Fréquence d’actualisation"
           }
         },
         "zh-Hans": {
@@ -2767,29 +2090,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "內容重新整理間隔"
-          }
-        }
-      }
-    },
-    "Refresh Interval (min)": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fréquence d'actualisation (min)"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "数据更新间隔 (分钟)"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "資料更新間隔 (分鐘)"
           }
         }
       }
@@ -2902,7 +2202,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inverser l'ordre des appareils"
+            "value": "Inverser l’ordre des appareils"
           }
         },
         "zh-Hans": {
@@ -3007,75 +2307,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新掃描"
-          }
-        }
-      }
-    },
-    "Scan only the iPhone and iPad that you explicitly authorize via Bluetooth.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ne recherche en Bluetooth que les iPhone et iPad que vous avez autorisés."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅通过蓝牙扫描您明确授权的 iPhone 和 iPad."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "僅透過藍芽掃描您明確授權的 iPhone 和 iPad."
-          }
-        }
-      }
-    },
-    "Scan your iPhone / iPad / Apple Watch / VisionPro and other iDevices in your local network.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recherche vos iPhone, iPad, Apple Watch, Vision Pro et autres appareils Apple sur votre réseau local."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描局域网中所有属于您的 iPhone / iPad / Apple Watch / VisionPro 等设备."
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描區域網中所有屬於您的 iPhone / iPad / Apple Watch / VisionPro 等裝置."
-          }
-        }
-      }
-    },
-    "Scanner": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recherche"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "扫描设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "掃描設定"
           }
         }
       }
@@ -3218,29 +2449,6 @@
         }
       }
     },
-    "Show or hide this Mac's built-in battery in the Dock icon": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher ou masquer la batterie de ce Mac dans l'icône du Dock"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Dock 图标中显示此 Mac 的内置电池, 或将其从 Dock 图标上隐藏"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Dock 圖示中顯示此 Mac 的內建電池, 或將其從 Dock 圖示上隱藏"
-          }
-        }
-      }
-    },
     "Single Device Widget": {
       "extractionState": "manual",
       "localizations": {
@@ -3349,7 +2557,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'appareil s'est déconnecté avant que sa batterie ait pu être lue."
+            "value": "L’appareil s’est déconnecté avant que sa batterie ait pu être lue."
           }
         },
         "zh-Hans": {
@@ -3372,7 +2580,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La connexion précédente n'est pas encore fermée. Patientez un instant et réessayez."
+            "value": "La connexion précédente n’est pas encore fermée. Patientez un instant et réessayez."
           }
         },
         "zh-Hans": {
@@ -3408,29 +2616,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone / iPad 藍牙探索不支援此裝置。"
-          }
-        }
-      }
-    },
-    "Try to get the battery usage of any Bluetooth device that AirBattery Plus can find\n\nWARNING: This is a BETA feature and may cause unexpected errors!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tente de lire la batterie de tout appareil Bluetooth qu'AirBattery Plus peut trouver\n\nATTENTION : fonction en bêta, qui peut provoquer des erreurs inattendues !"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "尝试扫描周边所有的 BLE 设备, 即使它可能不属于您\n\n请注意: 这是一项测试版功能, 可能会导致未知的错误!"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "嘗試掃描周邊所有的 BLE 裝置, 即使它可能不屬於您\n\n請注意: 這是一項測試版功能, 可能會導致未知的錯誤!"
           }
         }
       }
@@ -3504,29 +2689,6 @@
         }
       }
     },
-    "Update": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mise à jour"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新设置"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "更新設定"
-          }
-        }
-      }
-    },
     "Widget": {
       "extractionState": "manual",
       "localizations": {
@@ -3556,7 +2718,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vos données sont chiffrées avec l'identifiant de groupe : ne le communiquez à personne."
+            "value": "Vos données sont chiffrées avec l’identifiant de groupe : ne le communiquez à personne."
           }
         },
         "zh-Hans": {
@@ -3737,17 +2899,6 @@
         }
       }
     },
-    "This isn’t a group code. It starts with nc2- followed by 26 letters and digits.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce n'est pas un code de groupe. Il commence par nc2- suivi de 26 lettres et chiffres."
-          }
-        }
-      }
-    },
     "Join": {
       "extractionState": "manual",
       "localizations": {
@@ -3820,7 +2971,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Saisissez ce code sur vos autres Mac avec « Rejoindre un groupe ». Ne le communiquez à personne d'autre."
+            "value": "Saisissez ce code sur vos autres Mac avec « Rejoindre un groupe ». Ne le communiquez à personne d’autre."
           }
         }
       }
@@ -3847,24 +2998,13 @@
         }
       }
     },
-    "No other Mac connected yet. They need to be on the same network, with Nearcast on.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun autre Mac connecté pour l'instant. Ils doivent être sur le même réseau, avec Nearcast activé."
-          }
-        }
-      }
-    },
     "Nearcast stops on this Mac.": {
       "extractionState": "manual",
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Nearcast s'arrête sur ce Mac."
+            "value": "Nearcast s’arrête sur ce Mac."
           }
         }
       }
@@ -3913,17 +3053,6 @@
         }
       }
     },
-    "AirBattery Plus is running from a temporary copy. Move it to the Applications folder, then open it from there.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus s'exécute depuis une copie temporaire. Déplacez-la dans le dossier Applications, puis ouvrez-la depuis celui-ci."
-          }
-        }
-      }
-    },
     "Updates Blocked": {
       "extractionState": "manual",
       "localizations": {
@@ -3942,17 +3071,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier la commande"
-          }
-        }
-      }
-    },
-    "macOS keeps apps downloaded with a browser in quarantine, which blocks the updater of an app that isn’t notarized. Copy the command, run it once in Terminal, then relaunch AirBattery Plus.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS met en quarantaine les apps téléchargées avec un navigateur, ce qui bloque la mise à jour d'une app non notarisée. Copiez la commande, lancez-la une fois dans le Terminal, puis relancez AirBattery Plus."
           }
         }
       }
@@ -4166,17 +3284,6 @@
         }
       }
     },
-    "Beta versions bring new features earlier, but are less tested. If you turn this off, you keep the version you have until the next final version.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les versions bêta apportent les nouveautés plus tôt, mais sont moins testées. Si vous désactivez ce réglage, vous gardez votre version jusqu’à la prochaine version finale."
-          }
-        }
-      }
-    },
     "Beta": {
       "extractionState": "manual",
       "localizations": {
@@ -4195,6 +3302,699 @@
           "stringUnit": {
             "state": "translated",
             "value": "En savoir plus"
+          }
+        }
+      }
+    },
+    "How the app starts, shows up and updates.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage, affichage et mises à jour de l’app."
+          }
+        }
+      }
+    },
+    "In the Dock, the app uses a little more energy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le Dock, l’app consomme un peu plus d’énergie."
+          }
+        }
+      }
+    },
+    "Updates": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises à jour"
+          }
+        }
+      }
+    },
+    "Check automatically": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher automatiquement"
+          }
+        }
+      }
+    },
+    "Download automatically": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Télécharger automatiquement"
+          }
+        }
+      }
+    },
+    "New features earlier, but less tested. If you turn this off, you keep your version until the next final one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveautés plus tôt, mais moins testées. Si vous désactivez ce réglage, vous gardez votre version jusqu’à la prochaine version finale."
+          }
+        }
+      }
+    },
+    "Version %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@"
+          }
+        }
+      }
+    },
+    "Check…": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher…"
+          }
+        }
+      }
+    },
+    "Terminal": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
+          }
+        }
+      }
+    },
+    "The abtp command lists all your devices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La commande abtp affiche tous vos appareils."
+          }
+        }
+      }
+    },
+    "Need help?": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besoin d’aide ?"
+          }
+        }
+      }
+    },
+    "Find a missing device, or prepare a bug report.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouver un appareil manquant, ou préparer un rapport de bogue."
+          }
+        }
+      }
+    },
+    "The devices the app looks for around this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les appareils que l’app cherche autour de ce Mac."
+          }
+        }
+      }
+    },
+    "iPhone, iPad and Apple Watch": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone, iPad et Apple Watch"
+          }
+        }
+      }
+    },
+    "Search on the network": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher sur le réseau"
+          }
+        }
+      }
+    },
+    "With a cable or over Wi-Fi, once the device has trusted this Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un câble ou en Wi-Fi, une fois ce Mac autorisé sur l’appareil."
+          }
+        }
+      }
+    },
+    "Search over Bluetooth": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher en Bluetooth"
+          }
+        }
+      }
+    },
+    "Only the iPhones and iPads you authorize, without their Apple Watch.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement les iPhone et iPad que vous autorisez, sans leur Apple Watch."
+          }
+        }
+      }
+    },
+    "Manage…": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gérer…"
+          }
+        }
+      }
+    },
+    "The first reading can take 10 minutes or more, and the iPad’s battery may drain faster.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La première lecture peut prendre 10 minutes ou plus, et l’iPad peut se décharger plus vite."
+          }
+        }
+      }
+    },
+    "Bluetooth Accessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accessoires Bluetooth"
+          }
+        }
+      }
+    },
+    "Search for accessories": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechercher les accessoires"
+          }
+        }
+      }
+    },
+    "AirPods, mice, keyboards, headphones, game controllers.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods, souris, claviers, casques, manettes."
+          }
+        }
+      }
+    },
+    "Other brands": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres marques"
+          }
+        }
+      }
+    },
+    "Reads more accessories. Their level comes when they reconnect, or when the Mac wakes up.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lit plus d’accessoires. Leur niveau arrive quand ils se reconnectent, ou quand le Mac sort de veille."
+          }
+        }
+      }
+    },
+    "All devices in range": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les appareils à portée"
+          }
+        }
+      }
+    },
+    "Decline any pairing request from a device that isn’t yours, then block it in Devices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refusez toute demande de jumelage d’un appareil qui n’est pas à vous, puis bloquez-le dans Appareils."
+          }
+        }
+      }
+    },
+    "Reading": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture"
+          }
+        }
+      }
+    },
+    "Refresh every": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actualiser toutes les"
+          }
+        }
+      }
+    },
+    "How often batteries are read.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La fréquence de lecture des batteries."
+          }
+        }
+      }
+    },
+    "Group earbuds": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regrouper les écouteurs"
+          }
+        }
+      }
+    },
+    "Left and right show as one device when their levels differ by less than this.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un seul appareil pour les deux quand leurs niveaux diffèrent de moins que cette valeur."
+          }
+        }
+      }
+    },
+    "Select only your iPhone or iPad": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne choisissez que votre iPhone ou iPad"
+          }
+        }
+      }
+    },
+    "Macs and Apple Watches may be listed too. Open Personal Hotspot on your device and move it close to the Mac before connecting.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Des Mac et des Apple Watch peuvent aussi apparaître. Ouvrez Partage de connexion sur votre appareil et approchez-le du Mac avant de le jumeler."
+          }
+        }
+      }
+    },
+    "On your first Mac. You get a code for the others.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur votre premier Mac. Vous obtenez un code pour les autres."
+          }
+        }
+      }
+    },
+    "With the code shown on your other Mac.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec le code affiché sur votre autre Mac."
+          }
+        }
+      }
+    },
+    "Create": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer"
+          }
+        }
+      }
+    },
+    "Join…": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rejoindre…"
+          }
+        }
+      }
+    },
+    "This isn’t a group code": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce n’est pas un code de groupe"
+          }
+        }
+      }
+    },
+    "It starts with nc2- followed by 26 letters and digits.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il commence par nc2-, suivi de 26 lettres et chiffres."
+          }
+        }
+      }
+    },
+    "For your Macs only": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour vos Mac seulement"
+          }
+        }
+      }
+    },
+    "No other Mac connected yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun autre Mac connecté pour l’instant"
+          }
+        }
+      }
+    },
+    "They need to be on the same network, with Nearcast on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils doivent être sur le même réseau, avec Nearcast activé."
+          }
+        }
+      }
+    },
+    "What the icons show, and in what order.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que montrent les icônes, et dans quel ordre."
+          }
+        }
+      }
+    },
+    "The icon shows this Mac’s battery.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’icône montre la batterie de ce Mac."
+          }
+        }
+      }
+    },
+    "Device List": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Liste des appareils"
+          }
+        }
+      }
+    },
+    "Also in the Dock icon and the widgets.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussi dans l’icône du Dock et les widgets."
+          }
+        }
+      }
+    },
+    "This Mac’s battery in the Dock icon.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La batterie de ce Mac dans l’icône du Dock."
+          }
+        }
+      }
+    },
+    "The Dock icon cycles through all your devices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’icône du Dock fait défiler tous vos appareils."
+          }
+        }
+      }
+    },
+    "How the widgets list your devices and refresh.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordre des appareils dans les widgets, et leur actualisation."
+          }
+        }
+      }
+    },
+    "If a widget looks stuck.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si un widget semble figé."
+          }
+        }
+      }
+    },
+    "What the app shows, and what it ignores.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que l’app affiche, et ce qu’elle ignore."
+          }
+        }
+      }
+    },
+    "Test values, for development only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Valeurs d’essai, pour le développement seulement."
+          }
+        }
+      }
+    },
+    "Add…": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter…"
+          }
+        }
+      }
+    },
+    "macOS blocks them for an app downloaded with a browser. Copy the command, run it once in Terminal, then relaunch the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS les bloque pour une app téléchargée avec un navigateur. Copiez la commande, lancez-la une fois dans le Terminal, puis relancez l’app."
+          }
+        }
+      }
+    },
+    "Move AirBattery Plus to the Applications folder, then open it from there.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Placez AirBattery Plus dans le dossier Applications, puis ouvrez-la depuis celui-ci."
+          }
+        }
+      }
+    },
+    "Battery Alert": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerte de batterie"
+          }
+        }
+      }
+    },
+    "Alert for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alerte pour %@"
+          }
+        }
+      }
+    },
+    "macOS sends you a notification.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS vous envoie une notification."
+          }
+        }
+      }
+    },
+    "Charging Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Charge terminée"
+          }
+        }
+      }
+    },
+    "Below": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En dessous de"
+          }
+        }
+      }
+    },
+    "Above": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au-dessus de"
+          }
+        }
+      }
+    },
+    "With a sound": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec un son"
           }
         }
       }

@@ -37,6 +37,7 @@ enum Style {
     static let sheetSize = NSSize(width: 460, height: 500)
     static let reportSize = NSSize(width: 520, height: 520)
     static let alertWidth: CGFloat = 400
+    static let sliderLabelWidth: CGFloat = 96
 }
 
 /// State of a check, always shown with the same symbol and color.
@@ -198,6 +199,8 @@ struct BetaBadge: View {
 /// A label, an explanation under it, and a control on the right (or below, for a long button).
 struct Row<Control: View, Below: View>: View {
     var symbol: String?
+    /// Name of a device icon, instead of a symbol.
+    var icon: String?
     var color: Color = .accentColor
     /// Read by VoiceOver when the symbol says something the text doesn't.
     var symbolLabel: String?
@@ -205,12 +208,24 @@ struct Row<Control: View, Below: View>: View {
     var detail: String?
     var more: URL?
     var beta = false
+    /// Belongs to the row above, like a Watch to its iPhone.
+    var isChild = false
+    /// Greyed out, while its control still works.
+    var isDimmed = false
     @ViewBuilder let control: () -> Control
     @ViewBuilder let below: () -> Below
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         HStack(spacing: Style.rowSpacing) {
+            if let icon = icon {
+                Image(icon)
+                    .resizable()
+                    .aspectRatio(contentMode: .fit)
+                    .frame(width: Style.symbolWidth, height: Style.symbolWidth)
+                    .opacity(isDimmed ? 0.5 : 1)
+                    .accessibilityHidden(true)
+            }
             HStack(alignment: .firstTextBaseline, spacing: Style.rowSpacing) {
                 if let symbol = symbol {
                     Image(systemName: symbol)
@@ -224,7 +239,7 @@ struct Row<Control: View, Below: View>: View {
                     HStack(spacing: 6) {
                         Text(title)
                             .font(.system(size: Style.textSize))
-                            .foregroundColor(isEnabled ? .primary : .secondary)
+                            .foregroundColor(isEnabled && !isDimmed ? .primary : .secondary)
                         if beta { BetaBadge() }
                     }
                     if let detail = detail { detailText(detail) }
@@ -235,6 +250,7 @@ struct Row<Control: View, Below: View>: View {
             Spacer(minLength: 0)
             control()
         }
+        .padding(.leading, isChild ? Style.symbolWidth : 0)
         .cardRow()
     }
 
@@ -252,10 +268,10 @@ struct Row<Control: View, Below: View>: View {
 }
 
 extension Row where Below == EmptyView {
-    init(symbol: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
-         more: URL? = nil, beta: Bool = false, @ViewBuilder control: @escaping () -> Control) {
-        self.init(symbol: symbol, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more, beta: beta,
-                  control: control) { EmptyView() }
+    init(symbol: String? = nil, icon: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
+         more: URL? = nil, beta: Bool = false, isChild: Bool = false, isDimmed: Bool = false, @ViewBuilder control: @escaping () -> Control) {
+        self.init(symbol: symbol, icon: icon, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more, beta: beta,
+                  isChild: isChild, isDimmed: isDimmed, control: control) { EmptyView() }
     }
 }
 
@@ -284,12 +300,20 @@ struct ToggleRow: View {
 
     var body: some View {
         Row(symbol: symbol, title: title, detail: detail, more: more, beta: beta) {
-            Toggle(title, isOn: $isOn)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
-                .accessibilityHint(detail ?? "")
+            SwitchControl(title: title, isOn: $isOn).accessibilityHint(detail ?? "")
         }
+    }
+}
+
+struct SwitchControl: View {
+    let title: String
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Toggle(title, isOn: $isOn)
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .controlSize(.small)
     }
 }
 

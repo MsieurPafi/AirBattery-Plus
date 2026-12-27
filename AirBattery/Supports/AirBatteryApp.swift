@@ -55,8 +55,8 @@ struct AirBatteryApp: App {
                                 guard let nsSplitView = findNSSplitVIew(view: w.contentView),
                                       let controller = nsSplitView.delegate as? NSSplitViewController else { return }
                                 controller.splitViewItems.first?.canCollapse = false
-                                controller.splitViewItems.first?.minimumThickness = 175
-                                controller.splitViewItems.first?.maximumThickness = 175
+                                controller.splitViewItems.first?.minimumThickness = Style.sidebarWidth
+                                controller.splitViewItems.first?.maximumThickness = Style.sidebarWidth
                                 w.orderFront(nil)
                             }
                         })
@@ -218,8 +218,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 "hideLevel": 90,
                 "nearCast": false,
                 "readBTHID": true,
-                "whitelistMode": false,
-                "neverRemindMe": [String]()
+                "whitelistMode": false
             ]
         )
         
@@ -341,26 +340,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "AirBattery menu bar monitoring")
 
-        // The welcome window already explains what the tips below say
         if FirstLaunch.pending { openWelcome() }
         Highlights.showIfNeeded()
 
-        if !FirstLaunch.pending && (showOn == "dock" || showOn == "both") {
-            let tipID = "ab.docktile-power.note"
-            let never = (ud.stringArray(forKey: "neverRemindMe") ?? [])
-            if !never.contains(tipID) {
-                let alert = createAlert(title: "AirBattery Plus Tips".local, message: "Displaying AirBattery Plus on the Dock will consume more power, it is better to use Menu Bar mode or Widgets.".local, button1: "Don't remind me again", button2: "OK")
-                if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
-            }
-        }
-        
         if readBTHID {
-            let tipID = "ab.third-party-device.note"
-            let never = (ud.stringArray(forKey: "neverRemindMe") ?? [])
-            if !never.contains(tipID) && !FirstLaunch.pending {
-                let alert = createAlert(title: "AirBattery Plus Tips".local, message: "If some of your devices shows battery level in the Bluetooth menu, but AirBattery Plus doesn't find it. Try disconnecting and reconnecting it, and wait a few minutes.".local, button1: "Don't remind me again", button2: "OK")
-                if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
-            }
             // Bootstrap Enhanced HID scan incrementally with a short initial window
             FirstLaunch.whenReady {
                 DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
@@ -492,12 +475,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func applicationDockMenu(_ sender: NSApplication) -> NSMenu? {
         dockWindow.orderOut(nil)
         return menu
-    }
-}
-
-class NNSWindow: NSWindow {
-    override var canBecomeKey: Bool {
-        return true
     }
 }
 

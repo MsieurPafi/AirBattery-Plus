@@ -113,6 +113,8 @@ class LogReader {
 extension String {
     var boolValue: Bool { return (self as NSString).boolValue }
     var local: String { return NSLocalizedString(self, comment: "") }
+
+    func local(_ arguments: CVarArg...) -> String { return String(format: local, arguments: arguments) }
 }
 
 extension NSMenuItem {
