@@ -1,0 +1,82 @@
+//
+//  DeviceEntry.swift
+//  Shared by the app, the widget, the login helper and abt; tested with `swift test`.
+//
+//  Settings that name a device: alerts, pinned and hidden devices (issue #56, D-034). They were
+//  lists of names, lost when a device was renamed. An entry now also holds the device's
+//  permanent identifier, added as soon as there is no doubt which device it means.
+//
+
+import Foundation
+
+/// What an entry is compared with.
+struct EntryTarget {
+    var name: String
+    /// Permanent identifier (DeviceRegistry). Nil for this Mac, or without a registry.
+    var id: String?
+    /// Another Mac's device (Nearcast): its identifier comes from that Mac's registry, so the
+    /// same device has another one here. The name still counts.
+    var isRemote = false
+}
+
+protocol DeviceEntry {
+    var name: String { get set }
+    var stableID: String? { get set }
+}
+
+extension DeviceEntry {
+    func matches(_ target: EntryTarget) -> Bool {
+        if let stableID = stableID, let id = target.id {
+            if stableID == id { return true }
+            if !target.isRemote { return false }
+        }
+        return DeviceIdentity.sameName(name, target.name)
+    }
+}
+
+struct DeviceRef: DeviceEntry, Codable, Equatable {
+    var name: String
+    var stableID: String? = nil
+
+    /// The names stay in the setting used by older versions, which only know them; the
+    /// identifiers are saved beside. A name without identifier was added by an older version.
+    static func merge(names: [String], saved: [DeviceRef]) -> [DeviceRef] {
+        var saved = saved
+        return names.map { name in
+            guard let index = saved.firstIndex(where: { $0.name == name }) else { return DeviceRef(name: name) }
+            return saved.remove(at: index)
+        }
+    }
+}
+
+extension Array where Element: DeviceEntry {
+    func contains(_ target: EntryTarget) -> Bool { return contains { $0.matches(target) } }
+
+    /// The entry of a device: with its identifier rather than only its name.
+    func entry(for target: EntryTarget) -> Element? {
+        return first { $0.stableID != nil && $0.stableID == target.id } ?? first { $0.matches(target) }
+    }
+
+    /// Ties the entries that only have a name to their device, and follows renamed devices.
+    /// - `devices`: this Mac's listed devices.
+    /// - `isKnown`: whether an identifier is in the registry; it isn't after the registry was
+    ///   lost, and the name is then all that's left.
+    /// - `isOnlyOne`: whether no other known device has the same name.
+    func bound(to devices: [EntryTarget], isKnown: (String) -> Bool, isOnlyOne: (String) -> Bool) -> [Element] {
+        var result = self
+        for index in result.indices {
+            if let id = result[index].stableID, !isKnown(id) { result[index].stableID = nil }
+            if let id = result[index].stableID {
+                if let device = devices.first(where: { $0.id == id }), !DeviceIdentity.sameName(device.name, result[index].name) {
+                    result[index].name = device.name
+                }
+                continue
+            }
+            let matches = devices.filter { $0.id != nil && result[index].matches($0) }
+            guard matches.count == 1, let id = matches[0].id, isOnlyOne(id),
+                  !result.contains(where: { $0.stableID == id }) else { continue }
+            result[index].stableID = id
+        }
+        return result
+    }
+}

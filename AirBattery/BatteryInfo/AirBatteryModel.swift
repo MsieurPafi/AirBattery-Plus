@@ -38,6 +38,13 @@ struct Device: Hashable, Codable, ListedDevice {
     var stableID: String? = nil
     /// The parent's identifier: sources give its `deviceID`, updateDevice makes it permanent.
     var parentID: String? = nil
+    /// Read from another Mac's data: set by ncGetAll, never sent.
+    var isRemote: Bool? = nil
+
+    /// To look it up in the settings (alerts, pinned and hidden devices).
+    var target: EntryTarget { return EntryTarget(name: deviceName, id: stableID, isRemote: isRemote ?? false) }
+    /// Identifies the device while the app runs, even next to another one with the same name.
+    var key: String { return stableID ?? deviceName }
     
     public func hash(into hasher: inout Hasher) {
         hasher.combine(hasBattery)
@@ -137,19 +144,52 @@ class AirBatteryModel {
         }
     }
 
+    /// Pinned and hidden devices. The settings of older versions keep the names (going back to
+    /// one loses nothing); the permanent identifiers are saved beside.
+    enum DeviceList: String {
+        case pinned = "pinnedList", hidden = "blackList"
+
+        private var refsKey: String { return rawValue + "IDs" }
+
+        var refs: [DeviceRef] {
+            let saved = ud.data(forKey: refsKey).flatMap { try? JSONDecoder().decode([DeviceRef].self, from: $0) } ?? []
+            return DeviceRef.merge(names: ud.stringArray(forKey: rawValue) ?? [], saved: saved)
+        }
+
+        func save(_ refs: [DeviceRef]) {
+            ud.set(refs.map { $0.name }, forKey: rawValue)
+            ud.set(try? JSONEncoder().encode(refs), forKey: refsKey)
+        }
+
+        func add(_ device: Device) {
+            let refs = self.refs
+            if refs.contains(device.target) { return }
+            // Another Mac's identifier means nothing here
+            save(refs + [DeviceRef(name: device.deviceName, stableID: device.isRemote == true ? nil : device.stableID)])
+        }
+
+        func remove(_ device: Device) { save(refs.filter { !$0.matches(device.target) }) }
+    }
+
+    /// See `Array.bound(to:isKnown:isOnlyOne:)`. Nil when nothing changes.
+    static func bind<T: DeviceEntry & Equatable>(_ entries: [T]) -> [T]? {
+        guard let registry = registry, !entries.isEmpty else { return nil }
+        let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown, isOnlyOne: registry.isOnlyOneNamed)
+        return bound == entries ? nil : bound
+    }
+
     static func getBlackList() -> [Device] {
-        let blackList = (ud.stringArray(forKey: "blackList") ?? [])
-        let devices = getAll(noFilter: true)
-        return devices.filter({ blackList.containsDeviceName($0.deviceName) })
+        let hidden = DeviceList.hidden.refs
+        return getAll(noFilter: true).filter { hidden.contains($0.target) }
     }
     
     static func getAll(reverse: Bool = false, noFilter: Bool = false) -> [Device] {
         let thisMac = ud.string(forKey: "deviceName")
         let disappearTime = (ud.object(forKey: "disappearTime") as? Int ?? 20)
-        let blackList = (ud.stringArray(forKey: "blackList") ?? [])
+        let hidden = noFilter ? [] : DeviceList.hidden.refs
         let now = Double(Date().timeIntervalSince1970)
         var list = (reverse ? Array(Devices.reversed()) : Devices).filter { (now - $0.lastUpdate < Double(disappearTime * 60)) }
-        if !noFilter { list = list.filter { !blackList.containsDeviceName($0.deviceName) && !$0.isHidden } }
+        if !noFilter { list = list.filter { !hidden.contains($0.target) && !$0.isHidden } }
         return DeviceOrder.nested(list, thisMac: thisMac).filter({ !checkIfBlocked(name: $0.deviceName) })
     }
     
@@ -321,6 +361,7 @@ class AirBatteryModel {
             .filter { !localDevices.contains($0.deviceName) && !isBlocked($0.deviceName, by: filter) }
         if let first = devices.first { if !list.contains(first) && list.count != 0 { list.insert(first, at: 0) }}
         if let first = list.first { if list.count == 1 && !first.hasBattery { return [] }}
+        for index in list.indices { list[index].isRemote = true }
         return list
     }
     

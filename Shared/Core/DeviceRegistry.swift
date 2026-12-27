@@ -155,6 +155,15 @@ struct DeviceRegistry: Codable, Equatable {
         return records.first { $0.aliases.contains(alias) }?.id
     }
 
+    /// Whether no other device in the registry could go by this one's name.
+    func isOnlyOneNamed(_ stableID: String) -> Bool {
+        guard let record = record(id: stableID) else { return false }
+        return !records.contains {
+            $0.id != record.id && DeviceIdentity.sameName($0.name, record.name)
+                && DeviceFamily($0.type).isCompatible(with: DeviceFamily(record.type))
+        }
+    }
+
     private func match(alias: String, name: String, type: String, paired: () -> Set<String>?) -> Int? {
         let candidates = records.indices.filter {
             DeviceIdentity.sameName(records[$0].name, name)
@@ -285,6 +294,10 @@ final class DeviceRegistryStore {
     var records: [DeviceRecord] { lock.lock(); defer { lock.unlock() }; return registry.records }
 
     func knownID(_ alias: String) -> String? { lock.lock(); defer { lock.unlock() }; return registry.knownID(alias) }
+
+    func isKnown(_ stableID: String) -> Bool { lock.lock(); defer { lock.unlock() }; return registry.record(id: stableID) != nil }
+
+    func isOnlyOneNamed(_ stableID: String) -> Bool { lock.lock(); defer { lock.unlock() }; return registry.isOnlyOneNamed(stableID) }
 
     func isIdentified(_ stableID: String) -> Bool {
         lock.lock(); defer { lock.unlock() }

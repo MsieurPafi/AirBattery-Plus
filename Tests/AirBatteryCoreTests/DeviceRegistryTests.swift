@@ -85,6 +85,15 @@ final class DeviceRegistryTests: XCTestCase {
         XCTAssertNil(registry.knownID(mac2))
     }
 
+    func testOnlyOneNamed() throws {
+        let a = try XCTUnwrap(see(udid, "iPhone", "iPhone"))
+        see(mac, "iPhone", "Headphones")
+        XCTAssertTrue(registry.isOnlyOneNamed(a))
+        see(udid2, "iPhone", "iPhone")
+        XCTAssertFalse(registry.isOnlyOneNamed(a))
+        XCTAssertFalse(registry.isOnlyOneNamed("unknown"))
+    }
+
     func testPairedDevicesAreOnlyReadOnAConflict() {
         var reads = 0
         for id in [mac, mac, uuid, mac2, mac2] {

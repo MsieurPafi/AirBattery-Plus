@@ -8,18 +8,63 @@
 import SwiftUI
 import UserNotifications
 
-struct btAlert: Codable, Equatable {
-    let name: String
+struct btAlert: Codable, Equatable, DeviceEntry {
+    var name: String
     let full: Int
     let fullOn: Bool
     let fullSound: Bool
     let low: Int
     let lowOn: Bool
     let lowSound: Bool
+    /// Permanent identifier, nil until it is known. Alerts saved by older versions have none.
+    var stableID: String? = nil
+
+    static var saved: [btAlert] { return ud.get(objectType: [btAlert].self, forKey: "alertList") ?? [] }
+
+    static func save(_ alerts: [btAlert]) { ud.set(object: alerts, forKey: "alertList") }
+
+    /// A new alert, with the default thresholds.
+    init(for device: Device) {
+        self.init(name: device.deviceName, full: 80, fullOn: true, fullSound: true, low: 20, lowOn: true, lowSound: true,
+                  stableID: device.isRemote == true ? nil : device.stableID)
+    }
+
+    init(name: String, full: Int, fullOn: Bool, fullSound: Bool, low: Int, lowOn: Bool, lowSound: Bool, stableID: String? = nil) {
+        self.name = name
+        self.full = full
+        self.fullOn = fullOn
+        self.fullSound = fullSound
+        self.low = low
+        self.lowOn = lowOn
+        self.lowSound = lowSound
+        self.stableID = stableID
+    }
+
+    /// Replaces `old`, or adds the alert.
+    static func replace(_ old: btAlert?, with new: btAlert) -> [btAlert] {
+        let alerts = saved.filter { $0 != old && !$0.isSameEntry(as: new) } + [new]
+        save(alerts)
+        return alerts
+    }
+
+    /// The alert may have got its identifier while its window was open.
+    func isSameEntry(as other: btAlert) -> Bool {
+        if let id = stableID, let otherID = other.stableID { return id == otherID }
+        return DeviceIdentity.sameName(name, other.name)
+    }
+}
+
+/// Alerts, pinned and hidden devices: see `Array.bound(to:isKnown:isOnlyOne:)`.
+func bindDeviceSettings() {
+    if let alerts = AirBatteryModel.bind(btAlert.saved) { btAlert.save(alerts) }
+    for list in [AirBatteryModel.DeviceList.pinned, .hidden] {
+        if let refs = AirBatteryModel.bind(list.refs) { list.save(refs) }
+    }
 }
 
 struct AlertInputView: View {
     @State private var name: String
+    private let alert: btAlert
     @State private var full: Int
     @State private var low: Int
     @State private var fullOn: Bool
@@ -27,13 +72,14 @@ struct AlertInputView: View {
     @State private var fullSound: Bool
     @State private var lowSound: Bool
     @State private var overCloseButton = false
-    @State private var alertList = ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []
+    @State private var alertList = btAlert.saved
 
     var iconName: String
     var onConfirm: (btAlert) -> Void
     var onCancel: () -> Void
 
     init(alert: btAlert, iconName: String, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void) {
+        self.alert = alert
         _name = State(initialValue: alert.name)
         _full = State(initialValue: alert.full)
         _low = State(initialValue: alert.low)
@@ -123,12 +169,11 @@ struct AlertInputView: View {
                 .padding([.leading, .trailing], 5)
                 .padding([.top, .bottom], 10)
                 HStack(spacing: 16) {
-                    let canDelete = alertList.map({$0.name}).containsDeviceName(name)
+                    let canDelete = alertList.contains { $0.isSameEntry(as: alert) }
                     if canDelete {
                         Button(action: {
-                            alertList = ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []
-                            alertList.removeAll(where: { DeviceIdentity.sameName($0.name, name) })
-                            ud.set(object: alertList, forKey: "alertList")
+                            alertList = btAlert.saved.filter { !$0.isSameEntry(as: alert) }
+                            btAlert.save(alertList)
                             onCancel()
                         }, label: {
                             Text("Delete")
@@ -137,7 +182,7 @@ struct AlertInputView: View {
                         })
                     }
                     Button(action: {
-                        let alert = btAlert(name: name, full: full, fullOn: fullOn, fullSound: fullSound, low: low, lowOn: lowOn, lowSound: lowSound)
+                        let alert = btAlert(name: name, full: full, fullOn: fullOn, fullSound: fullSound, low: low, lowOn: lowOn, lowSound: lowSound, stableID: self.alert.stableID)
                         onConfirm(alert)
                     }, label: {
                         Text("Save").frame(width: canDelete ? 135 : 302, height: 30)
@@ -215,28 +260,28 @@ func batteryAlert() {
     let now = Date()
     lowPowerNoteDelay = lowPowerNoteDelay.filter { $0.value >= now.timeIntervalSince1970 }
     
-    let alertList = ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []
+    let alertList = btAlert.saved
     var allDevices = AirBatteryModel.getAll()
     allDevices.append(ib2ab(InternalBattery.status))
     let ncFiles = getFiles(withExtension: "json", in: ncFolder)
     for ncFile in ncFiles { allDevices += AirBatteryModel.ncGetAll(url: ncFile) }
     
-    for device in allDevices.filter({ alertList.map({$0.name}).containsDeviceName($0.deviceName) }) {
-        if let alert = alertList.first(where: { DeviceIdentity.sameName($0.name, device.deviceName) }) {
+    for device in allDevices {
+        if let alert = alertList.entry(for: device.target) {
             if device.batteryLevel < alert.low && device.isCharging == 0 && alert.lowOn {
-                if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { continue }
+                if let delay = lowPowerNoteDelay[device.key], delay > now.timeIntervalSince1970 { continue }
                 let title = "Low Battery".local
                 let body = String(format: "\"%@\" remaining battery %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.lowSound, delay: true, info: device.deviceName)
+                createNotification(title: title, message: body, alertSound: alert.lowSound, delay: true, info: device.key)
                 if nearCast {
                     netcastService.sendNotification(title: title, info: body)
                 }
             }
             if device.batteryLevel > alert.full && device.isCharging != 0 && alert.fullOn {
-                if let delay = lowPowerNoteDelay[device.deviceName], delay > now.timeIntervalSince1970 { continue }
+                if let delay = lowPowerNoteDelay[device.key], delay > now.timeIntervalSince1970 { continue }
                 let title = "Fully Charged".local
                 let body = String(format: "\"%@\" battery has reached %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.fullSound, delay: true, info: device.deviceName)
+                createNotification(title: title, message: body, alertSound: alert.fullSound, delay: true, info: device.key)
                 if nearCast {
                     netcastService.sendNotification(title: title, info: body)
                 }
