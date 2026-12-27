@@ -1625,3 +1625,11 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Fusions**, avec l'accord de Côme et un CI vert : #89 (`main` @ `f03a69c`), #90 (`main` @ `550eb35`).
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
+
+## 2026-12-27 — 1.15.0 publiée
+
+- **PR #91 fusionnée** (`main` @ `b74d2ba`), CI vert et accord de Côme. `gh pr merge` est resté figé sur le Mac alors que GitHub avait fusionné : le Mac était en veille sur batterie, réveillé 2 à 4 s toutes les 15 min (`pmset -g log`, « DarkWake »). Même cause pour les tests et la compilation, très lents. **À retenir :** vérifier l'état sur GitHub (`gh api …/pulls/<N>`) avant de relancer une fusion.
+- **DMG 1.15.0** (build 1150), même code que la 1.15.0-beta1, installé et validé par Côme (« On est tout bon pour la 1.15.0 ! »). App installée identique à celle du DMG (`CDHash` `4fc3ce4d…`).
+- **Publiée** : pre-release `v1.15.0` (tag sur `0c0fc5f`), SHA-256 du fichier téléchargé identique (`5ab8e780…`). Flux de mise à jour dans la PR de la branche `release/1.15.0`.
+
+**Prochaine étape :** CI puis fusion de la PR du flux ; ensuite identifiants stables (#56) pour la 1.16.
