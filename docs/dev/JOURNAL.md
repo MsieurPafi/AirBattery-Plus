@@ -1625,3 +1625,13 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Fusions**, avec l'accord de Côme et un CI vert : #89 (`main` @ `f03a69c`), #90 (`main` @ `550eb35`).
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
+
+## 2026-12-27 — Lot « aide et accueil » de la 2.0 codé en local
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3, départ `b74d2ba`, branche locale `feat/help-and-welcome` dans le worktree `worktrees/help-welcome` (pas poussée : #93 et #92 d'abord).
+**Fait :** H1, H4, H5, H6 (D-036). Entrées : bouton « ? » du menu, clic droit sur l'icône du Dock, Réglages › Général › Aide.
+**Vérifié :** 61 tests unitaires, `ci-checks.sh`, builds Debug (signé) et Release (non signé). Écrans rendus en PNG hors écran, en français (code temporaire, retiré). Vérifications et rapport exécutés sur ce Mac en ~2 s ; aucun nom d'appareil du rapport Bluetooth ni nom de Côme dans le texte produit. Copie Debug lancée avec `-demoWelcome YES` : aucune source démarrée avant la fermeture ; avec `-demoWhatsNew YES` : tout démarre normalement.
+**Échecs :** premier rendu bloqué, à cause du code de test (attente dans un bloc de la file principale), pas de l'app.
+**Pas testé :** clics réels, vrai premier lancement (réglages vides), iPhone branché non autorisé, accessoire connecté sans niveau, bouton « ? » dans le menu, macOS 12.
+**Pour tester sans effacer les réglages (Debug seulement) :** arguments `-demoWelcome YES` et `-demoWhatsNew YES`.
+**Prochaine étape :** test par Côme, fusion avec `feat/device-registry` (AirBatteryApp, ContentView), puis PR.

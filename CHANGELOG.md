@@ -6,6 +6,10 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### New
 
+- **"Why isn't my device showing?"** (the **?** in the menu, or **Settings › General › Help**): choose a kind of device, and the app checks the usual causes and offers a fix for each.
+- **Bug reports prepared by the app**, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.
+- **Welcome window on a first launch**: what to look for, what macOS will ask and why, and how to add an iPhone, an Apple Watch or an Apple Pencil. macOS's permission requests now come after it.
+- **"What's New" window**, once, after a big update.
 - **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
 
 ### Changes

@@ -34,7 +34,9 @@ Après une mise à jour, macOS peut continuer d'afficher l'ancienne icône de l'
 
 ## Premier lancement
 
-AirBattery Plus demande quelques autorisations. Leur raison d'être est expliquée dans [Autorisations et confidentialité](permissions-privacy.md).
+Sur un nouveau Mac, une fenêtre d'accueil demande quelles batteries vous voulez voir et explique comment ajouter un iPhone, une Apple Watch ou un Apple Pencil. Pour la rouvrir : **Réglages › Général › Aide › Premiers pas**.
+
+À sa fermeture, macOS demande quelques autorisations. Leur raison d'être est expliquée dans [Autorisations et confidentialité](permissions-privacy.md).
 
 - **Bluetooth** : pour lire les AirPods, les Beats et les accessoires Bluetooth.
 - **Réseau local** : pour l'iPhone, l'iPad et l'Apple Watch en Wi-Fi, et pour Nearcast.

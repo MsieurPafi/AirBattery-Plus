@@ -67,6 +67,7 @@ Les crédits (`*.lproj/Credits.rtf`) et `wificonnection.c` mentionnent toujours 
 
 Réactivées par D-026 (désactivées de la 1.7.0 à la 1.10.0, D-004) :
 - `Info.plist` : `SUFeedURL` = `https://raw.githubusercontent.com/MsieurPafi/AirBattery-Plus/main/appcast.xml`, `SUPublicEDKey` = clé du fork. Pas de `SUEnableAutomaticChecks` : Sparkle demande l'autorisation au deuxième lancement.
+- `AirBattery/Help/` (groupe synchronisé, textes dans `Help.xcstrings`) : aide, rapport de bogue, accueil et nouveautés (D-036). Logique pure et testée dans `Shared/Core` (`MissingDevice.swift`, `BugReport.swift`, `WhatsNew.swift`) ; `HelpFacts.swift` réunit les faits et `DeviceVisibility` les listes masqué/bloqué ; `HelpStyle.swift` porte toutes les valeurs de mise en forme.
 - `Supports/Sparkle.swift` : `updatesEnabled` (désormais `true`) démarre l'updater (`AirBatteryApp.swift`) et affiche « Mise à jour » et « Rechercher des mises à jour… » dans les réglages généraux.
 - `appcast.xml` à la racine, mis à jour par `scripts/update-appcast.sh <dmg>` (`generate_appcast` de Sparkle, clé lue dans le trousseau, notes tirées de `CHANGELOG.md`). Procédure : `CONTRIBUTING.md` § Releases.
 

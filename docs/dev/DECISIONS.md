@@ -328,3 +328,16 @@ Journal des décisions du fork (ADR léger). On ajoute, on n'efface pas : une d�
 Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut être pas mal »). L'historique est mis en doute par Côme (utilité).
 **Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
 **Validée par Côme :** oui (2026-12-24)
+
+## D-036 — Aide, rapport de bogue, accueil et nouveautés (lot 1 de la 2.0)   (2026-12-27, statut : acceptée pour le lot et la maquette de H1 ; détails à valider au test)
+**Contexte :** plan de la 2.0, lot « aide et accueil » (H1, H4, H5, H6). Côme a validé le lancement du lot et la maquette de H1.
+**Décision :**
+- **Vérifications en logique pure** (`Shared/Core/MissingDevice.swift`) : des faits en entrée, une liste de points en sortie, sans texte. Un point que l'app ne sait pas vérifier est gris (« Accès au réseau local », nom masqué de type inconnu), jamais vert.
+- **iPhone pas autorisé :** `ideviceinfo` répond en mode simple (`-s`) mais pas en mode jumelé.
+- **Rapport de bogue :** jamais envoyé, ni placé dans l'adresse GitHub ouverte. Les sections n'écrivent que « Device N » ; tout le texte passe ensuite par `Redactor` (noms connus, nom de l'utilisateur, adresses, UDID, IP, code de groupe). Les noms génériques (« iPhone ») restent.
+- **Premier lancement :** reconnu à l'absence de `deviceName`, que l'app écrit à chaque lancement. Les sources et les demandes d'autorisation attendent la fermeture de la fenêtre. L'astuce « BT menu » ne s'affiche pas ce jour-là.
+- **Nouveautés :** une entrée par grosse version dans `Highlights.all` ; dernière version lancée dans `lastVersion`. Un testeur de la bêta 2.0 ne verra donc la fenêtre qu'à sa première bêta.
+- **Catalogue de textes à part** (`Help.xcstrings`), pour ne pas entrer en conflit avec les autres branches. Anglais et français ; le chinois retombe sur l'anglais.
+
+**Conséquences :** `DeviceVisibility` repose sur les noms : à passer aux identifiants avec #56. Les valeurs de `HelpStyle` suivent des règles d'interface encore provisoires.
+**Validée par Côme :** lot et maquette de H1, oui (2026-12-27) ; le reste, à voir au test.

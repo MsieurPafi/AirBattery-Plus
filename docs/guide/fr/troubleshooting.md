@@ -2,6 +2,9 @@
 
 [Guide](README.md) · [English](../en/troubleshooting.md)
 
+**Un appareil manque.**
+Cliquez sur **?** dans le menu d'AirBattery Plus (ou **Réglages › Général › Aide**) et choisissez le type d'appareil : l'app vérifie les causes habituelles (réglages, Bluetooth, iPhone qui n'a pas autorisé le Mac, appareils masqués ou bloqués) et propose une solution pour chacune. Les réponses ci-dessous donnent plus de détails.
+
 **macOS refuse d'ouvrir l'app.**
 Elle n'est pas notarisée : autorisez-la une fois dans **Réglages Système › Confidentialité et sécurité › Ouvrir quand même**.
 
@@ -36,4 +39,4 @@ Ouvrez AirBattery Plus. Si le widget semble encore figé : **Réglages › Widg
 macOS garde les icônes des apps en cache. Elles se rafraîchissent d'elles-mêmes, ou à la prochaine ouverture de session.
 
 **Autre chose ne va pas.**
-Ouvrez une *issue* sur [GitHub](https://github.com/MsieurPafi/AirBattery-Plus/issues) (en anglais ou en français) avec votre version de macOS, la version de l'app et, si possible, ses journaux (voir [Autorisations et confidentialité](permissions-privacy.md#journaux)).
+Choisissez **Réglages › Général › Aide › Préparer un rapport de bogue…** : l'app réunit sa version, ses réglages, le résultat de ses vérifications et ses derniers messages, avec les noms, adresses et identifiants masqués. Rien n'est envoyé. Relisez le rapport, puis collez-le dans un ticket sur [GitHub](https://github.com/MsieurPafi/AirBattery-Plus/issues) (en anglais ou en français).
