@@ -29,10 +29,10 @@ enum Style {
     static let symbolSize: CGFloat = 18
     static let symbolWidth: CGFloat = 24
     static let deviceIconSize: CGFloat = 32
-    static let numberFieldWidth: CGFloat = 40
+    static let numberFieldWidth: CGFloat = 44
 
-    static let sidebarWidth: CGFloat = 175
-    static let settingsSize = NSSize(width: 640, height: 500)
+    static let sidebarWidth: CGFloat = 205
+    static let settingsSize = NSSize(width: 670, height: 500)
     static let helpSize = NSSize(width: 400, height: 540)
     static let sheetSize = NSSize(width: 460, height: 500)
     static let reportSize = NSSize(width: 520, height: 520)
@@ -124,7 +124,9 @@ struct Page<Content: View, Buttons: View>: View {
                     .padding(.top, Style.cardSpacing)
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        // Takes the size it is given, whatever its content: the Settings window gave the page the
+        // height it asked for, then overflowed or stayed blank (COMPAT.md, note 18).
+        .frame(minWidth: 0, idealWidth: 0, maxWidth: .infinity, minHeight: 0, idealHeight: 0, maxHeight: .infinity, alignment: .topLeading)
     }
 }
 
@@ -247,7 +249,7 @@ struct Row<Control: View, Below: View>: View {
                 }
                 .fixedSize(horizontal: false, vertical: true)
             }
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
             control()
         }
         .padding(.leading, isChild ? Style.symbolWidth : 0)
@@ -276,10 +278,11 @@ extension Row where Below == EmptyView {
 }
 
 extension Row where Control == EmptyView {
+    /// `below` is a view, not a closure: Swift would take the closure after `Row(…)` for it.
     init(symbol: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
-         more: URL? = nil, @ViewBuilder below: @escaping () -> Below) {
+         more: URL? = nil, below: Below) {
         self.init(symbol: symbol, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more,
-                  control: { EmptyView() }, below: below)
+                  control: { EmptyView() }, below: { below })
     }
 }
 
@@ -372,6 +375,14 @@ struct IconButton: View {
             .buttonStyle(.borderless)
             .help(label)
             .accessibilityLabel(label)
+    }
+}
+
+extension Int {
+    /// "80%", or "80 %" in French.
+    var percent: String {
+        let french = Bundle.main.preferredLocalizations.first?.hasPrefix("fr") == true
+        return french ? "\(self)\u{00a0}%" : "\(self)%"
     }
 }
 

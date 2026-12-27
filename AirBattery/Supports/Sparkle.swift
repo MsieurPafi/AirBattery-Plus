@@ -111,14 +111,14 @@ struct UpdateBlockerNotice: View {
     var body: some View {
         if blocker == .quarantined {
             Row(symbol: StateSymbol.problem.name, color: StateSymbol.problem.color, title: "Updates Blocked".local,
-                detail: "macOS blocks them for an app downloaded with a browser. Copy the command, run it once in Terminal, then relaunch the app.".local,
-                more: Guide.updates, below: {
+                detail: "macOS blocks them for an app downloaded with a browser. Run this command in Terminal, then relaunch the app.".local,
+                more: Guide.updates, below:
                 Button(copied ? "Copied" : "Copy Command") {
                     copyToClipboard(UpdateBlocker.command)
                     copied = true
                 }
                 .padding(.top, Style.detailSpacing)
-            })
+            )
         } else {
             Row(symbol: StateSymbol.problem.name, color: StateSymbol.problem.color, title: "Updates can\u{2019}t be installed from here".local,
                 detail: "Move AirBattery Plus to the Applications folder, then open it from there.".local)

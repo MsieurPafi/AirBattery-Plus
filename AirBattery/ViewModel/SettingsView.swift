@@ -43,6 +43,7 @@ struct SettingsView: View {
             }
             .listStyle(.sidebar)
             .padding(.top, 9)
+            .frame(minWidth: Style.sidebarWidth)
         }
         .frame(width: Style.settingsSize.width, height: Style.settingsSize.height)
         .navigationTitle("AirBattery Plus Settings")
@@ -306,7 +307,7 @@ struct NearcastView: View {
     @ViewBuilder private var joinForm: some View {
         let valid = Nearcast.normalize(joinCode)
         Card("Join a Group".local) {
-            Row(title: "Paste the code shown on your other Mac.".local, below: {
+            Row(title: "Paste the code shown on your other Mac.".local, below:
                 HStack(spacing: Style.buttonSpacing) {
                     TextField("nc2-…", text: $joinCode)
                         .textFieldStyle(.roundedBorder)
@@ -316,7 +317,7 @@ struct NearcastView: View {
                     Button("Paste") { joinCode = NSPasteboard.general.string(forType: .string) ?? "" }
                 }
                 .padding(.top, Style.detailSpacing)
-            })
+            )
             if !joinCode.isEmpty {
                 if valid != nil {
                     Row(symbol: StateSymbol.ok.name, color: StateSymbol.ok.color, title: "Valid code".local)
@@ -458,10 +459,10 @@ struct DisplayView: View {
                     PickerRow(title: "Hide percentage when above".local, selection: $hideLevel) {
                         Text("Never").tag(100)
                         ForEach(levelList, id: \.self) { number in
-                            Text("\(number)%").tag(number)
+                            Text(number.percent).tag(number)
                         }
                         if !levelList.contains(hideLevel) && hideLevel != 100 {
-                            Text("\(hideLevel)%").tag(hideLevel)
+                            Text(hideLevel.percent).tag(hideLevel)
                         }
                     }.disabled(batteryPercent == "hide")
                 }.disabled(!intBattOnStatusBar)

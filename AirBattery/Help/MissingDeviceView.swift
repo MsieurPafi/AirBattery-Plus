@@ -52,9 +52,7 @@ struct MissingDeviceView: View {
                     ForEach(done.items.indices, id: \.self) { index in
                         let item = done.items[index]
                         Row(symbol: item.status.symbol.name, color: item.status.symbol.color, symbolLabel: item.status.label,
-                            title: item.title(kind, done.facts), detail: item.detail(kind, done.facts), below: {
-                            if let action = item.action { button(action, isMain: index == main, kind) }
-                        })
+                            title: item.title(kind, done.facts), detail: item.detail(kind, done.facts), below: button(item.action, isMain: index == main, kind))
                     }
                 }
             } else {
@@ -72,13 +70,15 @@ struct MissingDeviceView: View {
         }
     }
 
-    @ViewBuilder private func button(_ action: DiagnosticItem.Action, isMain: Bool, _ kind: MissingDeviceKind) -> some View {
-        let label = Button(action.title) {
-            if action.perform() { check(kind) }
+    @ViewBuilder private func button(_ action: DiagnosticItem.Action?, isMain: Bool, _ kind: MissingDeviceKind) -> some View {
+        if let action = action {
+            let label = Button(action.title) {
+                if action.perform() { check(kind) }
+            }
+            .controlSize(.small)
+            .padding(.top, Style.detailSpacing)
+            if isMain { label.buttonStyle(.borderedProminent) } else { label.buttonStyle(.bordered) }
         }
-        .controlSize(.small)
-        .padding(.top, Style.detailSpacing)
-        if isMain { label.buttonStyle(.borderedProminent) } else { label.buttonStyle(.bordered) }
     }
 
     private func check(_ kind: MissingDeviceKind) {

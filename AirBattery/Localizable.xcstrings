@@ -280,7 +280,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirBattery Plus ne se connecte qu’aux appareils autorisés ici. Ne jumelez qu’un iPhone ou un iPad qui vous appartient ; une demande de jumelage du système peut s’afficher une fois."
+            "value": "AirBattery Plus ne se connecte qu’aux appareils autorisés ici. macOS peut demander un jumelage une fois."
           }
         },
         "zh-Hans": {
@@ -3301,7 +3301,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "En savoir plus"
+            "value": "En savoir plus"
           }
         }
       }
@@ -3367,7 +3367,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les nouveautés plus tôt, mais moins testées. Si vous désactivez ce réglage, vous gardez votre version jusqu’à la prochaine version finale."
+            "value": "Plus tôt, mais moins testées. En les refusant, vous gardez la vôtre jusqu’à la prochaine finale."
           }
         }
       }
@@ -3653,7 +3653,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un seul appareil pour les deux quand leurs niveaux diffèrent de moins que cette valeur."
+            "value": "Un seul appareil quand l’écart entre les deux est inférieur."
           }
         }
       }
@@ -3675,7 +3675,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Des Mac et des Apple Watch peuvent aussi apparaître. Ouvrez Partage de connexion sur votre appareil et approchez-le du Mac avant de le jumeler."
+            "value": "Ouvrez Partage de connexion dessus et approchez-le du Mac. Des Mac et des Apple Watch peuvent aussi apparaître."
           }
         }
       }
@@ -3900,17 +3900,6 @@
         }
       }
     },
-    "macOS blocks them for an app downloaded with a browser. Copy the command, run it once in Terminal, then relaunch the app.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS les bloque pour une app téléchargée avec un navigateur. Copiez la commande, lancez-la une fois dans le Terminal, puis relancez l’app."
-          }
-        }
-      }
-    },
     "Move AirBattery Plus to the Applications folder, then open it from there.": {
       "extractionState": "manual",
       "localizations": {
@@ -3995,6 +3984,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec un son"
+          }
+        }
+      }
+    },
+    "macOS blocks them for an app downloaded with a browser. Run this command in Terminal, then relaunch the app.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS les bloque. Lancez cette commande dans le Terminal, puis relancez l’app."
           }
         }
       }
