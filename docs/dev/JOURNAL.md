@@ -1677,3 +1677,9 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Testé :** 99 tests, `ci-checks.sh`, signature de l'app dans le DMG. Même code lancé 100 s à côté de la 1.15.0 installée : pas de crash, réglages intacts. **Aucun appareil Bluetooth ni iPhone n'était connecté** : le registre n'a donc encore reçu aucun appareil réel.
 **Prochaine étape :** test du DMG par Côme.
+
+### Suite : premier test réel du DMG 1.16.0-beta1 (Côme, 2026-12-27)
+
+- **AirPods Pro renommés par Côme :** nouveau nom « quasi instantané », épingle et alerte conservées. Vérifié dans les fichiers : même identifiant permanent, ancien nom gardé dans `formerNames`, `pinnedListIDs` et `alertList` à jour avec le nouveau nom.
+- Registre : 3 fiches (iPhone, Apple Watch, AirPods), sans doublon ; l'iPhone réunit son UDID et son UUID CoreBluetooth dans la même fiche. Aucun rapport de crash.
+- **Pas encore vu :** souris MX Anywhere 3 et clavier Air75 V3 (leurs alertes n'ont pas encore d'identifiant, normal tant qu'ils ne sont pas connectés), manette, page Général, aide.
