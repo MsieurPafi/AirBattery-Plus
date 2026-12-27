@@ -1817,3 +1817,20 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Un appareil bloqué n'affiche plus « Aucun niveau reçu ».
 - **Testé :** 120 tests unitaires, `ci-checks.sh`, builds Debug et Release. **Pas testé :** l'app n'a pas été lancée (beta4 en cours d'essai).
 - **Deuxième retour :** `DeviceReading` ne fait qu'une relecture à la fois, et une seule autre ensuite si on l'a demandée entre-temps (comme `LogReader`). `BTDBattery.allDevices`, modifié sans verrou depuis plusieurs threads, est protégé par un `NSLock`. Mêmes vérifications, app toujours pas lancée.
+
+## 2026-12-27 — Interface unifiée des fenêtres (D-038)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3. Branche locale `feat/unified-ui`, worktree `worktrees/unified-ui`. Base `c5da539` : `main` (`b74d2ba`) + `feat/device-registry` + `feat/beta-channel` + `feat/help-and-welcome` + `feat/devices-page` (`1c090cb`), puis l'adaptation de l'aide aux règles de la page Appareils. Pour isoler l'interface plus tard : `git rebase --onto main c5da539 feat/unified-ui`.
+
+**Fait :**
+- Composants communs (`Interface.swift`), qui remplacent `GroupForm.swift` et `HelpStyle.swift`.
+- Réglages (toutes les pages, dont Appareils et la fiche des appareils iOS), fenêtre d'alerte, fenêtres d'aide. « Copié » s'affiche 2 s dans la ligne du menu.
+- Changelog, guides EN et FR.
+
+**Échecs :**
+- Première version des pages : dans la vraie fenêtre des Réglages, le haut passait sous la barre de titre, barre latérale comprise. `idealHeight: 0` sur le `ScrollView` n'y changeait rien. Cause : `NavigationView` suit la taille minimale ou idéale de la page (hypothèse, non vérifiée : elle est mesurée très étroite, où l'en-tête se replie et devient très haut). Corrigé en fixant un minimum et un idéal nuls sur la page entière. **Même symptôme que la fenêtre vide corrigée en 1.14.3**, reproduit avec un témoin (COMPAT note 18).
+- Premières captures avec `cacheDisplay` : barre latérale vide et interrupteurs gris, défauts de l'outil et non de l'app. Remplacé par une image de la fenêtre prise par macOS.
+
+**Contrôle visuel :** copie jetable de l'app (autre bundle ID, appareils de démo, sans Bluetooth ni Sparkle), jamais les réglages de Côme. Images dans `build/captures` (non versionné).
+**Testé sur appareil réel :** non. Aucun clic ni VoiceOver essayé.
+**Prochaine étape :** test par Côme, puis PR après celles dont cette branche dépend.

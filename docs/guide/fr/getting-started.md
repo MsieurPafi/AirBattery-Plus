@@ -18,11 +18,11 @@
    xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"
    ```
 
-   macOS met en quarantaine les apps téléchargées avec un navigateur, ce qui bloque la mise à jour d'une app non notarisée. Tant que c'est nécessaire, **Réglages › Général › Mise à jour** affiche **Mises à jour bloquées**, avec un bouton **Copier la commande**.
+   macOS met en quarantaine les apps téléchargées avec un navigateur, ce qui bloque la mise à jour d'une app non notarisée. Tant que c'est nécessaire, **Réglages › Général › Mises à jour** affiche **Mises à jour bloquées**, avec un bouton **Copier la commande**.
 
 ## Mise à jour
 
-AirBattery Plus trouve elle-même les nouvelles versions. À son deuxième lancement, elle demande si elle peut rechercher automatiquement les mises à jour ; vous pouvez changer ce choix plus tard dans **Réglages › Général › Mise à jour**, ou vérifier tout de suite avec **Rechercher des mises à jour…** en bas des réglages. Les mises à jour viennent des versions publiées sur GitHub, et ne sont installées que si elles portent la signature du projet. macOS peut ensuite redemander l'accès au réseau local (étape 3 ci-dessous).
+AirBattery Plus trouve elle-même les nouvelles versions. À son deuxième lancement, elle demande si elle peut rechercher automatiquement les mises à jour ; vous pouvez changer ce choix plus tard dans **Réglages › Général › Mises à jour**, ou vérifier tout de suite avec **Rechercher…**, à côté de la version. Les mises à jour viennent des versions publiées sur GitHub, et ne sont installées que si elles portent la signature du projet. macOS peut ensuite redemander l'accès au réseau local (étape 3 ci-dessous).
 
 Les versions jusqu'à la 1.10.0 ne se mettent pas à jour seules. Pour mettre à jour à la main :
 

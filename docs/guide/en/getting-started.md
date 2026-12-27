@@ -18,11 +18,11 @@
    xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"
    ```
 
-   macOS keeps apps downloaded with a browser in quarantine, and that blocks the updater of an app that isn't notarized. As long as it's needed, **Settings › General › Update** shows **Updates Blocked**, with a **Copy Command** button.
+   macOS keeps apps downloaded with a browser in quarantine, and that blocks the updater of an app that isn't notarized. As long as it's needed, **Settings › General › Updates** shows **Updates Blocked**, with a **Copy Command** button.
 
 ## Update
 
-AirBattery Plus finds new versions itself. On its second launch, it asks whether to check for updates automatically; you can change this later in **Settings › General › Update**, or check now with **Check for Updates…** at the bottom of the settings. Updates come from this repository's releases on GitHub, and are installed only if they carry the project's signature. Then macOS may ask again for local network access (step 3 below).
+AirBattery Plus finds new versions itself. On its second launch, it asks whether to check for updates automatically; you can change this later in **Settings › General › Updates**, or check now with **Check…**, next to the version. Updates come from this repository's releases on GitHub, and are installed only if they carry the project's signature. Then macOS may ask again for local network access (step 3 below).
 
 Versions up to 1.10.0 can't update themselves. To update by hand:
 
