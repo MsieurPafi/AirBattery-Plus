@@ -1834,3 +1834,11 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 **Contrôle visuel :** copie jetable de l'app (autre bundle ID, appareils de démo, sans Bluetooth ni Sparkle), jamais les réglages de Côme. Images dans `build/captures` (non versionné).
 **Testé sur appareil réel :** non. Aucun clic ni VoiceOver essayé.
 **Prochaine étape :** test par Côme, puis PR après celles dont cette branche dépend.
+
+### Suite : DMG d'essai 1.16.0-beta2
+
+- Branche locale jetable `test/1.16.0-beta2` (`2a546e9`, worktree `worktrees/beta2`) : `feat/unified-ui` (`c869a2b`) + `release/1.15.0`. Ni poussée, ni à publier. `worktrees/beta2/build/AirBattery-Plus-1.16.0-beta2.dmg` (build 1152), SHA-256 `cf87f0a551bf16a5fc61d22ce6092bd43e457ea22503ba5bc7a7567a3837b0f8`. Monté et contrôlé : versions de l'app et du widget, signature, `abtp` présent, mêmes fichiers que la beta1.
+- Relecture du code depuis `c5da539` : clés, valeurs par défaut, `onChange` et seuils d'alerte inchangés. Toutes les captures relues.
+- Fenêtre d'alerte ouverte 30 fois dans la copie de test, avec de vrais événements clavier : Échap annule, Entrée enregistre, 29 fermetures sans crash. « Supprimer » et VoiceOver pas essayés (l'arbre d'accessibilité est resté vide dans ce test). Libération de la mémoire après fermeture : pas observée pendant l'essai, non conclusif.
+
+**Prochaine étape :** test du DMG par Côme.
