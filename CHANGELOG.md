@@ -2,6 +2,20 @@
 
 Changes in this fork compared with the official [AirBattery](https://github.com/lihaoyun6/AirBattery) releases.
 
+## Unreleased
+
+### New
+
+- **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
+
+### Changes
+
+- **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
+
+### Fixes
+
+- **The app no longer comes back after a force quit** with **Launch at login** on: its login helper stayed in the background, and macOS restarted it when it was force quit too, which reopened the app. The helper now closes once the app is open (macOS 13 and later).
+
 ## 1.14.4 — 2026-12-24 (pre-release)
 
 ### Fixes

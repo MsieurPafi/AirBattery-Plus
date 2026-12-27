@@ -8,7 +8,7 @@ Carte du code, à enrichir au fil des sessions. Point de départ : relevé du 19
 | --- | --- | --- | --- |
 | AirBattery | `AirBattery/` | App principale (SwiftUI + AppKit) | non |
 | widget | `widget/` | Extension WidgetKit (3 tailles) | oui |
-| AirBatteryHelper | `AirBatteryHelper/` | Lancement au login : inscrit par `LoginItem` (`AirBatteryApp.swift`), via `SMAppService.loginItem` sur macOS 13+ et `SMLoginItemSetEnabled` sur macOS 12 | |
+| AirBatteryHelper | `AirBatteryHelper/` | Lancement au login : inscrit par `LoginItem` (`AirBatteryApp.swift`), via `SMAppService.loginItem` sur macOS 13+ et `SMLoginItemSetEnabled` sur macOS 12 ; se termine une fois l'app ouverte (macOS 13+ ; sur macOS 12 il reste actif, `LoginItem.isEnabled` s'y fie) | |
 | abt | `abt/` | CLI, produit `abtp` (D-017) | |
 
 Réglages : `MACOSX_DEPLOYMENT_TARGET = 12.0` (D-007), `SWIFT_VERSION = 5.0`, hardened runtime. Dépendances SPM : Sparkle 2.6.2 (D-026), MultipeerKit 0.4.0, swift-argument-parser 1.5.0.
@@ -28,6 +28,7 @@ Ressources traduites : String Catalogs `AirBattery/Localizable.xcstrings` (app e
 | `MagicBattery.swift` | Magic + autres BT | IOKit + `system_profiler SPBluetoothDataType -json` |
 | `BTDBattery.swift` | BT tiers | logs `bluetoothd` via `log show` (`Supports/logReader.sh`, réparé en 1.10.0, COMPAT note 13) ; lecture incrémentale par `LogReader` (`Supports.swift`), fenêtre de 10 min au plus |
 | `BLEBattery.swift` | AirPods/Beats, BLE GATT | CoreBluetooth (manufacturer data `0x004C`, service `180F`) |
+| `GamepadBattery.swift` | Manettes de jeu | framework GameController (`GCController.battery`), 2 s après la connexion puis à chaque intervalle, sans `shouldMonitorBackgroundEvents` ; adresse Bluetooth retrouvée dans `SPBluetoothDataModel` pour partager la fiche des autres sources (`Shared/Core/GamepadReading.swift`) |
 | `IDeviceBattery.swift` | iPhone/iPad/Watch/Pencil | binaires libimobiledevice embarqués |
 
 Nearcast v2 (D-029, `docs/dev/NEARCAST-V2.md`) : protocole dans `Shared/Core/NearcastProtocol.swift` (code de groupe `nc2-` + 26 caractères, HKDF à sel fixe, étiquette de groupe HMAC, message scellé entier en AES-GCM, rejeu refusé, jeton d'invitation ; tests dans `Tests/AirBatteryCoreTests/NearcastProtocolTests.swift`) ; transport dans `Supports/Multipeer.swift` (MultipeerKit, type de service `airbattery-n2` déclaré dans `NSBonjourServices`, chiffrement obligatoire, invitations filtrées par le jeton). Envoi des données si elles changent (ou toutes les 5 min, minuterie de diffusion du `Scheduler`), demande d'envoi à chaque pair qui se connecte. Un Group ID v1 désactive Nearcast au lancement, avec une notification. Réglages (`NearcastView`) : trois états (pas de groupe : « Créer » / « Rejoindre » ; rejoindre : champ, bouton Coller qui lit `NSPasteboard`, validation en place ; dans un groupe : interrupteur, code masqué, copier, partager par `NSSharingServicePicker`, Mac connectés publiés par `MultipeerService.connectedNames`, quitter avec confirmation en place). Aucune alerte modale (COMPAT note 16).

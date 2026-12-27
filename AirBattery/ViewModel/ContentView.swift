@@ -263,6 +263,25 @@ extension View {
     }
 }
 
+/// Line joining a device to the one it belongs to, at the start of its row (36 pt high): from
+/// the top edge to the middle, then towards the icon; down to the next row if it's nested too.
+struct NestedRowConnector: View {
+    var continues: Bool
+
+    var body: some View {
+        Path { path in
+            path.move(to: CGPoint(x: 0.5, y: -6))
+            path.addLine(to: CGPoint(x: 0.5, y: continues ? 30 : 12))
+            path.move(to: CGPoint(x: 0.5, y: 12))
+            path.addLine(to: CGPoint(x: 9, y: 12))
+        }
+        .stroke(Color.secondary.opacity(0.6), lineWidth: 1)
+        .frame(width: 9, height: 24)
+        .padding(.leading, 10) // under the center of the parent's icon
+        .accessibilityHidden(true)
+    }
+}
+
 struct BlurView: NSViewRepresentable {
 
     private let material: NSVisualEffectView.Material
@@ -473,6 +492,9 @@ struct popover: View {
                                 }
                             }else{
                                 HStack {
+                                    if DeviceOrder.isNested(index, in: allDevices) {
+                                        NestedRowConnector(continues: DeviceOrder.isNested(index + 1, in: allDevices))
+                                    }
                                     Image(getDeviceIcon(allDevices[index]))
                                         .resizable()
                                         .aspectRatio(contentMode: .fit)
@@ -647,7 +669,7 @@ struct popover: View {
                                     if overStack != index { overStack = index }
                                 }
                             }
-                            if index != allDevices.count-1 { Divider() }
+                            if index != allDevices.count-1 && !DeviceOrder.isNested(index + 1, in: allDevices) { Divider() }
                         }
                     }
                     if hiddenDevices.count > 0 {
@@ -763,6 +785,9 @@ struct nearcastView: View {
             ForEach(devices.indices, id: \.self) { index in
                 VStack(spacing: 0){
                     HStack {
+                        if DeviceOrder.isNested(index, in: devices) {
+                            NestedRowConnector(continues: DeviceOrder.isNested(index + 1, in: devices))
+                        }
                         Image(getDeviceIcon(devices[index]))
                             .resizable()
                             .aspectRatio(contentMode: .fit)
@@ -898,7 +923,7 @@ struct nearcastView: View {
                 }
                 .background((overStackNC == mainIndex && overStack == index) ? Color.blackWhite.opacity(0.15) : .clear)
                 .clipShape(RoundedCornersShape(radius: ListMetrics.rowCornerRadius, corners: index == devices.count - 1 ? [.bottomLeft, .bottomRight] : (index == 0 ? [.topLeft, .topRight] : [])))
-                if index != devices.count-1 { Divider() }
+                if index != devices.count-1 && !DeviceOrder.isNested(index + 1, in: devices) { Divider() }
             }
         }
         .onHover{ hovering in overStackNC = hovering ? mainIndex : -1 }
