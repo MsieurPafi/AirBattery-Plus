@@ -60,12 +60,14 @@ Tri fait par Côme sur une liste de 90 idées. Il fixe le contenu de la 2.0, pas
 | E3 | Ordre libre par glisser-déposer | #56 |
 | E12 | Accessibilité (VoiceOver, clavier, contraste) | |
 | F7 | Succès à débloquer | |
+| H1 | Assistant « Pourquoi mon appareil n'apparaît pas ? » (maquette validée) | |
 | H2 | Notarisation, puis Homebrew | compte Apple Developer payant |
 | H4 | Premier lancement guidé | |
 | H5 | Rapport de bogue préparé par l'app, noms et adresses masqués | |
-| H6 | Fenêtre « Nouveautés » (moment d'affichage à choisir) | |
-| H7 | Canal bêta | |
+| H6 | Fenêtre « Nouveautés », une seule fois après une version importante (la fenêtre de mise à jour montre déjà les notes avant) | |
+| H7 | Canal bêta, **dès la 1.16** | |
+| | Unification de l'interface, dernier chantier de la 2.0 | |
 
-**En suspens :** H1, assistant « Pourquoi mon appareil n'apparaît pas ? » (forme et effort à présenter à Côme).
+Plan (lots, ordre) validé par Côme le 2026-12-27 : identifiants stables et H7 (1.16) ; H1, H4, H5, H6 en parallèle ; E1, E2, E3, C1 ; D1, A2, A1, A3 ; F7, E12 et interface. H2 dès que le compte Apple est ouvert.
 
 **Plus tard, sans engagement :** onglet Apparence, dont le style de la maquette du blocage, qui plaît à Côme en option à côté de l'apparence actuelle.
