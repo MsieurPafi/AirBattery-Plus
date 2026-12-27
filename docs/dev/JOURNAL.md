@@ -1637,3 +1637,14 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Testé :** 66 tests (`swift test`), dont 19 nouveaux ; `ci-checks.sh` ; build Debug non signé. **Testé sur appareil réel :** non, rien n'est branché.
 **Prochaine étape :** étape 2, brancher les sources ; avis de Côme sur la maquette.
+
+### Suite : étape 2, sources branchées sur le registre
+
+- **Avis de Côme sur la maquette :** fonctions validées. Le style lui plaît, comme option de personnalisation : la page « Appareils » gardera l'apparence actuelle, le nouveau style relève de l'onglet Apparence (2.x).
+- `Device` gagne `stableID` et `parentID`, optionnels (données d'une version plus ancienne lisibles). `updateDevice` cherche la ligne par identifiant permanent ; la Watch, le Pencil et les écouteurs pointent vers leur parent par identifiant.
+- **Changements visibles attendus :** deux appareils de même nom avec des adresses différentes ont chacun leur ligne ; la Watch suit le bon iPhone même si deux ont le même nom ; une lecture Bluetooth d'un « iPhone » ambigu est ignorée, au lieu de modifier le premier de la liste.
+- Correction de l'étape 1 : un « ap_case » sans suffixe (AirPods Max, Beats) est l'appareil entier, pas un boîtier ; sinon il serait apparu deux fois à côté de la ligne « Headphones » des journaux.
+- `system_profiler` (dernier rapport en mémoire) sert à savoir si une ancienne adresse est encore connue ; aucun lancement en plus.
+
+**Testé :** 74 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée ; à vérifier sur appareils réels avec un DMG de test.
+**Prochaine étape :** étape 3, réglages (alertes, épingles, masqués) par identifiant, avec reprise des anciens.

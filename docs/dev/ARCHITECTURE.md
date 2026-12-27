@@ -43,9 +43,13 @@ Nearcast v2 (D-029, `docs/dev/NEARCAST-V2.md`) : protocole dans `Shared/Core/Nea
 
 ## Identité des appareils
 
-`AirBatteryModel.updateDevice` retrouve un appareil par identifiant d'abord (adresses normalisées), puis par nom, sauf deux UDID différents (`DeviceIdentity.matchIndex`, D-025). Les listes (alertes, épingles, masqués, blocage/autorisation) restent par nom, comparé via `DeviceIdentity.sameName` (suffixe du boîtier des AirPods dans toutes les langues). Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentName`, un **nom** : deux parents de même nom se partagent les enfants ; `DeviceOrder` place chaque enfant une seule fois, sous le premier (2026-11-14, issue #56).
+**Registre (D-034) :** `Shared/Core/DeviceRegistry.swift` donne à chaque appareil physique un identifiant permanent, tiré au hasard une fois, et retient ses autres identifiants (UDID, adresse Bluetooth, UUID CoreBluetooth) comme alias. Les AirPods sont une seule fiche, avec un suffixe par partie (`:case`, `:pods`, `:left`, `:right`). `DeviceRegistryStore` lit et écrit `~/Library/Application Support/<bundle ID>/devices.json` ; seule l'app l'écrit (ni le widget, ni le mode démo).
 
-**Registre (D-034, pas encore branché) :** `Shared/Core/DeviceRegistry.swift` donne à chaque appareil physique un identifiant permanent, tiré au hasard une fois, et retient ses autres identifiants (UDID, adresse Bluetooth, UUID CoreBluetooth) comme alias. Les AirPods sont une seule fiche, avec un suffixe par partie (`:case`, `:pods`, `:left`, `:right`). `DeviceRegistryStore` lit et écrit le fichier JSON ; seule l'app doit l'écrire.
+`AirBatteryModel.updateDevice` demande au registre l'identifiant permanent (`Device.stableID`) et met à jour la ligne qui le porte (`DevicePlacement`). Une lecture Bluetooth qui ne permet pas de choisir entre deux appareils de même nom déjà listés est ignorée. Sans registre, la règle de D-025 reste : identifiant de la source, puis nom (`DeviceIdentity.matchIndex`).
+
+Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentID`, l'identifiant permanent du parent ; `parentName` sert pour l'affichage et pour les données sans `parentID` (Nearcast d'une version plus ancienne, accessoires de ce Mac). `DeviceOrder` place chaque enfant une seule fois.
+
+Les listes (alertes, épingles, masqués, blocage/autorisation) restent **par nom** pour l'instant, comparé via `DeviceIdentity.sameName` (suffixe du boîtier des AirPods dans toutes les langues).
 
 ## Flux de données
 
