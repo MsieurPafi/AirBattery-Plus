@@ -24,7 +24,7 @@ class IDeviceBattery {
     private var pencilReads: Set<String> = []
     /// Devices being read: a device that reappears during its own read isn't read twice.
     private var reading: Set<String> = []
-    private let listener = UsbmuxdListener()
+    let listener = UsbmuxdListener()
 
     func startScan() {
         // Devices are read as soon as usbmuxd reports them (an idle iPhone is reachable over

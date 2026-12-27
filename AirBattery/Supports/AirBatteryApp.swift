@@ -203,6 +203,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         // otherwise the widget container path and the helper checks break silently.
         assert(Bundle.main.bundleIdentifier == AppIdentifiers.app,
                "AppIdentifiers.prefix is out of sync with APP_ID_PREFIX")
+        FirstLaunch.detect()
         // default defaults (used if not set)
         ud.register(
             defaults: [
@@ -231,6 +232,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds, .withTimeZone]
         menu.addItem(withTitle:"Settings...".local, action: #selector(openSetting), keyEquivalent: "")
         menu.addItem(withTitle:"About AirBattery Plus".local, action: #selector(openAbout), keyEquivalent: "")
+        menu.addItem(withTitle: "Why isn’t my device showing?".help, action: #selector(openHelp), keyEquivalent: "")
         
         //处理旧版偏好设置
         if let alertList = (ud.object(forKey: "alertList") ?? []) as? [String] {
@@ -274,17 +276,19 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
         if let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) { SPBluetoothDataModel.shared.data = result }
         
-        UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
-            if let error = error { Log.app.error("Notification authorization denied: \(error.localizedDescription, privacy: .public)") }
-        }
         UNUserNotificationCenter.current().delegate = self
-        
-        bleBattery.startScan()
-        btdBattery.startScan()
-        MagicBattery.shared.startScan()
-        GamepadBattery.shared.startScan()
-        IDeviceBattery.shared.startScan()
-        Scheduler.shared.start()
+        // On a first launch, macOS's permission requests wait for the welcome window
+        FirstLaunch.whenReady {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
+                if let error = error { Log.app.error("Notification authorization denied: \(error.localizedDescription, privacy: .public)") }
+            }
+            bleBattery.startScan()
+            btdBattery.startScan()
+            MagicBattery.shared.startScan()
+            GamepadBattery.shared.startScan()
+            IDeviceBattery.shared.startScan()
+            Scheduler.shared.start()
+        }
         PowerSourceMonitor.shared.start()
         if updatesEnabled, let blocker = UpdateBlocker.current {
             Log.app.notice("Updates can't be installed: \(blocker == .quarantined ? "the app is quarantined" : "the app is translocated", privacy: .public)")
@@ -334,7 +338,11 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         let opts: ProcessInfo.ActivityOptions = [.automaticTerminationDisabled, .suddenTerminationDisabled]
         keepAliveActivity = ProcessInfo.processInfo.beginActivity(options: opts, reason: "AirBattery menu bar monitoring")
 
-        if showOn == "dock" || showOn == "both" {
+        // The welcome window already explains what the tips below say
+        if FirstLaunch.pending { openWelcome() }
+        Highlights.showIfNeeded()
+
+        if !FirstLaunch.pending && (showOn == "dock" || showOn == "both") {
             let tipID = "ab.docktile-power.note"
             let never = (ud.stringArray(forKey: "neverRemindMe") ?? [])
             if !never.contains(tipID) {
@@ -346,7 +354,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         if readBTHID {
             let tipID = "ab.third-party-device.note"
             let never = (ud.stringArray(forKey: "neverRemindMe") ?? [])
-            if !never.contains(tipID) {
+            if !never.contains(tipID) && !FirstLaunch.pending {
                 let alert = createAlert(title: "AirBattery Plus Tips".local, message: "If some of your devices shows battery level in the Bluetooth menu, but AirBattery Plus doesn't find it. Try disconnecting and reconnecting it, and wait a few minutes.".local, button1: "Don't remind me again", button2: "OK")
                 if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
             }
@@ -466,6 +474,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
      
     @objc func openAbout() {
         openAboutPanel()
+    }
+    
+    @objc func openHelp() {
+        openMissingDeviceHelp()
     }
     
     @objc func openSetting() {

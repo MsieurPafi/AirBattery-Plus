@@ -120,8 +120,12 @@ struct GeneralView: View {
                 }
             }
             VStack(spacing: 8) {
-                if updatesEnabled {
-                    CheckForUpdatesView(updater: updaterController.updater)
+                // One row: a taller page leaves the window blank (COMPAT note 18)
+                HStack(spacing: 8) {
+                    if updatesEnabled {
+                        CheckForUpdatesView(updater: updaterController.updater)
+                    }
+                    HelpMenu()
                 }
                 if let appVersion = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
                     Text("AirBattery Plus v\(appVersion)")
