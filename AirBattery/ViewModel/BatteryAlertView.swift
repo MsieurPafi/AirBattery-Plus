@@ -73,7 +73,6 @@ struct AlertInputView: View {
     @State private var lowOn: Bool
     @State private var fullSound: Bool
     @State private var lowSound: Bool
-    @State private var overCloseButton = false
     @State private var alertList = btAlert.saved
 
     var iconName: String
@@ -95,165 +94,103 @@ struct AlertInputView: View {
     }
     
     var body: some View {
-        ZStack(alignment: Alignment(horizontal: .leading, vertical: .top)) {
-            /*Color.clear
-                .background(BlurView(material: .menu))
-                .cornerRadius(14)*/
-            VStack {
+        VStack(alignment: .leading, spacing: Style.cardSpacing) {
+            HStack(spacing: Style.rowPadding) {
                 Image(iconName)
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 40)
-                    .padding()
-                Text("Battery alert for")
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
-                Text(name)
-                    .font(.system(size: 18, weight: .semibold, design: .rounded))
-                VStack {
-                    HStack(spacing: 4) {
-                        Toggle("Notify me when battery charged above:", isOn: $fullOn)
-                            .toggleStyle(.checkbox)
-                            .foregroundColor(fullOn ? .primary : .secondary)
-                        Spacer()
-                        Text("\(Int(full))%")
-                            .fontWeight(.semibold)
-                            .foregroundColor(fullOn ? getPowerColor(full) : .secondary)
-                        Button(action: {
-                            fullSound.toggle()
-                        }, label: {
-                            Image(systemName: fullSound ? "speaker.wave.2.fill" :"speaker.slash.fill")
-                                .foregroundColor(fullSound ? .primary : .secondary)
-                        })
-                        .frame(width: 20)
-                        .buttonStyle(.plain)
-                        .disabled(!fullOn)
-                    }
-                    Slider(value: Binding(get: { Double(full) },
-                                          set: { newValue in
-                        if Int(newValue) <= low && low != 2 && lowOn {
-                            full = low
-                            return
-                        }
-                        let base: Int = Int(newValue.rounded())
-                        let modulo: Int = base % 1
-                        full = base - modulo
-                    }), in: 1...99).disabled(!fullOn)
-                    Spacer().frame(height: 14)
-                    HStack(spacing: 4) {
-                        Toggle("Notify me when battery goes below:", isOn: $lowOn)
-                            .toggleStyle(.checkbox)
-                            .foregroundColor(lowOn ? .primary : .secondary)
-                        Spacer()
-                        Text("\(Int(low))%")
-                            .fontWeight(.semibold)
-                            .foregroundColor(lowOn ? getPowerColor(low) : .secondary)
-                        Button(action: {
-                            lowSound.toggle()
-                        }, label: {
-                            Image(systemName: lowSound ? "speaker.wave.2.fill" :"speaker.slash.fill")
-                                .foregroundColor(lowSound ? .primary : .secondary)
-                        })
-                        .frame(width: 20)
-                        .buttonStyle(.plain)
-                        .disabled(!lowOn)
-                    }
-                    Slider(value: Binding(get: { Double(low) },
-                                          set: { newValue in
-                        if Int(newValue) >= full && full != 99 && fullOn {
-                            low = full
-                            return
-                        }
-                        let base: Int = Int(newValue.rounded())
-                        let modulo: Int = base % 1
-                        low = base - modulo
-                    }), in: 2...100).disabled(!lowOn)
+                    .frame(width: Style.deviceIconSize, height: Style.deviceIconSize)
+                    .accessibilityHidden(true)
+                PageHeader(title: "Alert for %@".local(name), subtitle: "macOS sends you a notification.".local)
+            }
+            Card {
+                ToggleRow(title: "Low Battery".local, isOn: $lowOn)
+                level("Below".local, low, isOn: lowOn, range: 2...100) { newValue in
+                    if Int(newValue) >= full && full != 99 && fullOn { low = full } else { low = Int(newValue.rounded()) }
                 }
-                .padding([.leading, .trailing], 5)
-                .padding([.top, .bottom], 10)
-                HStack(spacing: 16) {
-                    let canDelete = alertList.contains { $0.isSameEntry(as: alert) }
-                    if canDelete {
-                        Button(action: {
-                            alertList = btAlert.saved.filter { !$0.isSameEntry(as: alert) }
-                            btAlert.save(alertList)
-                            onCancel()
-                        }, label: {
-                            Text("Delete")
-                                .foregroundColor(.red)
-                                .frame(width: 135, height: 30)
-                        })
+                ToggleRow(title: "With a sound".local, isOn: $lowSound).disabled(!lowOn)
+            }
+            Card {
+                ToggleRow(title: "Charging Done".local, isOn: $fullOn)
+                level("Above".local, full, isOn: fullOn, range: 1...99) { newValue in
+                    if Int(newValue) <= low && low != 2 && lowOn { full = low } else { full = Int(newValue.rounded()) }
+                }
+                ToggleRow(title: "With a sound".local, isOn: $fullSound).disabled(!fullOn)
+            }
+            ButtonBar(leading: {
+                if alertList.contains(where: { $0.isSameEntry(as: alert) }) {
+                    Button("Delete", role: .destructive) {
+                        alertList = btAlert.saved.filter { !$0.isSameEntry(as: alert) }
+                        btAlert.save(alertList)
+                        onCancel()
                     }
-                    Button(action: {
-                        let alert = btAlert(name: name, full: full, fullOn: fullOn, fullSound: fullSound, low: low, lowOn: lowOn, lowSound: lowSound, stableID: self.alert.stableID)
-                        onConfirm(alert)
-                    }, label: {
-                        Text("Save").frame(width: canDelete ? 135 : 302, height: 30)
-                    }).keyboardShortcut(.defaultAction)
-                }.padding([.top, .bottom], 4)
-            }.padding()
-            Button(action: {
-                onCancel()
-            }, label: {
-                Image(systemName: "xmark.circle.fill")
-                    .font(.largeTitle)
-                    .foregroundColor(overCloseButton ? .blue : .secondary.opacity(0.5))
-            })
-            .padding(6)
-            .buttonStyle(.plain)
-            .onHover { newValue in overCloseButton = newValue }
+                    .foregroundColor(.red)
+                }
+            }) {
+                Button("Cancel") { onCancel() }
+                    .keyboardShortcut(.cancelAction)
+                Button("Save") {
+                    onConfirm(btAlert(name: name, full: full, fullOn: fullOn, fullSound: fullSound, low: low, lowOn: lowOn, lowSound: lowSound, stableID: alert.stableID))
+                }
+                .keyboardShortcut(.defaultAction)
+            }
         }
-        .frame(width: 360)
-        .background(BlurView(material: .menu).ignoresSafeArea())
-        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .padding(Style.margin)
+        .frame(width: Style.alertWidth)
+        .fixedSize(horizontal: false, vertical: true)
     }
-    
-    func getPowerColor(_ level: Int) -> Color {
-        var color = Color.green
-        if level <= 10 {
-            color = Color.red
-        } else if level <= 20 {
-            color = Color.myYellow
+
+    /// `set` keeps the low level under the full one while both alerts are on.
+    private func level(_ title: String, _ value: Int, isOn: Bool, range: ClosedRange<Double>, set: @escaping (Double) -> Void) -> some View {
+        HStack(spacing: Style.rowSpacing) {
+            Text(title)
+                .font(.system(size: Style.textSize))
+                .foregroundColor(isOn ? .primary : .secondary)
+                .frame(width: Style.sliderLabelWidth, alignment: .leading)
+            Slider(value: Binding(get: { Double(value) }, set: set), in: range)
+                .controlSize(.small)
+                .accessibilityLabel(title)
+                .accessibilityValue("\(value)%")
+            Text("\(value)%")
+                .font(.system(size: Style.textSize, weight: .semibold).monospacedDigit())
+                .foregroundColor(isOn ? Color(getPowerColor(level: value)) : .secondary)
+                .frame(width: Style.numberFieldWidth, alignment: .trailing)
+                .accessibilityHidden(true)
         }
-        return color
+        .disabled(!isOn)
+        .cardRow()
     }
 }
 
-class AlertWindowController {
-    var window: NNSWindow?
+class AlertWindowController: NSObject, NSWindowDelegate {
+    /// Keeps the controller, through the view's actions, as long as the window is open.
+    var window: NSWindow?
 
     func showAlert(with alert: btAlert, iconName: String, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void) {
-        // 创建 AlertInputView，传入可选的 btAlert 对象
         let alertView = AlertInputView(alert: alert, iconName: iconName, onConfirm: { newAlert in
-            // 确认操作后，关闭窗口并返回数据
             self.window?.close()
             onConfirm(newAlert)
             warnIfNotificationsAreOff()
         }, onCancel: {
-            // 取消操作，关闭窗口
             self.window?.close()
             onCancel()
         })
 
-        // 创建窗口
-        let window = NNSWindow(contentViewController: NSHostingController(rootView: alertView))
-        window.setContentSize(NSSize(width: 360, height: 334))
-        window.title = "Create Battery Alert"
-        window.styleMask = [.fullSizeContentView]
-        window.isOpaque = false
+        let window = NSWindow(contentViewController: NSHostingController(rootView: alertView))
+        window.title = "Battery Alert".local
+        window.styleMask = [.titled, .closable]
         window.level = .floating
         window.isRestorable = false
-        window.backgroundColor = .clear
         window.isReleasedWhenClosed = false
-        window.isMovableByWindowBackground = true
+        window.delegate = self
         window.center()
+        self.window = window
 
-        // 显示窗口
         window.makeKeyAndOrderFront(nil)
         NSApp.activate(ignoringOtherApps: true)
-
-        // 保存窗口引用，避免窗口被销毁
-        self.window = window
     }
+
+    func windowWillClose(_ notification: Notification) { window = nil }
 }
 
 func batteryAlert() {

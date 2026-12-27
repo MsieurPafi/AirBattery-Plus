@@ -345,15 +345,12 @@ func getPowerState() -> iBattery {
 }
 
 func getPowerColor(_ device: Device) -> String {
-    if device.lowPower { return "my_yellow" }
-    
-    var colorName = "my_green"
-    if device.batteryLevel <= 10 {
-        colorName = "my_red"
-    } else if device.batteryLevel <= 20 {
-        colorName = "my_yellow"
-    }
-    return colorName
+    return device.lowPower ? "my_yellow" : getPowerColor(level: device.batteryLevel)
+}
+
+func getPowerColor(level: Int) -> String {
+    if level <= 10 { return "my_red" }
+    return level <= 20 ? "my_yellow" : "my_green"
 }
 
 func getDarkMode() -> Bool {
