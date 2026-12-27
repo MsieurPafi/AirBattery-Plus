@@ -1608,3 +1608,20 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 - **Testé par Côme** (copie de test, `fa3baeb`) : manette dans la liste et le widget à 75 %, une seule fois ; éclair en moins d'une minute en USB ; extinction automatique normale une fois débranchée.
 - **Défaut :** débranchée et éteinte, elle restait « en charge » (8 min au moins). Journal : déconnexion reçue par GameController à 20:03:34, que l'app ne traitait pas. Correctif : à la déconnexion, l'éclair disparaît ; le dernier niveau reste, comme pour les autres appareils (« ⚠︎ » après 10 min, retrait après « Remove Offline Device », 20 min par défaut).
+
+## 2026-12-24 (suite) — Assistant de démarrage qui rouvre l'app, icône perdue avec Thaw
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `89108b3`. Côme teste la copie de `build/test-manette` (PR #90). Branche `fix/login-helper-exit`.
+
+- **« Je n'arrive pas à quitter l'ancienne » :** l'app installée s'était fermée normalement ; c'était déjà la copie de test (même icône, même numéro). Fermetures forcées depuis le Moniteur d'activité : `AirBatteryHelper` tué aussi, relancé par launchd (`launchctl print gui/501/io.github.msieurpafi.AirBatteryHelper` : `semaphores = { successful exit => 0 }`), et il rouvre l'app s'il ne la voit pas. Correctif : l'assistant se termine une fois l'app ouverte (sortie normale, donc pas de relance), sauf sur macOS 12.
+- **Icône absente de la barre des menus :** Thaw. Journal : « relaunched under a live restriction and has no menu bar item after 4.0 seconds; rebuilding the restriction to adopt it » (19:55:26), puis après une nouvelle relance « still stranded, but an adoption rebuild ran recently; deferring » (19:55:37), sans autre tentative vue. Pas un bogue de l'app ; relancer Thaw proposé à Côme, non vérifié.
+- **À retenir :** une copie de test doit être reconnaissable (numéro ou nom différent), et l'élément d'ouverture peut pointer vers elle : la supprimer après le test.
+
+**Testé :** 40 tests, `ci-checks.sh`, build Debug ; assistant lancé seul avec l'app déjà ouverte : il se ferme sans rien ouvrir. **Non testé :** ouverture de l'app à l'ouverture de session (redémarrage, par Côme), macOS 12.
+
+## 2026-12-26 — 1.15.0-beta1 validée par Côme, PR #89 et #90 fusionnées
+
+- **DMG de test 1.15.0-beta1** (build 1145, #89 + #90 + #91, branche locale `test/1.15.0-beta1`, ni poussée ni publiée) : installé par Côme, étapes de test suivies le 2026-12-25 et validées en bloc (« Tout fonctionne ! »). La liste comprenait l'ouverture après redémarrage, l'absence d'`AirBatteryHelper`, la fermeture forcée sans retour de l'app, les appareils en retrait et l'éclair de la DualSense qui disparaît une fois débranchée. **Non testé :** macOS 12, autres manettes.
+- **Fusions**, avec l'accord de Côme et un CI vert : #89 (`main` @ `f03a69c`), #90 (`main` @ `550eb35`).
+
+**Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
