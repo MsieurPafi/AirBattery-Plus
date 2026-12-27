@@ -33,6 +33,11 @@ struct Device: Hashable, Codable, ListedDevice {
     var parentName: String = ""
     var lastUpdate: Double
     var realUpdate: Double = 0.0
+    // Optional: absent from data written by older versions, here or on another Mac (Nearcast)
+    /// Permanent identifier (DeviceRegistry), set by AirBatteryModel.updateDevice.
+    var stableID: String? = nil
+    /// The parent's identifier: sources give its `deviceID`, updateDevice makes it permanent.
+    var parentID: String? = nil
     
     public func hash(into hasher: inout Hasher) {
         hasher.combine(hasBattery)
@@ -65,16 +70,56 @@ class AirBatteryModel {
     static let machineType = ud.string(forKey: "machineType") ?? "Mac"
     static let key = AppIdentifiers.widget
 
-    static func updateDevice(_ device: Device) {
+    /// Only the app writes it; demo and debug devices stay out.
+    private static let registry: DeviceRegistryStore? = {
+        guard Bundle.main.bundleIdentifier == AppIdentifiers.app else { return nil }
+        #if DEBUG
+        if DemoDevices.enabled { return nil }
+        #endif
+        return DeviceRegistryStore(url: exportFolder().appendingPathComponent("devices.json")) {
+            Log.data.error("Could not save the device registry: \(String(describing: $0), privacy: .public)")
+        }
+    }()
+
+    /// Bluetooth devices this Mac knows. Set by the app at launch, before the first scan: the
+    /// widget also compiles this file, without the Bluetooth sources.
+    static var pairedAddresses: () -> Set<String>? = { nil }
+
+    private static func stableID(id: String, name: String, type: String, model: String? = nil) -> String? {
+        if type == "virtual" { return nil }
+        return registry?.stableID(for: DeviceSighting(id: id, name: name, type: type, model: model),
+                                  pairedAddresses: pairedAddresses)
+    }
+
+    /// The listed device a source is reading: by its permanent identifier, so that two devices
+    /// with the same name aren't confused. The source's identifier is remembered.
+    static func getListed(id: String, name: String, type: String) -> Device? {
+        guard let stableID = stableID(id: id, name: name, type: type) else { return getByName(name) }
+        return getAll(noFilter: true).first { $0.stableID == stableID }
+    }
+
+    static func updateDevice(_ update: Device) {
+        // Before taking devicesLock: the registry has its own lock, and may write its file
+        var device = update
+        device.stableID = stableID(id: device.deviceID, name: device.deviceName, type: device.deviceType, model: device.deviceModel)
+        let isIdentified = device.stableID.map { registry?.isIdentified($0) ?? false } ?? false
+        if let stableID = device.stableID, device.deviceType.hasPrefix("ap_pod") {
+            device.parentID = stableID.split(separator: ":").first.map { DeviceRegistry.stableID(record: String($0), part: .chargingCase) }
+        } else if let parentID = device.parentID {
+            device.parentID = registry?.knownID(parentID) ?? parentID
+        }
+        let oldest = Date().timeIntervalSince1970 - Double(ud.object(forKey: "disappearTime") as? Int ?? 20) * 60
         //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
         //if blockedItems.contains(device.deviceName) { return }
         devicesLock.lock(); defer { devicesLock.unlock() }
         //self.Devices.removeAll(where: {blockedItems.contains($0.deviceName)})
-        // Same ID first, then same name (DeviceIdentity, D-025)
-        if let index = DeviceIdentity.matchIndex(id: device.deviceID, name: device.deviceName, in: _devices.map { ($0.deviceID, $0.deviceName) }) {
-            _devices[index] = device
-        } else {
-            _devices.append(device)
+        func row(_ d: Device) -> DevicePlacement.Row {
+            return DevicePlacement.Row(id: d.deviceID, name: d.deviceName, type: d.deviceType, stableID: d.stableID, isListed: d.lastUpdate > oldest)
+        }
+        switch DevicePlacement.place(row(device), isIdentified: isIdentified, in: _devices.map(row)) {
+        case .replace(let index): _devices[index] = device
+        case .append: _devices.append(device)
+        case .ignore: break
         }
     }
 

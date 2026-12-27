@@ -547,7 +547,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
                     //if level < lastLevel { charging = 0 }
                 }
                 bleDevicesLevel[deviceName] = data[0]
-                if var device = AirBatteryModel.getByName(deviceName) {
+                if var device = AirBatteryModel.getListed(id: identifier.uuidString, name: deviceName, type: isIOSConnection ? iosType(deviceName) : getType(deviceName)) {
                     // Keep the UDID of an iPhone or iPad also read over USB or Wi-Fi: that source
                     // finds it by this ID, and would otherwise re-read it every 15 s.
                     if !isIOSConnection { device.deviceID = peripheral.identifier.uuidString }

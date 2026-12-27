@@ -14,7 +14,7 @@ final class DeviceRegistryTests: XCTestCase {
     @discardableResult
     private func see(_ id: String, _ name: String, _ type: String, model: String? = nil, paired: Set<String>? = nil) -> String? {
         clock += 1
-        return registry.resolve(DeviceSighting(id: id, name: name, type: type, model: model), pairedAddresses: paired, now: clock)?.id
+        return registry.resolve(DeviceSighting(id: id, name: name, type: type, model: model), pairedAddresses: { paired }, now: clock)?.id
     }
 
     func testKeepsItsIDWhenRenamed() {
@@ -69,11 +69,28 @@ final class DeviceRegistryTests: XCTestCase {
         XCTAssertEqual(see(uuid + "_All", "AirPods Pro 🄻🅁", "ap_pod_all"), whole + ":pods")
         XCTAssertEqual(see(uuid + "_Left", "AirPods Pro 🄻", "ap_pod_left"), whole + ":left")
         XCTAssertEqual(see(uuid + "_Right", "AirPods Pro 🅁", "ap_pod_right"), whole + ":right")
-        // The case without its suffix, when it has no battery of its own (BLEBattery)
-        XCTAssertEqual(see(uuid, "AirPods Pro", "ap_case"), whole + ":case")
         XCTAssertEqual(registry.records.count, 1)
         XCTAssertEqual(registry.records[0].name, "AirPods Pro")
         XCTAssertEqual(registry.record(id: whole + ":left")?.id, whole)
+    }
+
+    func testHeadphonesWithoutACaseAreOneDevice() {
+        // AirPods Max: "ap_case" over Bluetooth LE, "Headphones" in the logs
+        XCTAssertEqual(see(uuid, "AirPods Max", "ap_case"), see(mac, "AirPods Max", "Headphones"))
+    }
+
+    func testKnownID() {
+        let id = see(mac, "Souris", "Mouse")
+        XCTAssertEqual(registry.knownID("AA:BB:CC:DD:EE:01"), id)
+        XCTAssertNil(registry.knownID(mac2))
+    }
+
+    func testPairedDevicesAreOnlyReadOnAConflict() {
+        var reads = 0
+        for id in [mac, mac, uuid, mac2, mac2] {
+            registry.resolve(DeviceSighting(id: id, name: "Souris", type: "Mouse"), pairedAddresses: { reads += 1; return nil }, now: 1)
+        }
+        XCTAssertEqual(reads, 1)
     }
 
     func testAirPodsPartFirst() throws {
@@ -182,5 +199,37 @@ final class DeviceRegistryStoreTests: XCTestCase {
         let store = DeviceRegistryStore(url: url)
         DispatchQueue.concurrentPerform(iterations: 200) { _ in _ = store.stableID(for: self.mouse) }
         XCTAssertEqual(store.records.count, 1)
+    }
+}
+
+final class DevicePlacementTests: XCTestCase {
+    private typealias Row = DevicePlacement.Row
+    private let iPhones = [Row(id: "U1", name: "iPhone", type: "iPhone", stableID: "a"),
+                           Row(id: "U2", name: "iPhone", type: "iPhone", stableID: "b")]
+
+    func testByPermanentID() {
+        XCTAssertEqual(DevicePlacement.place(Row(id: "X", name: "Renamed", type: "iPhone", stableID: "b"), isIdentified: true, in: iPhones), .replace(1))
+        XCTAssertEqual(DevicePlacement.place(Row(id: "X", name: "iPhone", type: "iPhone", stableID: "c"), isIdentified: true, in: iPhones), .append)
+    }
+
+    func testBluetoothCantTellWhichIPhone() {
+        let unknown = Row(id: "UUID", name: "iPhone", type: "iPhone", stableID: "c")
+        XCTAssertEqual(DevicePlacement.place(unknown, isIdentified: false, in: iPhones), .ignore)
+        XCTAssertEqual(DevicePlacement.place(unknown, isIdentified: false, in: iPhones + [unknown]), .ignore)
+        // Shown when neither is listed any more
+        let offline = iPhones.map { Row(id: $0.id, name: $0.name, type: $0.type, stableID: $0.stableID, isListed: false) }
+        XCTAssertEqual(DevicePlacement.place(unknown, isIdentified: false, in: offline), .append)
+    }
+
+    func testOtherKindsAndPartsAreNotInTheWay() {
+        let headphones = [Row(id: "M", name: "Côme", type: "Headphones", stableID: "a")]
+        XCTAssertEqual(DevicePlacement.place(Row(id: "UUID", name: "Côme", type: "iPhone", stableID: "c"), isIdentified: false, in: headphones), .append)
+        let whole = [Row(id: "M", name: "AirPods", type: "Headphones", stableID: "a")]
+        XCTAssertEqual(DevicePlacement.place(Row(id: "UUID", name: "AirPods", type: "ap_case", stableID: "c:case"), isIdentified: false, in: whole), .append)
+    }
+
+    func testWithoutPermanentID() {
+        XCTAssertEqual(DevicePlacement.place(Row(id: "X", name: "iPhone", type: "iPhone"), isIdentified: false, in: iPhones), .replace(0))
+        XCTAssertEqual(DevicePlacement.place(Row(id: "X", name: "New", type: "iPhone"), isIdentified: false, in: iPhones), .append)
     }
 }

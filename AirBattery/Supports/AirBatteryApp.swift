@@ -279,6 +279,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         }
         UNUserNotificationCenter.current().delegate = self
         
+        AirBatteryModel.pairedAddresses = { SPBluetoothDataModel.shared.pairedAddresses }
         bleBattery.startScan()
         btdBattery.startScan()
         MagicBattery.shared.startScan()

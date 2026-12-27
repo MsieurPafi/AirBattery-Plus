@@ -30,7 +30,8 @@ enum DevicePart: String, CaseIterable {
         var id = sighting.id, name = DeviceIdentity.canonicalName(sighting.name)
         let part: DevicePart
         switch sighting.type {
-        case "ap_case": part = .chargingCase
+        // Without the suffix: headphones without a case (AirPods Max, Beats), named "ap_case" too
+        case "ap_case": part = name.hasSuffix(DeviceIdentity.caseSuffixes[0]) ? .chargingCase : .main
         case "ap_pod_all": part = .pods
         case "ap_pod_left": part = .left
         case "ap_pod_right": part = .right
@@ -83,14 +84,15 @@ struct DeviceRegistry: Codable, Equatable {
     private(set) var records: [DeviceRecord] = []
 
     /// The record of a device, created if needed, with whether something other than `lastSeen`
-    /// changed. `pairedAddresses`: Bluetooth devices paired with this Mac, nil if unknown.
+    /// changed. `pairedAddresses`: Bluetooth devices paired with this Mac, nil if unknown;
+    /// only called when two addresses are in conflict.
     ///
     /// 1. A known alias always wins, whatever the name.
     /// 2. Otherwise, the only record with the same name and a compatible type.
     /// 3. Never two UDIDs in one record, nor two addresses unless the old one was unpaired.
     /// 4. In doubt, a new record: two records for one device can be told apart, not the reverse.
     @discardableResult
-    mutating func resolve(_ sighting: DeviceSighting, pairedAddresses: Set<String>? = nil, now: Double,
+    mutating func resolve(_ sighting: DeviceSighting, pairedAddresses: () -> Set<String>? = { nil }, now: Double,
                           newID: () -> String = { UUID().uuidString.lowercased() }) -> (id: String, changed: Bool)? {
         let (part, rawID, name) = DevicePart.split(sighting)
         let alias = DeviceIdentity.normalizedID(rawID)
@@ -101,9 +103,8 @@ struct DeviceRegistry: Codable, Equatable {
         if let known = records.firstIndex(where: { $0.aliases.contains(alias) }) {
             index = known
         } else {
-            let paired = pairedAddresses.map { Set($0.map(DeviceIdentity.normalizedID)) }
             changed = true
-            if let match = match(alias: alias, name: name, type: sighting.type, paired: paired) {
+            if let match = match(alias: alias, name: name, type: sighting.type, paired: pairedAddresses) {
                 index = match
                 records[index].aliases.append(alias)
                 trimAliases(at: index)
@@ -138,12 +139,23 @@ struct DeviceRegistry: Codable, Equatable {
         return part == .main ? record : record + ":" + part.rawValue
     }
 
+    static func part(of stableID: String) -> DevicePart {
+        guard let colon = stableID.firstIndex(of: ":") else { return .main }
+        return DevicePart(rawValue: String(stableID[stableID.index(after: colon)...])) ?? .main
+    }
+
     func record(id stableID: String) -> DeviceRecord? {
         let id = stableID.split(separator: ":", maxSplits: 1).first.map(String.init) ?? stableID
         return records.first { $0.id == id }
     }
 
-    private func match(alias: String, name: String, type: String, paired: Set<String>?) -> Int? {
+    /// The permanent identifier of a device already in the registry, from one of its aliases.
+    func knownID(_ alias: String) -> String? {
+        let alias = DeviceIdentity.normalizedID(alias)
+        return records.first { $0.aliases.contains(alias) }?.id
+    }
+
+    private func match(alias: String, name: String, type: String, paired: () -> Set<String>?) -> Int? {
         let candidates = records.indices.filter {
             DeviceIdentity.sameName(records[$0].name, name)
                 && DeviceFamily(records[$0].type).isCompatible(with: DeviceFamily(type))
@@ -156,12 +168,16 @@ struct DeviceRegistry: Codable, Equatable {
         return candidates.filter { !records[$0].isIdentified }.max { records[$0].lastSeen < records[$1].lastSeen }
     }
 
-    private func conflicts(_ record: DeviceRecord, with alias: String, paired: Set<String>?) -> Bool {
+    private func conflicts(_ record: DeviceRecord, with alias: String, paired: () -> Set<String>?) -> Bool {
         let kind = AliasKind(alias)
         let sameKind = record.aliases.filter { AliasKind($0) == kind }
         switch kind {
         case .udid, .pencil: return !sameKind.isEmpty
-        case .address: return sameKind.contains { paired?.contains($0) ?? true }
+        case .address:
+            if sameKind.isEmpty { return false }
+            guard let paired = paired() else { return true }
+            let addresses = Set(paired.map(DeviceIdentity.normalizedID))
+            return sameKind.contains { addresses.contains($0) }
         case .other: return false
         }
     }
@@ -194,6 +210,38 @@ enum DeviceFamily {
 
     func isCompatible(with other: DeviceFamily) -> Bool {
         return self == other || self == .unknown || other == .unknown
+    }
+}
+
+/// Where an update goes in the list of devices.
+enum DevicePlacement: Equatable {
+    case replace(Int), append, ignore
+
+    struct Row {
+        var id: String
+        var name: String
+        var type: String
+        var stableID: String?
+        /// Seen recently enough to be shown.
+        var isListed = true
+    }
+
+    /// The row with the same permanent identifier. `isIdentified`: whether its record has more
+    /// than a name and a changing identifier. If not, and another device with the same name is
+    /// listed (two iPhones called "iPhone", read over USB), Bluetooth can't tell which one it
+    /// sees: the update is dropped, or it would show as a third device.
+    static func place(_ row: Row, isIdentified: Bool, in rows: [Row]) -> DevicePlacement {
+        guard let stableID = row.stableID else {
+            // Not in the registry: by identifier, then by name (D-025)
+            return DeviceIdentity.matchIndex(id: row.id, name: row.name, in: rows.map { ($0.id, $0.name) }).map { .replace($0) } ?? .append
+        }
+        if !isIdentified, rows.contains(where: { other in
+            guard let otherID = other.stableID, otherID != stableID, other.isListed else { return false }
+            return DeviceRegistry.part(of: otherID) == DeviceRegistry.part(of: stableID)
+                && DeviceIdentity.sameName(other.name, row.name)
+                && DeviceFamily(other.type).isCompatible(with: DeviceFamily(row.type))
+        }) { return .ignore }
+        return rows.firstIndex { $0.stableID == stableID }.map { .replace($0) } ?? .append
     }
 }
 
@@ -236,9 +284,17 @@ final class DeviceRegistryStore {
 
     var records: [DeviceRecord] { lock.lock(); defer { lock.unlock() }; return registry.records }
 
+    func knownID(_ alias: String) -> String? { lock.lock(); defer { lock.unlock() }; return registry.knownID(alias) }
+
+    func isIdentified(_ stableID: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        return registry.record(id: stableID)?.isIdentified ?? false
+    }
+
     /// The device's permanent identifier. Nil without an identifier or a name. A failed write is
-    /// tried again at the next sighting.
-    func stableID(for sighting: DeviceSighting, pairedAddresses: Set<String>? = nil, now: Double = Date().timeIntervalSince1970) -> String? {
+    /// tried again at the next sighting. `pairedAddresses` is called with the lock held: it must
+    /// not wait for another thread.
+    func stableID(for sighting: DeviceSighting, pairedAddresses: () -> Set<String>? = { nil }, now: Double = Date().timeIntervalSince1970) -> String? {
         lock.lock(); defer { lock.unlock() }
         guard let result = registry.resolve(sighting, pairedAddresses: pairedAddresses, now: now) else { return nil }
         needsSave = needsSave || result.changed
