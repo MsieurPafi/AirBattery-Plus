@@ -49,7 +49,9 @@ Nearcast v2 (D-029, `docs/dev/NEARCAST-V2.md`) : protocole dans `Shared/Core/Nea
 
 Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentID`, l'identifiant permanent du parent ; `parentName` sert pour l'affichage et pour les données sans `parentID` (Nearcast d'une version plus ancienne, accessoires de ce Mac). `DeviceOrder` place chaque enfant une seule fois.
 
-Les listes (alertes, épingles, masqués, blocage/autorisation) restent **par nom** pour l'instant, comparé via `DeviceIdentity.sameName` (suffixe du boîtier des AirPods dans toutes les langues).
+**Réglages par appareil (`Shared/Core/DeviceEntry.swift`) :** alertes, épingles et masqués portent un nom **et** l'identifiant permanent. Une entrée sans identifiant (ancien réglage) se compare par nom ; `bindDeviceSettings()`, chaque minute, lui donne son identifiant dès qu'un seul appareil connu porte ce nom, et met à jour le nom d'un appareil renommé. Les clés `pinnedList` et `blackList` gardent les noms, pour une ancienne version ; les identifiants sont à côté (`pinnedListIDs`, `blackListIDs`). Les appareils d'un autre Mac (Nearcast) se comparent aussi par nom : leur identifiant vient du registre de cet autre Mac.
+
+La liste de blocage (`blockedDevices`) reste **par nom** jusqu'à la page « Appareils ».
 
 ## Flux de données
 

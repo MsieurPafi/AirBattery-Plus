@@ -1648,3 +1648,13 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Testé :** 74 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée ; à vérifier sur appareils réels avec un DMG de test.
 **Prochaine étape :** étape 3, réglages (alertes, épingles, masqués) par identifiant, avec reprise des anciens.
+
+### Suite : étape 3, alertes, épingles et masqués par identifiant
+
+- `Shared/Core/DeviceEntry.swift` : une entrée a un nom et un identifiant permanent ; reprise des anciens réglages sans action de l'utilisateur, seulement s'il n'y a pas de doute ; un registre perdu ramène à la comparaison par nom.
+- Les anciennes clés gardent les noms : revenir à la 1.15 ne perd rien.
+- Barre des menus : les éléments épinglés sont suivis par identifiant (ils l'étaient par leur bulle d'aide, donc par nom). **Limite :** la position de l'icône est enregistrée par macOS sous le nom de l'appareil, un appareil renommé peut donc changer de place au lancement suivant.
+- « Reporter de 30 min » vaut pour l'appareil, plus pour son nom.
+
+**Testé :** 82 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée.
+**Prochaine étape :** étape 4 (widget, Nearcast, `abtp`) ; canal bêta dans une branche à part (H7, accord de Côme le 2026-12-27 pour la 1.16).
