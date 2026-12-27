@@ -85,6 +85,13 @@ final class DeviceRegistryTests: XCTestCase {
         XCTAssertNil(registry.knownID(mac2))
     }
 
+    func testFormerNames() throws {
+        see(uuid, "AirPods Pro (boîtier)", "ap_case"); see(uuid, "Mes AirPods (Case)", "ap_case")
+        let pods = try XCTUnwrap(see(uuid + "_All", "Écouteurs 🄻🅁", "ap_pod_all"))
+        XCTAssertEqual(registry.formerNames(pods), ["Mes AirPods 🄻🅁", "AirPods Pro 🄻🅁"])
+        XCTAssertEqual(registry.formerNames("unknown"), [])
+    }
+
     func testOnlyOneNamed() throws {
         let a = try XCTUnwrap(see(udid, "iPhone", "iPhone"))
         see(mac, "iPhone", "Headphones")

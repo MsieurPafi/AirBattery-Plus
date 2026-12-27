@@ -17,7 +17,7 @@ struct btdDevice: Codable, Equatable {
     let level: Int
 }
 
-struct Device: Hashable, Codable, ListedDevice {
+struct Device: Hashable, Codable, ListedDevice, NamedDevice {
     var hasBattery: Bool = true
     var deviceID: String
     var deviceType: String
@@ -40,6 +40,8 @@ struct Device: Hashable, Codable, ListedDevice {
     var parentID: String? = nil
     /// Read from another Mac's data: set by ncGetAll, never sent.
     var isRemote: Bool? = nil
+    /// Only in the widgets' data and for AppleScript (`withFormerNames`), not sent to other Macs.
+    var formerNames: [String]? = nil
 
     /// To look it up in the settings (alerts, pinned and hidden devices).
     var target: EntryTarget { return EntryTarget(name: deviceName, id: stableID, isRemote: isRemote ?? false) }
@@ -178,6 +180,17 @@ class AirBatteryModel {
         return bound == entries ? nil : bound
     }
 
+    /// To find a device by a name typed before it was renamed.
+    static func withFormerNames(_ devices: [Device]) -> [Device] {
+        guard let registry = registry else { return devices }
+        return devices.map { device in
+            guard let names = device.stableID.map(registry.formerNames), !names.isEmpty else { return device }
+            var device = device
+            device.formerNames = names
+            return device
+        }
+    }
+
     static func getBlackList() -> [Device] {
         let hidden = DeviceList.hidden.refs
         return getAll(noFilter: true).filter { hidden.contains($0.target) }
@@ -270,7 +283,7 @@ class AirBatteryModel {
         guard due else { return }
 
         do {
-            let jsonData = try JSONEncoder().encode(devices)
+            let jsonData = try JSONEncoder().encode(withFormerNames(devices))
             try jsonData.write(to: getJsonURL(), options: .atomic)
             if Bundle.main.bundleIdentifier == AppIdentifiers.app {
                 try JSONEncoder().encode(nearcastFilter()).write(to: nearcastFilterURL(), options: .atomic)
@@ -353,12 +366,11 @@ class AirBatteryModel {
         let filter = nearcastFilter()
         let devices = readData(url: url)
         let now = Double(Date().timeIntervalSince1970)
-        var localDevices = getAll().map({ $0.deviceName })
-        if fromWidget { localDevices = readData().map({ $0.deviceName }) }
+        let localDevices = (fromWidget ? readData() : getAll()).map { (id: $0.deviceID, name: $0.deviceName) }
         // The blocklist applies to the other Macs' devices too (AUDIT-2026-10-25, priority 4);
         // the Mac itself stays as the section's header while one of its devices is shown.
         var list = devices.filter { now - $0.lastUpdate < Double(filter.disappearTime) * 60 }
-            .filter { !localDevices.contains($0.deviceName) && !isBlocked($0.deviceName, by: filter) }
+            .filter { !NearcastDuplicates.isListed(($0.deviceID, $0.deviceName), in: localDevices) && !isBlocked($0.deviceName, by: filter) }
         if let first = devices.first { if !list.contains(first) && list.count != 0 { list.insert(first, at: 0) }}
         if let first = list.first { if list.count == 1 && !first.hasBattery { return [] }}
         for index in list.indices { list[index].isRemote = true }

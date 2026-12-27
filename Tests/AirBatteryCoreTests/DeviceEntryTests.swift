@@ -50,6 +50,29 @@ final class DeviceEntryTests: XCTestCase {
         XCTAssertEqual(refs.entry(for: EntryTarget(name: "iPhone", id: "a")), refs[0])
     }
 
+    private struct Named: NamedDevice, Equatable { var deviceName: String; var formerNames: [String]? }
+
+    func testDeviceNamedByTheUser() {
+        let list = [Named(deviceName: "MX", formerNames: ["Souris"]), Named(deviceName: "Clavier", formerNames: nil)]
+        XCTAssertEqual(list.device(named: "Clavier"), list[1])
+        XCTAssertEqual(list.device(named: "Souris"), list[0])
+        XCTAssertNil(list.device(named: ""))
+        XCTAssertNil(list.device(named: "Casque"))
+        // A device that has the name now comes first; two that had it can't be told apart
+        let current = Named(deviceName: "Souris", formerNames: nil)
+        XCTAssertEqual((list + [current]).device(named: "Souris"), current)
+        XCTAssertNil((list + [Named(deviceName: "Autre", formerNames: ["Souris"])]).device(named: "Souris"))
+    }
+
+    func testNearcastDuplicates() {
+        let udid = "00008160-0004683222A00036", udid2 = "00008150-000A1B2C3D4E5F60"
+        let local = [(id: DeviceOrder.macID, name: "MacBook Pro"), (id: udid, name: "iPhone")]
+        XCTAssertTrue(NearcastDuplicates.isListed((udid, "Ancien nom"), in: local))
+        XCTAssertTrue(NearcastDuplicates.isListed(("uuid", "iPhone"), in: local))
+        XCTAssertFalse(NearcastDuplicates.isListed((udid2, "iPhone"), in: local))
+        XCTAssertFalse(NearcastDuplicates.isListed((DeviceOrder.macID, "MacBook Air"), in: local))
+    }
+
     func testListEditedByAnOlderVersion() {
         let saved = [DeviceRef(name: "Souris", stableID: "m"), DeviceRef(name: "iPhone", stableID: "a"), DeviceRef(name: "iPhone", stableID: "b")]
         XCTAssertEqual(DeviceRef.merge(names: ["iPhone", "Clavier", "iPhone"], saved: saved), [saved[1], DeviceRef(name: "Clavier"), saved[2]])

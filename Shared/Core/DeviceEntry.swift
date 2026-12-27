@@ -80,3 +80,32 @@ extension Array where Element: DeviceEntry {
         return result
     }
 }
+
+/// A device looked up by a name typed by the user: the widget's setting, AppleScript.
+protocol NamedDevice {
+    var deviceName: String { get }
+    /// Names it had before, nil if unknown.
+    var formerNames: [String]? { get }
+}
+
+extension Array where Element: NamedDevice {
+    /// By its name, else by a name it had before, if only one device had it.
+    func device(named name: String) -> Element? {
+        if name.isEmpty { return nil }
+        if let device = first(where: { DeviceIdentity.sameName($0.deviceName, name) }) { return device }
+        let renamed = filter { $0.formerNames?.containsDeviceName(name) ?? false }
+        return renamed.count == 1 ? renamed[0] : nil
+    }
+}
+
+/// Another Mac's devices (Nearcast) that this one already lists.
+enum NearcastDuplicates {
+    typealias Row = (id: String, name: String)
+
+    /// The same identifier or the same name, except two different UDIDs: two iPhones called
+    /// "iPhone". Every Mac's own battery has the same identifier.
+    static func isListed(_ remote: Row, in local: [Row]) -> Bool {
+        let id = remote.id == DeviceOrder.macID ? "" : remote.id
+        return DeviceIdentity.matchIndex(id: id, name: remote.name, in: local) != nil
+    }
+}

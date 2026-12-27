@@ -25,6 +25,12 @@ enum DevicePart: String, CaseIterable {
     private static let nameSuffixes: [(DevicePart, String)] = [(.pods, " 🄻🅁"), (.left, " 🄻"), (.right, " 🅁")]
     private static let idSuffixes: [(DevicePart, String)] = [(.pods, "_All"), (.left, "_Left"), (.right, "_Right")]
 
+    /// The part's name, from the whole device's.
+    func name(of device: String) -> String {
+        if self == .chargingCase { return device + DeviceIdentity.caseSuffixes[0] }
+        return device + (Self.nameSuffixes.first { $0.0 == self }?.1 ?? "")
+    }
+
     /// The part, with the identifier and the name of the whole device.
     static func split(_ sighting: DeviceSighting) -> (part: DevicePart, id: String, name: String) {
         var id = sighting.id, name = DeviceIdentity.canonicalName(sighting.name)
@@ -147,6 +153,12 @@ struct DeviceRegistry: Codable, Equatable {
     func record(id stableID: String) -> DeviceRecord? {
         let id = stableID.split(separator: ":", maxSplits: 1).first.map(String.init) ?? stableID
         return records.first { $0.id == id }
+    }
+
+    /// Names the device had before, latest first.
+    func formerNames(_ stableID: String) -> [String] {
+        guard let record = record(id: stableID) else { return [] }
+        return record.formerNames.reversed().map(Self.part(of: stableID).name(of:))
     }
 
     /// The permanent identifier of a device already in the registry, from one of its aliases.
@@ -292,6 +304,8 @@ final class DeviceRegistryStore {
     private struct VersionOnly: Decodable { let version: Int }
 
     var records: [DeviceRecord] { lock.lock(); defer { lock.unlock() }; return registry.records }
+
+    func formerNames(_ stableID: String) -> [String] { lock.lock(); defer { lock.unlock() }; return registry.formerNames(stableID) }
 
     func knownID(_ alias: String) -> String? { lock.lock(); defer { lock.unlock() }; return registry.knownID(alias) }
 
