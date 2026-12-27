@@ -328,3 +328,11 @@ Journal des décisions du fork (ADR léger). On ajoute, on n'efface pas : une d�
 Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut être pas mal »). L'historique est mis en doute par Côme (utilité).
 **Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
 **Validée par Côme :** oui (2026-12-24)
+
+## D-034 — Identifiant permanent par appareil : registre d'alias   (2026-12-25, statut : acceptée ; complète D-025)
+**Contexte :** issue #56. Un appareil est vu sous plusieurs identifiants, dont certains changent (UUID CoreBluetooth), et les réglages le retrouvent par son nom : le renommer les perd. Home Assistant (2.0) demande un identifiant qui ne change jamais.
+**Options envisagées :** A. garder le nom / B. indexer par l'identifiant de la source / C. registre : un identifiant tiré au hasard par appareil, les autres en alias.
+**Décision :** C, pour la 1.16. Règles : un alias connu gagne toujours ; sinon la seule fiche de même nom et de type compatible ; jamais deux UDID, ni deux adresses Bluetooth sauf si l'ancienne n'est plus jumelée ; dans le doute, une nouvelle fiche.
+**Pourquoi :** B perd les réglages dès qu'un appareil passe de l'USB au Bluetooth. Deux fiches pour un appareil se corrigent, deux appareils confondus non.
+**Conséquences :** un fichier de plus dans Application Support. Limite connue : deux appareils de même nom, vus seulement par un UUID CoreBluetooth, restent confondus, comme aujourd'hui. Mise en place par étapes : registre seul, sources, réglages et migration, puis widget, Nearcast et `abtp`.
+**Validée par Côme :** oui (2026-12-25)

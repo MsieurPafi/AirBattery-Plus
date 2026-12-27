@@ -45,6 +45,8 @@ Nearcast v2 (D-029, `docs/dev/NEARCAST-V2.md`) : protocole dans `Shared/Core/Nea
 
 `AirBatteryModel.updateDevice` retrouve un appareil par identifiant d'abord (adresses normalisées), puis par nom, sauf deux UDID différents (`DeviceIdentity.matchIndex`, D-025). Les listes (alertes, épingles, masqués, blocage/autorisation) restent par nom, comparé via `DeviceIdentity.sameName` (suffixe du boîtier des AirPods dans toutes les langues). Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentName`, un **nom** : deux parents de même nom se partagent les enfants ; `DeviceOrder` place chaque enfant une seule fois, sous le premier (2026-11-14, issue #56).
 
+**Registre (D-034, pas encore branché) :** `Shared/Core/DeviceRegistry.swift` donne à chaque appareil physique un identifiant permanent, tiré au hasard une fois, et retient ses autres identifiants (UDID, adresse Bluetooth, UUID CoreBluetooth) comme alias. Les AirPods sont une seule fiche, avec un suffixe par partie (`:case`, `:pods`, `:left`, `:right`). `DeviceRegistryStore` lit et écrit le fichier JSON ; seule l'app doit l'écrire.
+
 ## Flux de données
 
 1. Chaque source appelle `AirBatteryModel.updateDevice(_:)`.

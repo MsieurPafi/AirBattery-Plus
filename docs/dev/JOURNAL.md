@@ -1625,3 +1625,15 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Fusions**, avec l'accord de Côme et un CI vert : #89 (`main` @ `f03a69c`), #90 (`main` @ `550eb35`).
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
+
+## 2026-12-27 — Registre d'identifiants (#56), étape 1 ; maquette du blocage
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`, 1.15.0 installée. Branche `feat/device-registry`, locale : la PR attend que le CI ait traité les #93 et #92 (pénurie de machines macOS). Aucun rapport de crash.
+
+**Fait :**
+- `Shared/Core/DeviceRegistry.swift` (D-034) : règles de rattachement, parties des AirPods, fichier JSON (écrit si quelque chose a changé, sinon au plus une fois par heure ; fichier abîmé mis de côté ; fichier d'une version plus récente jamais écrasé). **L'app ne s'en sert pas encore.**
+- Ajouts par rapport au plan : au plus 8 UUID CoreBluetooth par fiche ; en cas de doute sur un UUID, une seule fiche « non identifiée » par nom et type, pour ne pas en créer une à chaque changement ; un Apple Pencil est distingué par son iPad.
+- Maquette du blocage (rien n'est codé) : https://claude.ai/artifact/Q4g8kPXVC8ZGVgYJT4wmvQ. Proposé à Côme : un interrupteur par appareil, un choix « nouveaux appareils : afficher ou bloquer » à la place du mode liste d'autorisation, Masquer et Bloquer distincts.
+
+**Testé :** 66 tests (`swift test`), dont 19 nouveaux ; `ci-checks.sh` ; build Debug non signé. **Testé sur appareil réel :** non, rien n'est branché.
+**Prochaine étape :** étape 2, brancher les sources ; avis de Côme sur la maquette.
