@@ -438,11 +438,10 @@ struct DisplayView: View {
     @AppStorage("batteryPercent") var batteryPercent = "outside"
     @AppStorage("hideLevel") var hideLevel = 90
     @AppStorage("disappearTime") var disappearTime = 20
-    @AppStorage("sortDevices") var sortDevices = "default"
     @State private var levelList = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10]
     
     var body: some View {
-        Page(title: "Menu Bar & Dock".local, subtitle: "What the icons show, and in what order.".local) {
+        Page(title: "Menu Bar & Dock".local, subtitle: "What the icons show.".local) {
             Card("Menu Bar".local) {
                 ToggleRow(title: "Dynamic Battery Icon".local, detail: "The icon shows this Mac’s battery.".local, isOn: $intBattOnStatusBar)
                 Group {
@@ -473,16 +472,6 @@ struct DisplayView: View {
                     Text("after 20min").tag(20)
                     Text("after 40min").tag(40)
                     Text("after 60min").tag(60)
-                }
-                PickerRow(title: "Sort Devices".local, detail: "Also in the Dock icon and the widgets.".local, selection: $sortDevices) {
-                    Text("Default").tag("default")
-                    Text("By Name").tag("name")
-                    Text("Battery: Lowest First").tag("levelAsc")
-                    Text("Battery: Highest First").tag("levelDesc")
-                }
-                .onChange(of: sortDevices) { _ in
-                    AirBatteryModel.writeData(force: true)
-                    WidgetCenter.shared.reloadAllTimelines()
                 }
             }
             Card("Dock".local) {
@@ -556,16 +545,30 @@ struct WidgetView: View {
     }
 }
 
-/// Settings › Devices: one switch per device, and what new devices get (D-037).
+/// Where the groups of rows are, by the identifier of their first device.
+private struct RowFrames: PreferenceKey {
+    static var defaultValue: [String: CGRect] { return [:] }
+    static func reduce(value: inout [String: CGRect], nextValue: () -> [String: CGRect]) { value.merge(nextValue()) { $1 } }
+}
+
+/// Settings › Devices: one switch per device, and what new devices get (D-037); their names, icons
+/// and order (D-039, D-040).
 struct DevicesView: View {
     @State private var rules = AirBatteryModel.rules
     @State private var rows = AirBatteryModel.deviceChoices()
     @State private var newName = ""
     @State private var edited: EditedDevice?
+    @AppStorage("sortDevices") private var order = "default"
+    /// The device being dragged. A gesture state: also reset when macOS cancels the drag.
+    @GestureState private var dragged: String?
+    /// Whether the order on screen has to be saved: not after a drag that moved nothing.
+    @State private var hasMoved = false
+    @State private var frames = [String: CGRect]()
+    @State private var scroller = Scroller()
     private let refreshTimer = Timer.publish(every: 5, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        Page(title: "Devices".local, subtitle: "What the app shows, and under which name.".local) {
+        Page(title: "Devices".local, subtitle: "What the app shows, under which name and in what order.".local) {
             Card {
                 PickerRow(title: "New Devices".local,
                           detail: (rules.blocksNew ? "A new device stays blocked until you turn it on here." : "Every device found is shown. Turn off the ones you don't want.").local,
@@ -575,16 +578,103 @@ struct DevicesView: View {
                     Text("Show Them").tag(false)
                     Text("Block Them").tag(true)
                 }
+                PickerRow(title: "Order".local, detail: "Also in the menu, the Dock and the widgets.".local, selection: Binding(get: { order }, set: setOrder)) {
+                    Text("Default").tag("default")
+                    Text("By Name").tag("name")
+                    Text("Battery: Lowest First").tag("levelAsc")
+                    Text("Battery: Highest First").tag("levelDesc")
+                    Text("My Order").tag(DeviceOrder.custom)
+                }
             }
-            Card {
-                if rows.isEmpty { Row(title: "No devices yet".local).disabled(true) }
-                ForEach(rows) { row in deviceRow(row) }
+            VStack(alignment: .leading, spacing: Style.buttonSpacing) {
+                Card {
+                    if rows.isEmpty { Row(title: "No devices yet".local).disabled(true) }
+                    ForEach(DeviceChoice.groups(rows), id: \.[0].id) { group in
+                        VStack(spacing: 0) { ForEach(group) { row in deviceRow(row) } }
+                            .background(Color.accentColor.opacity(dragged == group[0].id ? Style.selectionOpacity : 0))
+                            .background(GeometryReader { geometry in
+                                Color.clear.preference(key: RowFrames.self, value: [group[0].id: geometry.frame(in: .named(Self.list))])
+                            })
+                    }
+                }
+                .coordinateSpace(name: Self.list)
+                .onPreferenceChange(RowFrames.self) { frames = $0 }
+                .background(ScrollerView(scroller: scroller))
+                if rows.contains(where: { $0.isMovable }) {
+                    Text("Drag a device to move it. Linked devices follow, like an Apple Watch its iPhone.".local)
+                        .font(.system(size: Style.detailSize))
+                        .foregroundColor(.secondary)
+                }
             }
             names
         }
         .onAppear(perform: refresh)
-        .onReceive(refreshTimer) { _ in refresh() }
+        .onReceive(refreshTimer) { _ in if dragged == nil { refresh() } }
+        .onChange(of: dragged) { id in if id == nil { saveOrder() } }
         .sheet(item: $edited, onDismiss: refresh) { device in DeviceLookView(device: device) { edited = nil } }
+    }
+
+    // MARK: Order
+
+    private static let list = "devices"
+
+    private func setOrder(_ newOrder: String) {
+        // The first time, "My Order" starts from the one shown
+        if newOrder == DeviceOrder.custom, AirBatteryModel.customOrder.isEmpty { AirBatteryModel.customOrder = DeviceOrder.saved(movableIDs, previous: []) }
+        order = newOrder
+        refresh()
+        AirBatteryModel.writeData(force: true)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private var movableIDs: [[String]] {
+        return DeviceChoice.groups(rows).filter { $0[0].isMovable }.map { $0.map(\.id) }
+    }
+
+    /// Only on screen: saved at the end of the drag.
+    private func move(_ id: String, to index: Int) {
+        let order = DeviceOrder.moved(id, to: index, in: movableIDs).flatMap { $0 }
+        hasMoved = true
+        withAnimation(.easeOut(duration: 0.15)) { rows = DeviceOrder.sorted(rows, ids: order) { $0.target.id } }
+    }
+
+    private func saveOrder() {
+        guard hasMoved else { return }
+        hasMoved = false
+        AirBatteryModel.customOrder = DeviceOrder.saved(movableIDs, previous: AirBatteryModel.customOrder)
+        setOrder(DeviceOrder.custom)
+    }
+
+    /// Takes the place of the device under the pointer, once past its middle.
+    private func drag(_ id: String, to y: CGFloat) {
+        let ids = movableIDs.compactMap { $0.first }
+        guard let from = ids.firstIndex(of: id) else { return }
+        let index = ids.firstIndex { y < (frames[$0]?.maxY ?? 0) } ?? ids.count - 1
+        guard index != from, let frame = frames[ids[index]], index > from ? y > frame.midY : y < frame.midY else { return }
+        move(id, to: index)
+    }
+
+    private func step(_ row: DeviceChoice, by offset: Int) {
+        let ids = movableIDs.compactMap { $0.first }
+        guard let from = ids.firstIndex(of: row.id), ids.indices.contains(from + offset) else { return }
+        move(row.id, to: from + offset)
+        saveOrder()
+    }
+
+    @ViewBuilder private func handle(_ row: DeviceChoice) -> some View {
+        if row.isMovable {
+            let ids = movableIDs.compactMap { $0.first }
+            DragHandle(label: "Move %@ with the up and down arrows".local(row.displayName),
+                       position: "%d of %d".local((ids.firstIndex(of: row.id) ?? 0) + 1, ids.count)) { step(row, by: $0) }
+                .gesture(DragGesture(minimumDistance: 2, coordinateSpace: .named(Self.list))
+                    .updating($dragged) { _, id, _ in id = row.id }
+                    .onChanged { value in
+                        scroller.follow()
+                        drag(row.id, to: value.location.y)
+                    })
+        } else {
+            Color.clear.frame(width: Style.handleWidth, height: Style.line)
+        }
     }
 
     private func edit(_ row: DeviceChoice) {
@@ -594,7 +684,7 @@ struct DevicesView: View {
 
     private func deviceRow(_ row: DeviceChoice) -> some View {
         let icon = getDeviceIcon(Device(deviceID: row.id, deviceType: row.type, deviceName: row.name, deviceModel: row.model, batteryLevel: 0, isCharging: 0, lastUpdate: 0, savedLook: row.look))
-        return Row(icon: icon, title: row.displayName, detail: detail(row), isChild: row.isChild, isDimmed: row.isBlocked) {
+        return Row(icon: icon, title: row.displayName, detail: detail(row), isChild: row.isChild, isDimmed: row.isBlocked, handle: AnyView(handle(row))) {
             HStack(spacing: Style.rowSpacing) {
                 // Another Mac's devices, and those only seen while blocked, have no identifier here
                 if row.source == .known {

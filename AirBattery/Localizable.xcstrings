@@ -2495,16 +2495,6 @@
         }
       }
     },
-    "Sort Devices": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trier les appareils"
-          }
-        }
-      }
-    },
     "Startup": {
       "extractionState": "manual",
       "localizations": {
@@ -3779,17 +3769,6 @@
         }
       }
     },
-    "What the icons show, and in what order.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce que montrent les icônes, et dans quel ordre."
-          }
-        }
-      }
-    },
     "The icon shows this Mac’s battery.": {
       "extractionState": "manual",
       "localizations": {
@@ -3808,17 +3787,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste des appareils"
-          }
-        }
-      }
-    },
-    "Also in the Dock icon and the widgets.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aussi dans l’icône du Dock et les widgets."
           }
         }
       }
@@ -3984,17 +3952,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS les bloque. Lancez cette commande dans le Terminal, puis relancez l’app."
-          }
-        }
-      }
-    },
-    "What the app shows, and under which name.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce que l’app affiche, et sous quel nom."
           }
         }
       }
@@ -4336,6 +4293,127 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier le nom"
+          }
+        }
+      }
+    },
+    "What the app shows, under which name and in what order.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que l’app affiche, sous quel nom et dans quel ordre."
+          }
+        }
+      }
+    },
+    "What the icons show.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que montrent les icônes."
+          }
+        }
+      }
+    },
+    "Order": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordre"
+          }
+        }
+      }
+    },
+    "Also in the menu, the Dock and the widgets.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aussi dans le menu, le Dock et les widgets."
+          }
+        }
+      }
+    },
+    "My Order": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mon ordre"
+          }
+        }
+      }
+    },
+    "Drag a device to move it. Linked devices follow, like an Apple Watch its iPhone.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glissez un appareil pour le ranger. Les appareils liés suivent, comme la Watch son iPhone."
+          }
+        }
+      }
+    },
+    "Drag to move": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glisser pour ranger"
+          }
+        }
+      }
+    },
+    "Move %@ with the up and down arrows": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déplacer %@ avec les flèches haut et bas"
+          }
+        }
+      }
+    },
+    "%d of %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$d sur %2$d"
+          }
+        }
+      }
+    },
+    "Move Up": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monter"
+          }
+        }
+      }
+    },
+    "Move Down": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Descendre"
           }
         }
       }

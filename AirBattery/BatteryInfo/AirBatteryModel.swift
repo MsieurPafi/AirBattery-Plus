@@ -305,7 +305,7 @@ class AirBatteryModel {
         let remote = getFiles(withExtension: "json", in: ncFolder).flatMap { readData(url: $0) }.filter { $0.hasBattery }
             .map { BlockedSightings.Sighting(device: DeviceSighting(id: $0.deviceID, name: $0.deviceName, type: $0.deviceType, model: $0.deviceModel), lastSeen: $0.lastUpdate) }
         return DeviceChoice.list(records: registry?.records ?? [], nearby: blockedSightings.all, remote: ud.bool(forKey: "nearCast") ? remote : [],
-                                 parents: parents, rules: rules, looks: looks, now: Date().timeIntervalSince1970)
+                                 parents: parents, rules: rules, looks: looks, order: choicesOrder(), now: Date().timeIntervalSince1970)
     }
 
     /// Every known device's name and former names, for the bug report to mask.
@@ -351,7 +351,22 @@ class AirBatteryModel {
         #if DEBUG
         if DemoDevices.enabled { thisMac = DemoDevices.macName }
         #endif
-        return DeviceOrder.sorted(list, order: ud.string(forKey: "sortDevices") ?? "default", thisMac: thisMac, reversed: reversed)
+        return DeviceOrder.sorted(list, order: ud.string(forKey: "sortDevices") ?? "default", ids: customOrder, thisMac: thisMac, reversed: reversed)
+    }
+
+    /// "My Order": permanent identifiers of whole devices, first to last.
+    static var customOrder: [String] {
+        get { return ud.stringArray(forKey: "deviceOrder") ?? [] }
+        set { ud.set(newValue, forKey: "deviceOrder") }
+    }
+
+    /// The order of Settings › Devices, which also lists the devices the menu doesn't show: these
+    /// go last, by name.
+    private static func choicesOrder() -> [String] {
+        let order = ud.string(forKey: "sortDevices") ?? "default"
+        if order == "name" { return [] }
+        let shown = sortForDisplay(getAll(noFilter: true)).compactMap { $0.target.whole.id }
+        return order == DeviceOrder.custom ? customOrder + shown : shown
     }
 
     static func getByName(_ name: String) -> Device? {

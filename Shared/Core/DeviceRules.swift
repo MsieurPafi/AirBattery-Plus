@@ -158,8 +158,9 @@ struct DeviceChoice: Identifiable, Equatable {
     /// - `records`: the registry's. - `nearby`: see `BlockedSightings`.
     /// - `remote`: the other Macs' devices, with when they were last seen.
     /// - `parents`: permanent identifiers of the devices currently linked to another.
+    /// - `order`: permanent identifiers, first to last. The other devices follow, by name.
     static func list(records: [DeviceRecord], nearby: [BlockedSightings.Sighting], remote: [BlockedSightings.Sighting],
-                     parents: [String: String], rules: DeviceRules, looks: DeviceLooks = DeviceLooks(), now: Double) -> [DeviceChoice] {
+                     parents: [String: String], rules: DeviceRules, looks: DeviceLooks = DeviceLooks(), order: [String] = [], now: Double) -> [DeviceChoice] {
         func choice(id: String, name: String, type: String, model: String?, source: Source, lastSeen: Double) -> DeviceChoice {
             let target = EntryTarget(name: name, id: source == .known ? id : nil, isRemote: source == .nearcast)
             let rule = rules.rule(for: target)
@@ -190,6 +191,7 @@ struct DeviceChoice: Identifiable, Equatable {
             let order = $0.displayName.localizedStandardCompare($1.displayName)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }
+        rows = DeviceOrder.sorted(rows, ids: order) { $0.target.id }
         func parent(_ row: DeviceChoice) -> String? {
             return parents[row.id].flatMap { id in id != row.id && parents[id] == nil && rows.contains { $0.id == id } ? id : nil }
         }
@@ -197,6 +199,16 @@ struct DeviceChoice: Identifiable, Equatable {
             [row] + rows.filter { parent($0) == row.id }.map { var child = $0; child.isChild = true; return child }
         }
     }
+
+    /// The rows that move together: a device and those linked to it.
+    static func groups(_ rows: [DeviceChoice]) -> [[DeviceChoice]] {
+        return rows.reduce(into: []) { groups, row in
+            if row.isChild && !groups.isEmpty { groups[groups.count - 1].append(row) } else { groups.append([row]) }
+        }
+    }
+
+    /// Only the devices of this Mac have a place in the order.
+    var isMovable: Bool { return source == .known && !isChild }
 
     /// The names blocked (or allowed) that aren't in the list above: typed by the user, or
     /// devices not seen lately.

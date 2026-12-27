@@ -123,6 +123,11 @@ final class DeviceRulesTests: XCTestCase {
         let renamed = DeviceChoice.list(records: [record("p", "iPhone"), record("q", "Mouse")], nearby: [], remote: [], parents: [:], rules: rules, looks: looks, now: 100)
         XCTAssertEqual(renamed.map(\.displayName), ["Mouse", "Zoe's phone"])
         XCTAssertEqual(renamed.last?.target.name, "iPhone")
+
+        let ordered = DeviceChoice.list(records: [record("w", "A Watch"), record("p", "iPhone"), record("m", "Mouse"), record("k", "Keyboard")], nearby: [],
+                                        remote: [seen("Air", "Mac")], parents: ["w": "p"], rules: rules, order: ["m", "w", "p"], now: 100)
+        XCTAssertEqual(DeviceChoice.groups(ordered).map { $0.map(\.id) }, [["m"], ["p", "w"], ["nearcast:Air"], ["k"]])
+        XCTAssertEqual(ordered.filter(\.isMovable).map(\.id), ["m", "p", "k"])
     }
 
     func testSightings() {

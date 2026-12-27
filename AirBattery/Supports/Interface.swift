@@ -35,6 +35,7 @@ enum Style {
     static let iconChoiceSize: CGFloat = 26
     /// With a caption under it.
     static let smallIconChoiceSize: CGFloat = 20
+    static let handleWidth: CGFloat = 14
     /// Tint of what is chosen or being moved.
     static let selectionOpacity = 0.12
     static let numberFieldWidth: CGFloat = 44
@@ -222,12 +223,15 @@ struct Row<Control: View, Below: View>: View {
     var isChild = false
     /// Greyed out, while its control still works.
     var isDimmed = false
+    /// At the start of the row, to move it. Rows without one leave its place empty.
+    var handle: AnyView?
     @ViewBuilder let control: () -> Control
     @ViewBuilder let below: () -> Below
     @Environment(\.isEnabled) private var isEnabled
 
     var body: some View {
         HStack(spacing: Style.rowSpacing) {
+            if let handle = handle { handle.padding(.trailing, isChild ? Style.symbolWidth : 0) }
             if let icon = icon {
                 Image(icon)
                     .resizable()
@@ -260,7 +264,7 @@ struct Row<Control: View, Below: View>: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             control()
         }
-        .padding(.leading, isChild ? Style.symbolWidth : 0)
+        .padding(.leading, isChild && handle == nil ? Style.symbolWidth : 0)
         .cardRow()
     }
 
@@ -279,9 +283,9 @@ struct Row<Control: View, Below: View>: View {
 
 extension Row where Below == EmptyView {
     init(symbol: String? = nil, icon: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
-         more: URL? = nil, beta: Bool = false, isChild: Bool = false, isDimmed: Bool = false, @ViewBuilder control: @escaping () -> Control) {
+         more: URL? = nil, beta: Bool = false, isChild: Bool = false, isDimmed: Bool = false, handle: AnyView? = nil, @ViewBuilder control: @escaping () -> Control) {
         self.init(symbol: symbol, icon: icon, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more, beta: beta,
-                  isChild: isChild, isDimmed: isDimmed, control: control) { EmptyView() }
+                  isChild: isChild, isDimmed: isDimmed, handle: handle, control: control) { EmptyView() }
     }
 }
 
@@ -384,6 +388,60 @@ struct IconButton: View {
             .help(label)
             .accessibilityLabel(label)
     }
+}
+
+/// Six dots to drag a row, which also moves with the arrow keys and with VoiceOver.
+struct DragHandle: View {
+    let label: String
+    /// "2 of 5", read by VoiceOver.
+    let position: String
+    /// -1: up, 1: down.
+    let move: (Int) -> Void
+
+    var body: some View {
+        VStack(spacing: 3) {
+            ForEach(0..<3, id: \.self) { _ in
+                HStack(spacing: 3) { ForEach(0..<2, id: \.self) { _ in Circle().frame(width: 2.5, height: 2.5) } }
+            }
+        }
+        .foregroundColor(.secondary)
+        .frame(width: Style.handleWidth, height: Style.symbolWidth)
+        .contentShape(Rectangle())
+        .focusable()
+        .onMoveCommand { direction in
+            if direction == .up { move(-1) } else if direction == .down { move(1) }
+        }
+        .help("Drag to move".local)
+        .accessibilityElement()
+        .accessibilityLabel(label)
+        .accessibilityValue(position)
+        .accessibilityAdjustableAction { direction in move(direction == .increment ? -1 : 1) }
+        .accessibilityAction(named: "Move Up".local) { move(-1) }
+        .accessibilityAction(named: "Move Down".local) { move(1) }
+    }
+}
+
+/// Scrolls a list while something is dragged past its visible part.
+final class Scroller {
+    fileprivate weak var view: NSView?
+
+    /// Call while dragging.
+    func follow() {
+        guard let event = NSApp.currentEvent, event.type == .leftMouseDragged else { return }
+        view?.autoscroll(with: event)
+    }
+}
+
+struct ScrollerView: NSViewRepresentable {
+    let scroller: Scroller
+
+    func makeNSView(context: Context) -> NSView {
+        let view = NSView()
+        scroller.view = view
+        return view
+    }
+
+    func updateNSView(_ view: NSView, context: Context) { scroller.view = view }
 }
 
 /// An icon to choose in a grid.
