@@ -1683,3 +1683,8 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **AirPods Pro renommés par Côme :** nouveau nom « quasi instantané », épingle et alerte conservées. Vérifié dans les fichiers : même identifiant permanent, ancien nom gardé dans `formerNames`, `pinnedListIDs` et `alertList` à jour avec le nouveau nom.
 - Registre : 3 fiches (iPhone, Apple Watch, AirPods), sans doublon ; l'iPhone réunit son UDID et son UUID CoreBluetooth dans la même fiche. Aucun rapport de crash.
 - **Pas encore vu :** souris MX Anywhere 3 et clavier Air75 V3 (leurs alertes n'ont pas encore d'identifiant, normal tant qu'ils ne sont pas connectés), manette, page Général, aide.
+
+### Suite : DMG 1.16.0-beta1 validé par Côme (2026-12-27)
+
+- « Tout est bon visiblement ! ». Vérifié ensuite sur le Mac : la souris MX Anywhere 3 a sa fiche, une seule ligne par appareil dans `abtp --json`, aucun rapport de crash. L'épingle et l'alerte d'essai des AirPods ne sont plus dans les réglages : sans doute retirées par Côme (aucun code ne les retire tout seul), à lui confirmer.
+- **Pas vu dans le registre :** le clavier Air75 V3 et la DualSense, pas connectés au moment du contrôle.
