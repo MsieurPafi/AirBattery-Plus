@@ -6,6 +6,9 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### New
 
+- **Choose a device's name and icon**: the pencil in **Settings › Devices**, or a right-click on a device in the menu, which also gives the actions shown on hover. The name shows everywhere in the app and stays on this Mac; `abtp --json` adds the device's own as `realName`.
+- **Put the devices in your own order**: drag them in **Settings › Devices**, or use the arrow keys. The menu, the Dock and the widgets follow. The sort setting is now there too, as **Order**.
+- **A widget with the devices you choose, in the order you choose** (macOS 14 and later): medium, up to 4, or large, up to 8. The single device widget now offers a list instead of a name to type; one already set up keeps its device.
 - **Beta versions, if you want them**: Settings › General › **Receive beta versions** (off by default).
 - **"Why isn't my device showing?"** (the **?** in the menu, or **Settings › General › Help**): choose a kind of device, and the app checks the usual causes and offers a fix for each.
 - **Bug reports prepared by the app**, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.

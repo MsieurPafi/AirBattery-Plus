@@ -23,6 +23,14 @@ Hover over a device in the list to see when it last reported and its actions:
 - 📋 **Copy**: copies the device's name.
 - 👁 **Hide or block**: see below.
 
+A right-click on a device gives the same actions, with **Name and Icon…** first.
+
+### Name and icon
+
+The pencil in **Settings › Devices**, or a right-click › **Name and Icon…**, lets you choose how a device is shown in the menu, the menu bar, the Dock, the alerts and the widgets. Leave the name empty to follow the device's own, and choose **Auto** for the icon of its model. **Restore** goes back to both.
+
+The device itself isn't renamed, and your other Macs keep showing its own name. AirPods have one name for the case and the earbuds; the icon applies to the case. Your Mac, and the devices of your other Macs, can't be changed here.
+
 ### Hide a device
 
 Click the eye, then:
@@ -32,12 +40,19 @@ Click the eye, then:
 
 ## Order of the list
 
-**Settings › Menu Bar & Dock › Sort Devices**: by name, lowest battery first or highest battery first. It also applies to the Dock icon and the widgets. AirPods stay grouped with their case, an Apple Watch with its iPhone, an Apple Pencil with its iPad: the menu and the Dock window show them indented below it. Your Mac's own battery always stays at the top.
+**Settings › Devices › Order**: by name, lowest battery first, highest battery first, or **My Order**, which you set by dragging the devices on that page. It applies to the menu, the Dock and the widgets. AirPods stay grouped with their case, an Apple Watch with its iPhone, an Apple Pencil with its iPad: the menu and the Dock window show them indented below it. Your Mac's own battery always stays at the top.
 
 Devices that stop reporting are removed after 20 minutes (**Remove Offline Device**).
 
 ## Widgets
 
-Add them from the macOS widget gallery (search for AirBattery Plus). Several widgets are available in small, medium and large sizes: lists of devices with or without percentages, and a widget for a single device. To choose its device, right-click the widget › **Edit Widget** and enter the device's name, as shown in the list (on macOS 12 and 13: **Settings › Widget › Single Device Widget**).
+Add them from the macOS widget gallery (search for AirBattery Plus). Several widgets are available in small, medium and large sizes: lists of devices with or without percentages, and a widget for a single device.
+
+On macOS 14 and later, two of them let you choose the devices: right-click the widget › **Edit Widget**.
+
+- **Single device** (small): choose the device in the list. A widget set up before by typing a name keeps its device; the list then shows no device until you choose one.
+- **Chosen devices** (medium, up to 4, and large, up to 8): add devices and put them in the order you want. Without a choice, the widget shows the first ones of the list.
+
+A chosen device that isn't seen at the moment keeps its place, with "–" instead of its level. A blocked device isn't shown. On macOS 12 and 13, choose the single device in **Settings › Widget › Single Device Widget**.
 
 Widgets only update while the app is running. If one says AirBattery Plus is not running, launch the app.

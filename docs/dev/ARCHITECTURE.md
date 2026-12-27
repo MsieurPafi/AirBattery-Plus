@@ -55,12 +55,17 @@ Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → bo�
 
 **Nearcast :** un appareil d'un autre Mac est masqué si ce Mac le liste déjà : même identifiant de source ou même nom, sauf deux UDID différents (`NearcastDuplicates`).
 
+**Nom et icône choisis (`Shared/Core/DeviceLook.swift`, D-039) :** pour l'affichage, toujours `displayName` et `getDeviceIcon`. `deviceName` est le vrai nom : c'est lui que lisent le registre, les réglages et Nearcast.
+
+**Ordre (`Shared/Core/DeviceOrder.swift`, D-040) :** `sortForDisplay` partout où la liste s'affiche. « Mon ordre » = `sortDevices` à `custom` + les identifiants de `deviceOrder`.
+
 **Appareils bloqués (`Shared/Core/DeviceRules.swift`, D-037) :** une règle par appareil (affiché ou bloqué) et un choix pour les nouveaux. La règle suit l'identifiant permanent, ou le nom tant qu'il n'est pas connu ; les AirPods sont un seul appareil. `deviceRules` contient les règles ; `blockedDevices` et `whitelistMode` restent à jour pour une ancienne version, et l'emportent si elle les a modifiés. Un appareil bloqué vu en Bluetooth mais jamais lu est gardé en mémoire (`BlockedSightings`), pour que la page puisse le proposer. Les appareils que macOS signale tout seul (déjà jumelés) et l'iPhone sont encore lus, mais jamais montrés.
 
 ## Flux de données
 
 1. Chaque source appelle `AirBatteryModel.updateDevice(_:)`.
 2. `AirBatteryModel.writeData()` écrit `~/Library/Containers/<bundle-id-widget>/Data/Documents/data.json`, mais seulement si un champ affiché a changé, ou toutes les 5 min (`writeData(force: true)` pour les actions de l'utilisateur, le lancement, les URL et AppleScript).
+   Avec lui, `knownDevices.json` : tous les appareils connus, sans niveau, pour le choix des appareils dans les widgets (D-041 ; `WidgetDevices` dans `widget/AppIntent.swift`, règles dans `Shared/Core/WidgetChoice.swift`).
 3. Le widget relit ce fichier quand l'app demande un rechargement : seulement après une écriture.
 4. Pour les outils locaux, l'app écrit une copie dans `~/Library/Application Support/<bundle-id-app>/` (`data.json`, et `nearcast.json` avec les appareils Nearcast déjà filtrés comme dans l'app), seulement sur demande (`writeData(force: true)`). Raison : depuis macOS 14, un processus lancé depuis un terminal ne peut plus lire le container sandboxé d'une autre app. `abtp` ouvre `<schéma>://writedata`, attend 500 ms, puis lit cette copie.
 5. Données Nearcast reçues : `…/Documents/NearcastData/*.json` (container du widget). Filtrées par `AirBatteryModel.ncGetAll` (délai « Retirer l'appareil hors ligne », règles de la page « Appareils ») ; le widget, sandboxé, lit ces réglages dans `…/Documents/nearcastFilter.json`, écrit par l'app avec `data.json`.

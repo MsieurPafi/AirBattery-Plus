@@ -395,3 +395,34 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 
 **Conséquences :** les clés et les valeurs des réglages ne changent pas ; des noms d'options changent, donc le guide aussi. Tout nouvel écran passe par ces composants. Menu, Dock et widgets gardent leur propre style.
 **Validée par Côme :** oui (2026-12-27), direction puis rendu, essayé dans la 1.16.0-beta2.
+
+## D-039 — Nom et icône choisis : affichage seulement   (2026-12-27, statut : acceptée ; complète D-034)
+**Contexte :** lot « personnalisation » de la 2.0 (E2). Maquette validée par Côme.
+**Options envisagées :** A. remplacer le nom de l'appareil dans les données / B. garder le vrai nom partout et ne changer que ce qui s'affiche.
+**Décision :** B. `DeviceLook` (`Shared/Core`), rangé par identifiant permanent dans le réglage `deviceLooks`. `Device.deviceName` reste le vrai nom, `displayName` est celui affiché. Les 17 icônes proposées sont déjà dans les Assets.
+**Pourquoi :** le registre reconnaît des appareils par leur vrai nom ; alertes, épingles, masquage et blocage n'ont rien à savoir du nom choisi.
+**Conséquences :**
+- Nearcast envoie le vrai nom, y compris dans les alertes transmises aux autres Mac.
+- `abtp` affiche le nom choisi ; en JSON, `realName` s'ajoute quand il diffère, `id` ne change pas. AppleScript liste les noms choisis et accepte les deux.
+- AirPods : un nom pour l'ensemble, avec les suffixes ; l'icône ne change que le boîtier.
+- Pas de crayon pour ce Mac (hors registre) ni pour les appareils d'un autre Mac.
+- Les fenêtres d'aide gardent les vrais noms ; le rapport de bogue masque aussi les noms choisis.
+**Validée par Côme :** oui pour la maquette (2026-12-27) ; `abtp` et AppleScript, choix de Claude
+
+## D-040 — « Mon ordre » dans la page Appareils   (2026-12-27, statut : acceptée)
+**Contexte :** E3. Le tri était dans « Barre des menus et Dock ».
+**Décision :** le réglage devient « Ordre » dans la page Appareils, avec la valeur `custom` en plus ; `sortDevices` garde sa clé et ses valeurs. L'ordre est une liste d'identifiants permanents (`deviceOrder`), appareils liés compris. Ce Mac reste en tête, un appareil lié suit le sien, un appareil inconnu de la liste va à la fin.
+**Pourquoi :** les identifiants des appareils liés sont gardés pour qu'une Watch sans son iPhone reste à sa place.
+**Conséquences :** la page suit l'ordre du menu, quel que soit le choix. Un glisser qui ne déplace rien ne change pas le réglage. Glisser fait avec `DragGesture`, disponible sous macOS 12, plutôt que `List.onMove`, qui impose son propre style.
+**Validée par Côme :** oui pour la maquette (2026-12-27)
+
+## D-041 — Widgets : choix des appareils   (2026-12-27, statut : acceptée ; anciens widgets à confirmer au test)
+**Contexte :** E1. Le widget à un seul appareil demandait de taper un nom.
+**Options envisagées :** A. rendre configurables les widgets existants / B. un nouveau widget, avec son propre `kind`.
+**Décision :** B pour les tailles moyenne et grande (`widget.battery.part5`) : passer un widget déjà posé de `StaticConfiguration` à `AppIntentConfiguration` peut le bloquer (https://developer.apple.com/forums/thread/661247). Pour le petit, déjà configurable, un paramètre `device` s'ajoute ; l'ancien `deviceName` est gardé tel quel, caché, et sert tant qu'aucun appareil n'est choisi.
+**Conséquences :**
+- **Ne jamais renommer ni changer le type de `deviceName`** dans `ConfigurationAppIntent` : les widgets réglés avant la 1.16 en dépendent.
+- Le choix est un identifiant permanent. L'app écrit `knownDevices.json` dans le container du widget, pour qu'un appareil absent garde son nom, son icône et sa place (« – » au lieu du niveau).
+- Un appareil bloqué n'est pas affiché, mais son choix est gardé.
+- Dans un widget réglé par nom, la liste n'indique aucun appareil tant qu'on n'en choisit pas un.
+**Validée par Côme :** oui pour la maquette (2026-12-27)

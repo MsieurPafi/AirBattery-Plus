@@ -18,7 +18,6 @@ Menu bar:
 - **Dynamic Battery Icon** [on]: the menu bar icon shows this Mac's battery.
 - **Colorful Battery Icon**, **Battery Icon Style** (macOS or iOS), **Show Percentage** (hidden, inside or outside the icon).
 - **Remove Offline Device** [after 20 min]: devices that stop reporting leave the list.
-- **Sort Devices** [Default]: by name, lowest or highest battery first. Also applies to the Dock icon and the widgets. Your Mac stays at the top.
 - **Hide percentage when above** [90%]: next to the battery icons, the percentage is hidden above this level.
 
 Dock:
@@ -53,6 +52,9 @@ Create or join a group, share its code, see the connected Macs: see [Nearcast](n
 
 One switch per device: turn it off to block the device. A blocked device is ignored everywhere (menu, Dock, widgets, alerts, Nearcast) and stays in this list, so you can turn it on again. AirPods and their case share one switch.
 
+- **Order** [Default]: by name, lowest or highest battery first, or **My Order**. Also applies to the menu, the Dock and the widgets. Your Mac stays at the top.
+- **Six dots** at the start of a row: drag it to move the device. The order becomes **My Order**, starting from the one shown. With the keyboard, select the handle, then use the up and down arrows. An Apple Watch follows its iPhone, an Apple Pencil its iPad, and earbuds their case. A device that isn't in your order yet goes last.
+- **Pencil**: opens **Name and Icon** (see [Using the app](using-the-app.md#name-and-icon)).
 - **New Devices** [Show Them]: with **Block Them**, a new device stays blocked until you turn it on here. The devices you already see stay shown. An iPhone or iPad read only over Bluetooth, and never authorized, isn't in the list: allow it by name first, then [authorize it](devices.md).
 - **Also Block by Name** (or **Also Allow by Name**): for a device that isn't in the list yet. Enter its exact name.
 
