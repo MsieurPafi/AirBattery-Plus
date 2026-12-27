@@ -2,7 +2,7 @@
 //  Interface.swift
 //  AirBattery
 //
-//  The look of every window of the app (D-037): settings, help, welcome, battery alerts. The menu,
+//  The look of every window of the app (D-038): settings, help, welcome, battery alerts. The menu,
 //  the Dock window and the widgets keep their own. Screens don't set sizes, colors or separators
 //  themselves: change them here only.
 //
