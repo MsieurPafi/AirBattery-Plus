@@ -1864,3 +1864,30 @@ Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.
 - **Vérifié :** build Debug signé, 120 tests, `ci-checks.sh`. Écrans d'aide de la #99 refaits en images avec des faits simulés (attente d'une réponse, niveau pas encore reçu, autre Mac, appareil bloqué), français et anglais, clair et sombre : rien de coupé.
 - **Pas testé dans l'app :** les clics, dont « Afficher » puis la relecture après un déblocage.
 - `feat/personalization` part toujours de `a5d4fd1` : la commande donnée plus haut ne change pas.
+
+## 2026-12-27 — Personnalisation : nom et icône, ordre, widgets (D-039 à D-041)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3 (27C47). Branche locale `feat/personalization`, worktree `worktrees/personalization`, depuis `feat/unified-ui` (`a5d4fd1`). `test/1.16.0-beta2` n'a en plus que la fusion de `release/1.15.0` (versions, changelog, flux, journal) : même code, donc base la plus simple à rebaser. Pour isoler le lot : `git rebase --onto main a5d4fd1 feat/personalization`.
+**Objectif :** E2, E3 et E1 du lot « personnalisation » de la 2.0, maquette validée par Côme.
+
+**Fait :** un commit par sujet (`78a5c2f` nom et icône, `9a1d810` ordre, `a30c77e` widgets), puis la documentation (`a63a794`). Guides et changelog à jour.
+
+**Échecs :**
+- Glisser simulé : les événements de souris créés par le test ne déclenchent aucun `DragGesture`, même sur un témoin d'une ligne (`postEvent`, `sendEvent`, `CGEvent`, fenêtre déclarée active). Le même test ouvre bien la fiche avec un clic sur le crayon. Cause probable, non vérifiée : l'app n'est pas au premier plan. Pas activée, Côme utilisait le Mac. La suite du geste (seuils, déplacement, enregistrement) a été pilotée directement.
+- Trouvé à la relecture : un glisser sans déplacement passait à « Mon ordre ». Corrigé.
+- Un appareil bloqué, choisi dans un widget, aurait perdu son nom. Corrigé : l'app écrit aussi les appareils bloqués, marqués masqués, et le widget ne les affiche pas.
+
+**Testé :** 115 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable (autre bundle ID, faux appareils, sans Bluetooth) :
+- fiche ouverte par le crayon, nom enregistré avec Entrée ; flèche bas ; tris ; menu du clic droit ;
+- après renommage, un appareil relu garde son épingle et son alerte ; les données pour Nearcast ne contiennent ni le nom choisi ni l'icône ;
+- widgets : liste proposée, appareil absent, appareil bloqué, recherche par ancien et nouveau nom ; vues moyenne et grande rendues dans une fenêtre ordinaire.
+- Le paramètre `deviceName` du petit widget est identique dans les métadonnées App Intents de la beta2 installée et du nouveau build.
+
+**Non testé :** glisser à la souris et défilement automatique ; VoiceOver ; vrais widgets posés, et un widget réglé par nom avant la mise à jour ; macOS 12 à 26 ; un vrai Nearcast.
+**Testé sur appareil réel :** non.
+
+### DMG d'essai 1.16.0-beta3
+
+Branche locale jetable `test/1.16.0-beta3` (`dbb3a51`) : `a63a794` + numéros de version. `worktrees/personalization/build/AirBattery-Plus-1.16.0-beta3.dmg` (build 1153), SHA-256 `7a14ce405127fa21a35ffa04b227f41bdd830a88d1d034b86af9f8e8b3aee7d2`. Ni poussé, ni publié. Monté et contrôlé : app et widget 1153, signature, exigence de signature de la beta2 installée satisfaite, `abtp` présent, mêmes fichiers que la beta2, pas de mode démo. Copies de build désenregistrées : le widget enregistré est celui de `/Applications`.
+
+**Prochaine étape :** test du DMG par Côme, en réglant un petit widget par nom avant l'installation.
