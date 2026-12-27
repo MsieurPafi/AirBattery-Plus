@@ -55,7 +55,7 @@ Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → bo�
 
 **Nearcast :** un appareil d'un autre Mac est masqué si ce Mac le liste déjà : même identifiant de source ou même nom, sauf deux UDID différents (`NearcastDuplicates`).
 
-La liste de blocage (`blockedDevices`) reste **par nom** jusqu'à la page « Appareils ».
+**Appareils bloqués (`Shared/Core/DeviceRules.swift`, D-037) :** une règle par appareil (affiché ou bloqué) et un choix pour les nouveaux. La règle suit l'identifiant permanent, ou le nom tant qu'il n'est pas connu ; les AirPods sont un seul appareil. `deviceRules` contient les règles ; `blockedDevices` et `whitelistMode` restent à jour pour une ancienne version, et l'emportent si elle les a modifiés. Un appareil bloqué vu en Bluetooth mais jamais lu est gardé en mémoire (`BlockedSightings`), pour que la page puisse le proposer. Les appareils que macOS signale tout seul (déjà jumelés) et l'iPhone sont encore lus, mais jamais montrés.
 
 ## Flux de données
 

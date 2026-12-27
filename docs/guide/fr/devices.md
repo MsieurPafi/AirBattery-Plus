@@ -43,7 +43,7 @@ Lus à partir des messages Bluetooth qu'ils émettent quand on ouvre le boîtier
 Si l'un des vôtres manque :
 
 - **Rechercher plus d'appareils BT** lit davantage d'appareils Bluetooth d'autres marques. Leur batterie se met à jour quand ils se reconnectent au Mac ou quand le Mac sort de veille.
-- **Rechercher plus d'appareils BLE** essaie de lire la batterie de n'importe quel appareil Bluetooth basse consommation à proximité (par exemple une souris Logitech MX). C'est une fonction en bêta. Si un appareil qui n'est pas à vous demande un jumelage, masquez-le (voir [Utiliser l'app](using-the-app.md#masquer-un-appareil)).
+- **Rechercher plus d'appareils BLE** essaie de lire la batterie de n'importe quel appareil Bluetooth basse consommation à proximité (par exemple une souris Logitech MX). C'est une fonction en bêta. Si un appareil qui n'est pas à vous demande un jumelage, bloquez-le (voir [Utiliser l'app](using-the-app.md#masquer-un-appareil)).
 
 ## Manettes de jeu
 

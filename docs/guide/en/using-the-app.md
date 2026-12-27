@@ -20,12 +20,15 @@ Hover over a device in the list to see when it last reported and its actions:
 
 - 🔔 **Battery alert**: get a notification when the device goes below a level (20% by default) or charges above one (80% by default). Click the bell again to change the levels, turn each alert on or off, or delete the alert. A notification can be snoozed for 30 minutes.
 - 📌 **Pin**: the device gets its own icon in the menu bar, with its battery.
-- 📋 **Copy**: copies the device's name, for example to add it to the blocklist.
-- 👁 **Hide**: the device moves to the hidden section at the bottom of the list. Click it there to show it again.
+- 📋 **Copy**: copies the device's name.
+- 👁 **Hide or block**: see below.
 
 ### Hide a device
 
-Hidden devices are kept in **Settings › Blocklist**. To show only some devices instead, turn on **Allowlist Mode** there and add their names.
+Click the eye, then:
+
+- **Hide**: the device moves to the hidden section at the bottom of the menu. Click it there to show it again.
+- **Block**: the device is ignored everywhere. Turn it on again in **Settings › Devices** (see [Settings](settings.md#devices)), where you can also block every new device.
 
 ## Order of the list
 

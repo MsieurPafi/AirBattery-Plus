@@ -336,3 +336,10 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Pourquoi :** B perd les réglages dès qu'un appareil passe de l'USB au Bluetooth. Deux fiches pour un appareil se corrigent, deux appareils confondus non.
 **Conséquences :** un fichier de plus dans Application Support. Limite connue : deux appareils de même nom, vus seulement par un UUID CoreBluetooth, restent confondus, comme aujourd'hui. Mise en place par étapes : registre seul, sources, réglages et migration, puis widget, Nearcast et `abtp`.
 **Validée par Côme :** oui (2026-12-25)
+
+## D-037 — Blocage : un interrupteur par appareil   (2026-12-27, statut : acceptée ; complète D-034)
+**Contexte :** la liste de blocage demandait de taper des noms exacts, et son « mode liste d'autorisation » inversait le sens de la même liste. Maquette validée par Côme pour les fonctions.
+**Décision :** la page « Appareils » remplace « Liste de blocage » : un interrupteur par appareil, « Nouveaux appareils : les afficher / les bloquer », ajout par nom en complément. L'œil du menu propose Masquer (rangé en bas) ou Bloquer (ignoré partout).
+**Pourquoi :** des règles explicites, bloqué ou affiché, gardent leur sens quand on change le choix des nouveaux appareils.
+**Conséquences :** en passant à « Les bloquer », les appareils connus restent affichés. En revenant à « Les afficher », seuls ceux bloqués volontairement le restent. Un appareil pas vu depuis 60 jours, sans règle, quitte la page. Revenir à une ancienne version garde la liste. La page prendra le style commun avec les autres (fil « Unifier l'interface de l'app »).
+**Validée par Côme :** oui pour les fonctions (2026-12-27)

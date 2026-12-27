@@ -1688,3 +1688,12 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 - « Tout est bon visiblement ! ». Vérifié ensuite sur le Mac : la souris MX Anywhere 3 a sa fiche, une seule ligne par appareil dans `abtp --json`, aucun rapport de crash. L'épingle et l'alerte d'essai des AirPods ne sont plus dans les réglages : sans doute retirées par Côme (aucun code ne les retire tout seul), à lui confirmer.
 - **Pas vu dans le registre :** le clavier Air75 V3 et la DualSense, pas connectés au moment du contrôle.
+
+## 2026-12-27 — Page « Appareils » (blocage)
+
+**Contexte :** branche `feat/devices-page`, locale, au-dessus de `feat/device-registry`. PR à part, après celle des identifiants.
+**Fait :** D-037. Règles pures dans `Shared/Core/DeviceRules.swift`, page dans `SettingsView.swift`, menu Masquer / Bloquer, filtre Nearcast des widgets, guide EN/FR (avec la correction : les appareils masqués ne sont pas dans la liste de blocage, mais en bas du menu).
+**Écart avec la maquette :** « batterie non lue » n'est vrai que pour les appareils cherchés en Bluetooth ; ceux que macOS signale tout seul, et l'iPhone (nécessaire pour lire la Watch), sont lus mais ignorés. La page dit donc seulement « Bloqué ».
+**Testé :** 92 tests, `ci-checks.sh`, build Debug ; page rendue en image avec les vrais appareils de Côme, dans les deux modes (code de rendu temporaire, retiré), hauteur 418 pt pour une fenêtre de 440.
+**Non testé :** les clics, le menu de l'œil, le mode « Les bloquer » en usage réel.
+**À reprendre à la fusion avec `feat/help-and-welcome` :** `DeviceVisibility` et les textes de l'aide parlent encore de liste de blocage ; utiliser `AirBatteryModel.setBlocked` et `rules`.
