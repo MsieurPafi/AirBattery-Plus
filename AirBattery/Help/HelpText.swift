@@ -21,19 +21,11 @@ extension MissingDeviceKind {
 }
 
 extension DiagnosticItem.Status {
-    var symbol: String {
+    var symbol: StateSymbol {
         switch self {
-        case .ok: return "checkmark.circle.fill"
-        case .problem: return "exclamationmark.circle.fill"
-        case .unknown: return "minus.circle.fill"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .ok: return .green
-        case .problem: return .orange
-        case .unknown: return .secondary
+        case .ok: return .ok
+        case .problem: return .problem
+        case .unknown: return .unknown
         }
     }
 

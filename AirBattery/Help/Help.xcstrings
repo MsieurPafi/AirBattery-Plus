@@ -256,23 +256,6 @@
         }
       }
     },
-    "Apple Pencil (beta)": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Pencil (beta)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple Pencil (bêta)"
-          }
-        }
-      }
-    },
     "Apple Watch": {
       "extractionState": "manual",
       "localizations": {

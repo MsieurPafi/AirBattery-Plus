@@ -10,7 +10,7 @@ import SystemConfiguration
 
 func openBugReport(about diagnosis: Diagnosis? = nil) {
     HelpWindow.close(.bugReport) // a new report, not the one still open
-    HelpWindow.show(.bugReport, title: "Bug Report".help, size: NSSize(width: 520, height: 520)) { BugReportView(diagnosis: diagnosis) }
+    HelpWindow.show(.bugReport, title: "Bug Report".help, size: Style.reportSize) { BugReportView(diagnosis: diagnosis) }
 }
 
 struct BugReportView: View {
@@ -19,13 +19,14 @@ struct BugReportView: View {
     @State private var copied = false
 
     var body: some View {
-        HelpPage(title: "Your report is ready".help(when: report != nil, else: "Preparing the report…"),
+        Page(title: "Your report is ready".help(when: report != nil, else: "Preparing the report…"),
                  subtitle: "Names, addresses and identifiers are hidden. Nothing is sent: read it, then paste it in a GitHub issue.".help) {
             if let report = report {
-                HelpCard(items: [report]) { text in
-                    Text(text)
-                        .font(.system(size: HelpStyle.detailSize, design: .monospaced))
+                Card {
+                    Text(report)
+                        .font(.system(size: Style.detailSize, design: .monospaced))
                         .textSelection(.enabled)
+                        .cardRow()
                 }
             } else {
                 ProgressView().controlSize(.small).frame(maxWidth: .infinity).padding(.top, 40)

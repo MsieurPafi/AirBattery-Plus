@@ -1,0 +1,366 @@
+//
+//  Interface.swift
+//  AirBattery
+//
+//  The look of every window of the app (D-037): settings, help, welcome, battery alerts. The menu,
+//  the Dock window and the widgets keep their own. Screens don't set sizes, colors or separators
+//  themselves: change them here only.
+//
+
+import SwiftUI
+
+enum Style {
+    static let margin: CGFloat = 20
+    static let cardSpacing: CGFloat = 16
+    static let titleSpacing: CGFloat = 4
+    static let buttonSpacing: CGFloat = 8
+
+    static let titleSize: CGFloat = 17
+    static let textSize: CGFloat = 13
+    static let detailSize: CGFloat = 11
+
+    static let cardRadius: CGFloat = 10
+    static let line: CGFloat = 1
+    static let rowHeight: CGFloat = 40
+    static let rowPadding: CGFloat = 12
+    static let rowVerticalPadding: CGFloat = 8
+    static let rowSpacing: CGFloat = 10
+    static let detailSpacing: CGFloat = 3
+    static let symbolSize: CGFloat = 18
+    static let symbolWidth: CGFloat = 24
+    static let deviceIconSize: CGFloat = 32
+    static let numberFieldWidth: CGFloat = 40
+
+    static let sidebarWidth: CGFloat = 175
+    static let settingsSize = NSSize(width: 640, height: 500)
+    static let helpSize = NSSize(width: 400, height: 540)
+    static let sheetSize = NSSize(width: 460, height: 500)
+    static let reportSize = NSSize(width: 520, height: 520)
+    static let alertWidth: CGFloat = 400
+}
+
+/// State of a check, always shown with the same symbol and color.
+enum StateSymbol {
+    case ok, problem, unknown, error
+
+    var name: String {
+        switch self {
+        case .ok: return "checkmark.circle.fill"
+        case .problem: return "exclamationmark.circle.fill"
+        case .unknown: return "minus.circle.fill"
+        case .error: return "xmark.circle.fill"
+        }
+    }
+
+    var color: Color {
+        switch self {
+        case .ok: return .green
+        case .problem: return .orange
+        case .unknown: return .secondary
+        case .error: return .red
+        }
+    }
+}
+
+// MARK: Pages
+
+/// Title and the sentence under it.
+struct PageHeader: View {
+    let title: String
+    let subtitle: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Style.titleSpacing) {
+            Text(title)
+                .font(.system(size: Style.titleSize, weight: .semibold))
+                .accessibilityAddTraits(.isHeader)
+            Text(subtitle)
+                .font(.system(size: Style.textSize))
+                .foregroundColor(.secondary)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+    }
+}
+
+/// Buttons of a window: the main one last, at the bottom right.
+struct ButtonBar<Leading: View, Buttons: View>: View {
+    @ViewBuilder let leading: () -> Leading
+    @ViewBuilder let buttons: () -> Buttons
+
+    var body: some View {
+        HStack(spacing: Style.buttonSpacing) {
+            leading()
+            Spacer(minLength: 0)
+            buttons()
+        }
+    }
+}
+
+/// Title, sentence, cards that scroll, and buttons if there are any. The cards always scroll: a
+/// page taller than the Settings window used to leave the whole window blank (COMPAT note 18).
+struct Page<Content: View, Buttons: View>: View {
+    let title: String
+    let subtitle: String
+    @ViewBuilder let content: () -> Content
+    @ViewBuilder let buttons: () -> Buttons
+
+    private var hasButtons: Bool { return Buttons.self != EmptyView.self }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            PageHeader(title: title, subtitle: subtitle)
+                .padding([.horizontal, .top], Style.margin)
+                .padding(.bottom, Style.cardSpacing)
+            ScrollView {
+                VStack(alignment: .leading, spacing: Style.cardSpacing) { content() }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, Style.margin)
+                    .padding(.bottom, hasButtons ? Style.line : Style.margin)
+            }
+            if hasButtons {
+                ButtonBar(leading: {}, buttons: buttons)
+                    .padding([.horizontal, .bottom], Style.margin)
+                    .padding(.top, Style.cardSpacing)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+}
+
+extension Page where Buttons == EmptyView {
+    init(title: String, subtitle: String, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, subtitle: subtitle, content: content) { EmptyView() }
+    }
+}
+
+// MARK: Cards
+
+/// Rows in a rounded box, with an optional title above. Each row brings a line above it, and the
+/// card hides the first one: rows that come and go never leave a line behind.
+struct Card<Content: View>: View {
+    private let title: String?
+    private let content: Content
+
+    init(_ title: String? = nil, @ViewBuilder content: () -> Content) {
+        self.title = title
+        self.content = content()
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Style.buttonSpacing) {
+            if let title = title {
+                Text(title)
+                    .font(.system(size: Style.textSize, weight: .semibold))
+                    .accessibilityAddTraits(.isHeader)
+            }
+            VStack(spacing: 0) { content }
+                .padding(.top, -Style.line)
+                .background(Color(nsColor: .controlBackgroundColor))
+                .clipShape(shape)
+                .overlay(shape.strokeBorder(Color(nsColor: .separatorColor), lineWidth: Style.line))
+        }
+    }
+
+    private var shape: RoundedRectangle { return RoundedRectangle(cornerRadius: Style.cardRadius, style: .continuous) }
+}
+
+/// Margins, height and line of a row. `Row` has it; other content of a card uses `.cardRow()`.
+struct CardRow: ViewModifier {
+    func body(content: Content) -> some View {
+        content
+            .padding(.horizontal, Style.rowPadding)
+            .padding(.vertical, Style.rowVerticalPadding)
+            .frame(maxWidth: .infinity, minHeight: Style.rowHeight, alignment: .leading)
+            .padding(.top, Style.line)
+            .overlay(Rectangle().fill(Color(nsColor: .separatorColor)).frame(height: Style.line), alignment: .top)
+    }
+}
+
+extension View {
+    func cardRow() -> some View { return modifier(CardRow()) }
+}
+
+// MARK: Rows
+
+/// "Beta", next to the name of a function still being tested.
+struct BetaBadge: View {
+    var body: some View {
+        Text("Beta".local)
+            .font(.system(size: 10, weight: .medium))
+            .foregroundColor(.secondary)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 1)
+            .background(Capsule().fill(Color.secondary.opacity(0.15)))
+            .fixedSize()
+    }
+}
+
+/// A label, an explanation under it, and a control on the right (or below, for a long button).
+struct Row<Control: View, Below: View>: View {
+    var symbol: String?
+    var color: Color = .accentColor
+    /// Read by VoiceOver when the symbol says something the text doesn't.
+    var symbolLabel: String?
+    let title: String
+    var detail: String?
+    var more: URL?
+    var beta = false
+    @ViewBuilder let control: () -> Control
+    @ViewBuilder let below: () -> Below
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        HStack(spacing: Style.rowSpacing) {
+            HStack(alignment: .firstTextBaseline, spacing: Style.rowSpacing) {
+                if let symbol = symbol {
+                    Image(systemName: symbol)
+                        .font(.system(size: Style.symbolSize))
+                        .foregroundColor(color)
+                        .frame(width: Style.symbolWidth)
+                        .accessibilityLabel(symbolLabel ?? "")
+                        .accessibilityHidden(symbolLabel == nil)
+                }
+                VStack(alignment: .leading, spacing: Style.detailSpacing) {
+                    HStack(spacing: 6) {
+                        Text(title)
+                            .font(.system(size: Style.textSize))
+                            .foregroundColor(isEnabled ? .primary : .secondary)
+                        if beta { BetaBadge() }
+                    }
+                    if let detail = detail { detailText(detail) }
+                    below()
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            control()
+        }
+        .cardRow()
+    }
+
+    private func detailText(_ detail: String) -> some View {
+        var text = AttributedString(detail)
+        if let more = more {
+            var link = AttributedString("Learn more".local)
+            link.link = more
+            text += " " + link
+        }
+        return Text(text)
+            .font(.system(size: Style.detailSize))
+            .foregroundColor(.secondary)
+    }
+}
+
+extension Row where Below == EmptyView {
+    init(symbol: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
+         more: URL? = nil, beta: Bool = false, @ViewBuilder control: @escaping () -> Control) {
+        self.init(symbol: symbol, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more, beta: beta,
+                  control: control) { EmptyView() }
+    }
+}
+
+extension Row where Control == EmptyView {
+    init(symbol: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil,
+         more: URL? = nil, @ViewBuilder below: @escaping () -> Below) {
+        self.init(symbol: symbol, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more,
+                  control: { EmptyView() }, below: below)
+    }
+}
+
+extension Row where Control == EmptyView, Below == EmptyView {
+    init(symbol: String? = nil, color: Color = .accentColor, symbolLabel: String? = nil, title: String, detail: String? = nil, more: URL? = nil) {
+        self.init(symbol: symbol, color: color, symbolLabel: symbolLabel, title: title, detail: detail, more: more,
+                  control: { EmptyView() }, below: { EmptyView() })
+    }
+}
+
+struct ToggleRow: View {
+    var symbol: String?
+    let title: String
+    var detail: String?
+    var more: URL?
+    var beta = false
+    @Binding var isOn: Bool
+
+    var body: some View {
+        Row(symbol: symbol, title: title, detail: detail, more: more, beta: beta) {
+            Toggle(title, isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
+                .accessibilityHint(detail ?? "")
+        }
+    }
+}
+
+struct PickerRow<Value: Hashable, Options: View>: View {
+    let title: String
+    var detail: String?
+    @Binding var selection: Value
+    @ViewBuilder let options: () -> Options
+
+    var body: some View {
+        Row(title: title, detail: detail) {
+            Picker(title, selection: $selection, content: options)
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+                .accessibilityHint(detail ?? "")
+        }
+    }
+}
+
+/// A number typed or changed with the arrows, and its unit.
+struct NumberRow: View {
+    let title: String
+    var detail: String?
+    let unit: String
+    @Binding var value: Int
+    let range: ClosedRange<Int>
+
+    var body: some View {
+        Row(title: title, detail: detail) {
+            HStack(spacing: Style.titleSpacing) {
+                TextField(title, value: $value, formatter: NumberFormatter())
+                    .labelsHidden()
+                    .textFieldStyle(.roundedBorder)
+                    .multilineTextAlignment(.trailing)
+                    .frame(width: Style.numberFieldWidth)
+                    .onChange(of: value) { newValue in
+                        value = min(max(newValue, range.lowerBound), range.upperBound)
+                    }
+                Text(unit).font(.system(size: Style.textSize)).foregroundColor(.secondary)
+                Stepper(title, value: $value, in: range).labelsHidden()
+            }
+            .fixedSize()
+        }
+    }
+}
+
+/// A button with only a symbol: always with a tooltip and a name for VoiceOver.
+struct IconButton: View {
+    let symbol: String
+    let label: String
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) { Image(systemName: symbol) }
+            .buttonStyle(.borderless)
+            .help(label)
+            .accessibilityLabel(label)
+    }
+}
+
+/// Pages of the online guide, in the app's language.
+enum Guide {
+    static let bluetoothPhone = page("devices", en: "iphone-and-ipad-over-bluetooth", fr: "iphone-et-ipad-en-bluetooth")
+    static let pencil = page("devices", en: "apple-pencil", fr: "apple-pencil")
+    static let accessories = page("devices", en: "magic-keyboard-mouse-trackpad-and-other-bluetooth-accessories",
+                                  fr: "magic-keyboard-mouse-trackpad-et-autres-accessoires-bluetooth")
+    static let updates = page("getting-started", en: "install", fr: "installation")
+
+    private static func page(_ name: String, en: String, fr: String) -> URL? {
+        let french = Bundle.main.preferredLocalizations.first?.hasPrefix("fr") == true
+        return URL(string: "https://github.com/MsieurPafi/AirBattery-Plus/blob/main/docs/guide/\(french ? "fr" : "en")/\(name).md#\(french ? fr : en)")
+    }
+}
