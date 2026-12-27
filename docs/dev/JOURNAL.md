@@ -1658,3 +1658,13 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Testé :** 82 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée.
 **Prochaine étape :** étape 4 (widget, Nearcast, `abtp`) ; canal bêta dans une branche à part (H7, accord de Côme le 2026-12-27 pour la 1.16).
+
+### Suite : étape 4, widget, Nearcast, `abtp`
+
+- Widget à un seul appareil et AppleScript : le nom saisi reste valable après un changement de nom. Le réglage du widget reste un texte libre, pour ne pas perdre ceux déjà configurés.
+- Nearcast : deux iPhone de même nom sur deux Mac ne se masquent plus l'un l'autre ; le même appareil renommé d'un côté n'apparaît plus deux fois (même identifiant de source).
+- `abtp --json` : champ `id`, absent pour la batterie du Mac.
+- **Correction (2026-12-27) de « la page "Appareils" gardera l'apparence actuelle »** (suite « étape 2 ») : Côme a choisi « Menu actuel, fenêtres unifiées », la page prendra le style commun avec les autres pages de réglages.
+
+**Testé :** 85 tests, `ci-checks.sh`, build Debug non signé, `abtp --help`. **Non testé :** l'app n'a pas été lancée.
+**Prochaine étape :** DMG de test avec `feat/beta-channel` et `feat/help-and-welcome`.

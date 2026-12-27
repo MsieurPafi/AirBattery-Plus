@@ -10,6 +10,9 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Changes
 
+- **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
+- **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
+- **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
 - **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
 
 ### Fixes

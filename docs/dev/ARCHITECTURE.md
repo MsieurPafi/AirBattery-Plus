@@ -51,6 +51,10 @@ Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → bo�
 
 **Réglages par appareil (`Shared/Core/DeviceEntry.swift`) :** alertes, épingles et masqués portent un nom **et** l'identifiant permanent. Une entrée sans identifiant (ancien réglage) se compare par nom ; `bindDeviceSettings()`, chaque minute, lui donne son identifiant dès qu'un seul appareil connu porte ce nom, et met à jour le nom d'un appareil renommé. Les clés `pinnedList` et `blackList` gardent les noms, pour une ancienne version ; les identifiants sont à côté (`pinnedListIDs`, `blackListIDs`). Les appareils d'un autre Mac (Nearcast) se comparent aussi par nom : leur identifiant vient du registre de cet autre Mac.
 
+**Noms saisis par l'utilisateur** (widget à un seul appareil, AppleScript) : le nom actuel d'abord, sinon un ancien nom s'il n'a appartenu qu'à un appareil (`device(named:)`). L'app écrit les anciens noms dans les données du widget (`formerNames`). `abtp --json` donne l'identifiant permanent (`id`).
+
+**Nearcast :** un appareil d'un autre Mac est masqué si ce Mac le liste déjà : même identifiant de source ou même nom, sauf deux UDID différents (`NearcastDuplicates`).
+
 La liste de blocage (`blockedDevices`) reste **par nom** jusqu'à la page « Appareils ».
 
 ## Flux de données
