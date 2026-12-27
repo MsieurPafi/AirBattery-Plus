@@ -31,8 +31,8 @@ struct SettingsView: View {
                 NavigationLink(destination: WidgetView(), tag: "Widget", selection: $selectedItem) {
                     Label("Widget", image: "widget")
                 }
-                NavigationLink(destination: BlacklistView(), tag: "Blocklist", selection: $selectedItem) {
-                    Label("Blocklist", image: "blacklist")
+                NavigationLink(destination: DevicesView(), tag: "Devices", selection: $selectedItem) {
+                    Label("Devices", image: "blacklist")
                 }
                 if showDebug {
                     NavigationLink(destination: DebugView(selectedItem: $selectedItem), tag: "Debug", selection: $selectedItem) {
@@ -616,69 +616,118 @@ struct WidgetView: View {
     }
 }
 
-struct BlacklistView: View {
-    @AppStorage("whitelistMode") var whitelistMode = false
-    @State private var blockedItems = [String]()
-    @State private var temp = ""
-    @State private var showSheet = false
-    @State private var editingIndex: Int?
-    
+/// Settings › Devices: one switch per device, and what new devices get (D-037).
+struct DevicesView: View {
+    @State private var rules = AirBatteryModel.rules
+    @State private var rows = AirBatteryModel.deviceChoices()
+    @State private var newName = ""
+    private let refreshTimer = Timer.publish(every: 5, on: .main, in: .common).autoconnect()
+
     var body: some View {
         SForm(noSpacer: true) {
-            SGroupBox(label: "Blocklist") {
-                    SToggle("Allowlist Mode", isOn: $whitelistMode)
-                    Divider().opacity(0.5)
-                    HStack {
-                        Spacer()
-                        Text(whitelistMode ? "Only the following devices will be showed" : "The following devices will be ignored")
-                            .foregroundColor(.secondary)
-                        Spacer()
-                    }
-                    ZStack(alignment: Alignment(horizontal: .trailing, vertical: .bottom)) {
-                        List {
-                            ForEach(0..<blockedItems.count, id: \.self) { index in
-                                HStack {
-                                    Image(systemName: "minus.circle.fill")
-                                        .font(.system(size: 12))
-                                        .foregroundColor(.red)
-                                        .onTapGesture { if editingIndex == nil { blockedItems.remove(at: index) } }
-                                    Text(blockedItems[index])
-                                }
-                            }
+            SGroupBox(label: "Devices") {
+                SPicker("New Devices", selection: Binding(get: { rules.blocksNew }, set: { blocksNew in
+                    change { $0.setBlocksNew(blocksNew, known: rows.map { $0.target }) }
+                })) {
+                    Text("Show Them").tag(false)
+                    Text("Block Them").tag(true)
+                }
+                Text(rules.blocksNew ? "A new device stays blocked until you turn it on here." : "Every device found is shown. Turn off the ones you don't want.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                Divider().opacity(0.5)
+                // Everything that can grow scrolls: a page taller than the window leaves it
+                // blank (COMPAT note 18)
+                ScrollView {
+                    VStack(spacing: 8) {
+                        if rows.isEmpty {
+                            Text("No devices yet").foregroundColor(.secondary).padding(.vertical, 8)
                         }
-                        Button(action: {
-                            showSheet = true
-                        }) {
-                            Image(systemName: "plus.square.fill")
-                                .font(.system(size: 20))
-                                .foregroundColor(.secondary)
+                        ForEach(rows) { row in
+                            deviceRow(row)
+                            Divider().opacity(0.5)
                         }
-                        .buttonStyle(.plain)
-                        .sheet(isPresented: $showSheet){
-                            VStack {
-                                TextField("Enter Device Name".local, text: $temp).frame(width: 300)
-                                HStack(spacing: 20) {
-                                    Button {
-                                        if temp == "" { return }
-                                        if !blockedItems.contains(temp) { blockedItems.append(temp) }
-                                        temp = ""
-                                        showSheet = false
-                                    } label: {
-                                        Text("Add to List").frame(width: 80)
-                                    }.keyboardShortcut(.defaultAction)
-                                    Button {
-                                        showSheet = false
-                                    } label: {
-                                        Text("Cancel").frame(width: 80)
-                                    }
-                                }.padding(.top, 10)
-                            }.padding()
-                        }
-                    }
+                        names
+                    }.padding(.trailing, 4)
+                }
             }
-            .onAppear { blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]() }
-            .onChange(of: blockedItems) { b in ud.setValue(b, forKey: "blockedDevices") }
         }
+        .onAppear(perform: refresh)
+        .onReceive(refreshTimer) { _ in refresh() }
+    }
+
+    private func deviceRow(_ row: DeviceChoice) -> some View {
+        HStack(spacing: 8) {
+            Image(getDeviceIcon(Device(deviceID: row.id, deviceType: row.type, deviceName: row.name, deviceModel: row.model, batteryLevel: 0, isCharging: 0, lastUpdate: 0)))
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 20, height: 20)
+                .opacity(row.isBlocked ? 0.5 : 1)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(row.name).lineLimit(1).foregroundColor(row.isBlocked ? .secondary : .primary)
+                Text(detail(row)).font(.caption).foregroundColor(.secondary).lineLimit(1)
+            }
+            Spacer()
+            Toggle(row.name, isOn: Binding(get: { !row.isBlocked }, set: { shown in
+                change { $0.set(row.target, blocked: !shown) }
+            }))
+            .labelsHidden()
+            .toggleStyle(.switch)
+            .scaleEffect(0.7)
+            .frame(width: 32)
+        }.padding(.leading, row.isChild ? 20 : 0)
+    }
+
+    private var names: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Text(rules.blocksNew ? "Also Allow by Name" : "Also Block by Name")
+            ForEach(Array(DeviceChoice.otherNames(rules, rows: rows).enumerated()), id: \.offset) { _, rule in
+                HStack {
+                    Text(rule.name).lineLimit(1)
+                    Spacer()
+                    Button("Remove") { change { $0.remove(rule) } }
+                }
+            }
+            HStack {
+                TextField("Exact Device Name".local, text: $newName, onCommit: addName)
+                Button("Add", action: addName).disabled(trimmedName.isEmpty)
+            }
+        }.padding(.vertical, 2)
+    }
+
+    private var trimmedName: String { return newName.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private func addName() {
+        if trimmedName.isEmpty { return }
+        let target = EntryTarget(name: trimmedName)
+        change { $0.set(target, blocked: !$0.blocksNew) }
+        newName = ""
+    }
+
+    private func detail(_ row: DeviceChoice) -> String {
+        if row.isBlocked { return row.isNew ? "New, blocked".local : "Blocked".local }
+        let age = Date().timeIntervalSince1970 - row.lastSeen
+        let formatter = RelativeDateTimeFormatter()
+        formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+        let seen = age < 60 ? "Seen just now".local : String(format: "Seen %@".local, formatter.localizedString(fromTimeInterval: -age))
+        return row.source == .nearcast ? "Nearcast · " + seen : seen
+    }
+
+    /// From the saved rules, not this page's: they may have changed elsewhere since.
+    private func change(_ edit: (inout DeviceRules) -> Void) {
+        var rules = AirBatteryModel.rules
+        edit(&rules)
+        AirBatteryModel.save(rules)
+        refresh()
+        refreshPinnedBar()
+        AirBatteryModel.writeData(force: true)
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    private func refresh() {
+        rules = AirBatteryModel.rules
+        rows = AirBatteryModel.deviceChoices()
     }
 }
 

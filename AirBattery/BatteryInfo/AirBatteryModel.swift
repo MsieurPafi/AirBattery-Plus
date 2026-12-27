@@ -180,6 +180,71 @@ class AirBatteryModel {
         return bound == entries ? nil : bound
     }
 
+    // MARK: Shown and blocked devices (DeviceRules)
+
+    /// Blocked devices that Bluetooth sees and the app doesn't read.
+    static let blockedSightings = BlockedSightings()
+
+    private static let rulesLock = NSLock()
+    /// Checked for every Bluetooth advertisement: decoded again only when the settings change.
+    private static var rulesCache: (data: Data?, names: [String], blocksNew: Bool, rules: DeviceRules)?
+
+    /// "blockedDevices" and "whitelistMode" are the settings of older versions, kept up to date.
+    static var rules: DeviceRules {
+        let data = ud.data(forKey: "deviceRules")
+        let names = ud.stringArray(forKey: "blockedDevices") ?? [], blocksNew = ud.bool(forKey: "whitelistMode")
+        rulesLock.lock(); defer { rulesLock.unlock() }
+        if let cache = rulesCache, cache.data == data, cache.names == names, cache.blocksNew == blocksNew { return cache.rules }
+        let saved = data.flatMap { try? JSONDecoder().decode([DeviceRule].self, from: $0) } ?? []
+        let rules = DeviceRules(saved: saved, names: names, blocksNew: blocksNew)
+        rulesCache = (data, names, blocksNew, rules)
+        return rules
+    }
+
+    static func save(_ rules: DeviceRules) {
+        ud.set(try? JSONEncoder().encode(rules.rules), forKey: "deviceRules")
+        ud.set(rules.legacyNames, forKey: "blockedDevices")
+        ud.set(rules.blocksNew, forKey: "whitelistMode")
+    }
+
+    static func setBlocked(_ target: EntryTarget, _ blocked: Bool) {
+        var rules = self.rules
+        rules.set(target, blocked: blocked)
+        save(rules)
+    }
+
+    /// Before a source reads a device. A blocked one is remembered for Settings › Devices, with
+    /// `type` (nil: not remembered), slow to find: only called for blocked devices.
+    static func checkIfBlocked(name: String, id: String, type: @autoclosure () -> String?) -> Bool {
+        #if DEBUG
+        if DemoDevices.enabled { return !DemoDevices.names.contains(name) }
+        #endif
+        guard rules.isBlocked(EntryTarget(name: name, id: registry?.knownID(id))) else { return false }
+        let now = Date().timeIntervalSince1970
+        if !blockedSightings.isRecent(name, now: now), let type = type() { blockedSightings.note(DeviceSighting(id: id, name: name, type: type), now: now) }
+        return true
+    }
+
+    /// Rules follow renamed devices too. From the registry: blocked devices aren't listed.
+    static func bindRules() {
+        guard let registry = registry else { return }
+        let rules = self.rules
+        let bound = rules.bound(to: registry.records.map { EntryTarget(name: $0.name, id: $0.id) }, isKnown: registry.isKnown, isOnlyOne: registry.isOnlyOneNamed)
+        if bound != rules { save(bound) }
+    }
+
+    /// The rows of Settings › Devices.
+    static func deviceChoices() -> [DeviceChoice] {
+        var parents: [String: String] = [:]
+        for device in Devices {
+            if let id = device.target.whole.id, let parentID = device.parentID.flatMap({ EntryTarget(name: "", id: $0).whole.id }), id != parentID { parents[id] = parentID }
+        }
+        let remote = getFiles(withExtension: "json", in: ncFolder).flatMap { readData(url: $0) }.filter { $0.hasBattery }
+            .map { BlockedSightings.Sighting(device: DeviceSighting(id: $0.deviceID, name: $0.deviceName, type: $0.deviceType, model: $0.deviceModel), lastSeen: $0.lastUpdate) }
+        return DeviceChoice.list(records: registry?.records ?? [], nearby: blockedSightings.all, remote: ud.bool(forKey: "nearCast") ? remote : [],
+                                 parents: parents, rules: rules, now: Date().timeIntervalSince1970)
+    }
+
     /// To find a device by a name typed before it was renamed.
     static func withFormerNames(_ devices: [Device]) -> [Device] {
         guard let registry = registry else { return devices }
@@ -203,7 +268,11 @@ class AirBatteryModel {
         let now = Double(Date().timeIntervalSince1970)
         var list = (reverse ? Array(Devices.reversed()) : Devices).filter { (now - $0.lastUpdate < Double(disappearTime * 60)) }
         if !noFilter { list = list.filter { !hidden.contains($0.target) && !$0.isHidden } }
-        return DeviceOrder.nested(list, thisMac: thisMac).filter({ !checkIfBlocked(name: $0.deviceName) })
+        #if DEBUG
+        if DemoDevices.enabled { return DeviceOrder.nested(list, thisMac: thisMac).filter { DemoDevices.names.contains($0.deviceName) } }
+        #endif
+        let rules = self.rules
+        return DeviceOrder.nested(list, thisMac: thisMac).filter { !rules.isBlocked($0.target) }
     }
     
     /// Order of the device list in the menu, the Dock and the widget (setting "sortDevices"):
@@ -342,6 +411,10 @@ class AirBatteryModel {
         var disappearTime = 20
         var blocked: [String] = []
         var whitelistMode = false
+        /// Absent from files written before 1.16.
+        var rules: [DeviceRule]? = nil
+
+        var deviceRules: DeviceRules { return DeviceRules(saved: rules ?? [], names: blocked, blocksNew: whitelistMode) }
     }
 
     static func nearcastFilterURL() -> URL {
@@ -355,39 +428,25 @@ class AirBatteryModel {
         }
         return NearcastFilter(disappearTime: ud.object(forKey: "disappearTime") as? Int ?? 20,
                               blocked: ud.object(forKey: "blockedDevices") as? [String] ?? [],
-                              whitelistMode: ud.bool(forKey: "whitelistMode"))
-    }
-
-    static func isBlocked(_ name: String, by filter: NearcastFilter) -> Bool {
-        return filter.blocked.containsDeviceName(name) != filter.whitelistMode
+                              whitelistMode: ud.bool(forKey: "whitelistMode"), rules: rules.rules)
     }
 
     static func ncGetAll(url: URL, fromWidget: Bool = false) -> [Device] {
         let filter = nearcastFilter()
+        let rules = filter.deviceRules
         let devices = readData(url: url)
         let now = Double(Date().timeIntervalSince1970)
         let localDevices = (fromWidget ? readData() : getAll()).map { (id: $0.deviceID, name: $0.deviceName) }
         // The blocklist applies to the other Macs' devices too (AUDIT-2026-10-25, priority 4);
         // the Mac itself stays as the section's header while one of its devices is shown.
         var list = devices.filter { now - $0.lastUpdate < Double(filter.disappearTime) * 60 }
-            .filter { !NearcastDuplicates.isListed(($0.deviceID, $0.deviceName), in: localDevices) && !isBlocked($0.deviceName, by: filter) }
+            .filter { !NearcastDuplicates.isListed(($0.deviceID, $0.deviceName), in: localDevices) && !rules.isBlocked(EntryTarget(name: $0.deviceName, isRemote: true)) }
         if let first = devices.first { if !list.contains(first) && list.count != 0 { list.insert(first, at: 0) }}
         if let first = list.first { if list.count == 1 && !first.hasBattery { return [] }}
         for index in list.indices { list[index].isRemote = true }
         return list
     }
     
-    static func checkIfBlocked(name: String) -> Bool {
-        #if DEBUG
-        if DemoDevices.enabled { return !DemoDevices.names.contains(name) }
-        #endif
-        let whitelistMode = ud.bool(forKey: "whitelistMode")
-        let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
-        if (blockedItems.containsDeviceName(name) && !whitelistMode) || (!blockedItems.containsDeviceName(name) && whitelistMode) {
-            return true
-        }
-        return false
-    }
 }
 
 #if DEBUG

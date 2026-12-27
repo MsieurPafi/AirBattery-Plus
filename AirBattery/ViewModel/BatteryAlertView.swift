@@ -54,12 +54,13 @@ struct btAlert: Codable, Equatable, DeviceEntry {
     }
 }
 
-/// Alerts, pinned and hidden devices: see `Array.bound(to:isKnown:isOnlyOne:)`.
+/// Alerts, pinned, hidden and blocked devices: see `Array.bound(to:isKnown:isOnlyOne:)`.
 func bindDeviceSettings() {
     if let alerts = AirBatteryModel.bind(btAlert.saved) { btAlert.save(alerts) }
     for list in [AirBatteryModel.DeviceList.pinned, .hidden] {
         if let refs = AirBatteryModel.bind(list.refs) { list.save(refs) }
     }
+    AirBatteryModel.bindRules()
 }
 
 struct AlertInputView: View {

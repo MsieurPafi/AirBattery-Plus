@@ -386,7 +386,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             let now = Date()
             if now.timeIntervalSince(startTime) >= 10 {
                 if let name = device.name, let macAdd = device.addressString {
-                    if AirBatteryModel.checkIfBlocked(name: name) { return }
+                    if AirBatteryModel.checkIfBlocked(name: name, id: macAdd, type: bleBattery.getType(name)) { return }
                     // A device reconnecting in a loop must not start a full read each time
                     // (system_profiler, logs): at most one per device and per minute.
                     if let last = lastConnectHandled[macAdd], now.timeIntervalSince(last) < 60 { return }

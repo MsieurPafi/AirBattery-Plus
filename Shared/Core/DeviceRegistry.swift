@@ -31,6 +31,15 @@ enum DevicePart: String, CaseIterable {
         return device + (Self.nameSuffixes.first { $0.0 == self }?.1 ?? "")
     }
 
+    /// The whole device's name, from a part's.
+    static func wholeName(_ name: String) -> String {
+        let canonical = DeviceIdentity.canonicalName(name)
+        for suffix in [DeviceIdentity.caseSuffixes[0]] + nameSuffixes.map({ $0.1 }) where canonical.hasSuffix(suffix) {
+            return String(canonical.dropLast(suffix.count))
+        }
+        return name
+    }
+
     /// The part, with the identifier and the name of the whole device.
     static func split(_ sighting: DeviceSighting) -> (part: DevicePart, id: String, name: String) {
         var id = sighting.id, name = DeviceIdentity.canonicalName(sighting.name)
