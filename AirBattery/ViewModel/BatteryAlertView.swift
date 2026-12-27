@@ -40,6 +40,13 @@ struct btAlert: Codable, Equatable, DeviceEntry {
         self.stableID = stableID
     }
 
+    /// Opens the window of a device's alert, new or saved. `onSave` gets all the alerts.
+    static func edit(_ device: Device, onSave: @escaping ([btAlert]) -> Void) {
+        let old = saved.entry(for: device.target)
+        AlertWindowController().showAlert(with: old ?? btAlert(for: device), for: device, onConfirm: { onSave(replace(old, with: $0)) },
+                                           onCancel: { onSave(saved) }) // also after "Delete"
+    }
+
     /// Replaces `old`, or adds the alert.
     static func replace(_ old: btAlert?, with new: btAlert) -> [btAlert] {
         let alerts = saved.filter { $0 != old && !$0.isSameEntry(as: new) } + [new]
@@ -67,6 +74,8 @@ func bindDeviceSettings() {
 struct AlertInputView: View {
     @State private var name: String
     private let alert: btAlert
+    /// The name shown: the alert keeps the device's own.
+    private let displayName: String
     @State private var full: Int
     @State private var low: Int
     @State private var fullOn: Bool
@@ -79,8 +88,9 @@ struct AlertInputView: View {
     var onConfirm: (btAlert) -> Void
     var onCancel: () -> Void
 
-    init(alert: btAlert, iconName: String, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void) {
+    init(alert: btAlert, displayName: String, iconName: String, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void) {
         self.alert = alert
+        self.displayName = displayName
         _name = State(initialValue: alert.name)
         _full = State(initialValue: alert.full)
         _low = State(initialValue: alert.low)
@@ -101,7 +111,7 @@ struct AlertInputView: View {
                     .scaledToFit()
                     .frame(width: Style.deviceIconSize, height: Style.deviceIconSize)
                     .accessibilityHidden(true)
-                PageHeader(title: "Alert for %@".local(name), subtitle: "macOS sends you a notification.".local)
+                PageHeader(title: "Alert for %@".local(displayName), subtitle: "macOS sends you a notification.".local)
             }
             Card {
                 ToggleRow(title: "Low Battery".local, isOn: $lowOn)
@@ -166,8 +176,8 @@ class AlertWindowController: NSObject, NSWindowDelegate {
     /// Keeps the controller, through the view's actions, as long as the window is open.
     var window: NSWindow?
 
-    func showAlert(with alert: btAlert, iconName: String, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void) {
-        let alertView = AlertInputView(alert: alert, iconName: iconName, onConfirm: { newAlert in
+    func showAlert(with alert: btAlert, for device: Device, onConfirm: @escaping (btAlert) -> Void, onCancel: @escaping () -> Void = {}) {
+        let alertView = AlertInputView(alert: alert, displayName: device.displayName, iconName: getDeviceIcon(device), onConfirm: { newAlert in
             self.window?.close()
             onConfirm(newAlert)
             warnIfNotificationsAreOff()
@@ -210,19 +220,21 @@ func batteryAlert() {
             if device.batteryLevel < alert.low && device.isCharging == 0 && alert.lowOn {
                 if let delay = lowPowerNoteDelay[device.key], delay > now.timeIntervalSince1970 { continue }
                 let title = "Low Battery".local
-                let body = String(format: "\"%@\" remaining battery %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.lowSound, delay: true, info: device.key)
+                let text = "\"%@\" remaining battery %d%%".local
+                createNotification(title: title, message: String(format: text, device.displayName, device.batteryLevel), alertSound: alert.lowSound, delay: true, info: device.key)
                 if nearCast {
-                    netcastService.sendNotification(title: title, info: body)
+                    // The other Macs know the device by its own name
+                    netcastService.sendNotification(title: title, info: String(format: text, device.deviceName, device.batteryLevel))
                 }
             }
             if device.batteryLevel > alert.full && device.isCharging != 0 && alert.fullOn {
                 if let delay = lowPowerNoteDelay[device.key], delay > now.timeIntervalSince1970 { continue }
                 let title = "Fully Charged".local
-                let body = String(format: "\"%@\" battery has reached %d%%".local, device.deviceName, device.batteryLevel)
-                createNotification(title: title, message: body, alertSound: alert.fullSound, delay: true, info: device.key)
+                let text = "\"%@\" battery has reached %d%%".local
+                createNotification(title: title, message: String(format: text, device.displayName, device.batteryLevel), alertSound: alert.fullSound, delay: true, info: device.key)
                 if nearCast {
-                    netcastService.sendNotification(title: title, info: body)
+                    // The other Macs know the device by its own name
+                    netcastService.sendNotification(title: title, info: String(format: text, device.deviceName, device.batteryLevel))
                 }
             }
         }

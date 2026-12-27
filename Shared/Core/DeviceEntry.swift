@@ -94,14 +94,21 @@ extension Array where Element: DeviceEntry {
 /// A device looked up by a name typed by the user: the widget's setting, AppleScript.
 protocol NamedDevice {
     var deviceName: String { get }
+    /// The name chosen in the settings (DeviceLook), else its own.
+    var displayName: String { get }
     /// Names it had before, nil if unknown.
     var formerNames: [String]? { get }
 }
 
+extension NamedDevice {
+    var displayName: String { return deviceName }
+}
+
 extension Array where Element: NamedDevice {
-    /// By its name, else by a name it had before, if only one device had it.
+    /// By the name shown, else its own, else a name it had before, if only one device had it.
     func device(named name: String) -> Element? {
         if name.isEmpty { return nil }
+        if let device = first(where: { DeviceIdentity.sameName($0.displayName, name) }) { return device }
         if let device = first(where: { DeviceIdentity.sameName($0.deviceName, name) }) { return device }
         let renamed = filter { $0.formerNames?.containsDeviceName(name) ?? false }
         return renamed.count == 1 ? renamed[0] : nil

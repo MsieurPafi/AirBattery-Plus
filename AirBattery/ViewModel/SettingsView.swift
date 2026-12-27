@@ -512,6 +512,7 @@ struct WidgetView: View {
     // Saved at launch: getMacDeviceType() runs system_profiler, each time this pane was built
     @State var ib = (ud.string(forKey: "machineType") ?? "mac").lowercased().contains("book")
     @State var devices = [String]()
+    @State private var shownNames = [String: String]()
 
     var body: some View {
         Page(title: "Widget".local, subtitle: "How the widgets list your devices and refresh.".local) {
@@ -525,8 +526,9 @@ struct WidgetView: View {
                     PickerRow(title: "Single Device Widget".local, selection: $deviceOnWidget) {
                         Text("Not Set").tag("")
                         if ib { Text(deviceName).tag(deviceName) }
+                        // Saved by the device's own name
                         ForEach(devices, id: \.self) { device in
-                            Text(device).tag(device)
+                            Text(shownNames[device] ?? device).tag(device)
                         }
                         if !devices.contains(deviceOnWidget) && deviceOnWidget != deviceName && deviceOnWidget != "" {
                             Text(deviceOnWidget).tag(deviceOnWidget)
@@ -541,12 +543,16 @@ struct WidgetView: View {
                 }
             }
         }
-        .onAppear { devices = AirBatteryModel.getAll(noFilter: true).filter({ $0.hasBattery }).map({ $0.deviceName }) }
+        .onAppear(perform: refresh)
         .onReceive(dockTimer) { _ in
-            if #unavailable(macOS 14) {
-                devices = AirBatteryModel.getAll(noFilter: true).filter({ $0.hasBattery }).map({ $0.deviceName })
-            }
+            if #unavailable(macOS 14) { refresh() }
         }
+    }
+
+    private func refresh() {
+        let list = AirBatteryModel.getAll(noFilter: true).filter { $0.hasBattery }
+        devices = list.map { $0.deviceName }
+        shownNames = Dictionary(list.map { ($0.deviceName, $0.displayName) }, uniquingKeysWith: { first, _ in first })
     }
 }
 
@@ -555,10 +561,11 @@ struct DevicesView: View {
     @State private var rules = AirBatteryModel.rules
     @State private var rows = AirBatteryModel.deviceChoices()
     @State private var newName = ""
+    @State private var edited: EditedDevice?
     private let refreshTimer = Timer.publish(every: 5, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        Page(title: "Devices".local, subtitle: "What the app shows, and what it ignores.".local) {
+        Page(title: "Devices".local, subtitle: "What the app shows, and under which name.".local) {
             Card {
                 PickerRow(title: "New Devices".local,
                           detail: (rules.blocksNew ? "A new device stays blocked until you turn it on here." : "Every device found is shown. Turn off the ones you don't want.").local,
@@ -577,14 +584,27 @@ struct DevicesView: View {
         }
         .onAppear(perform: refresh)
         .onReceive(refreshTimer) { _ in refresh() }
+        .sheet(item: $edited, onDismiss: refresh) { device in DeviceLookView(device: device) { edited = nil } }
+    }
+
+    private func edit(_ row: DeviceChoice) {
+        let parent = row.isChild ? rows.prefix { $0.id != row.id }.last { !$0.isChild } : nil
+        edited = EditedDevice(id: row.id, name: row.name, type: row.type, model: row.model, parent: parent?.displayName)
     }
 
     private func deviceRow(_ row: DeviceChoice) -> some View {
-        let icon = getDeviceIcon(Device(deviceID: row.id, deviceType: row.type, deviceName: row.name, deviceModel: row.model, batteryLevel: 0, isCharging: 0, lastUpdate: 0))
-        return Row(icon: icon, title: row.name, detail: detail(row), isChild: row.isChild, isDimmed: row.isBlocked) {
-            SwitchControl(title: row.name, isOn: Binding(get: { !row.isBlocked }, set: { shown in
-                change { $0.set(row.target, blocked: !shown, known: rows.map { $0.target }) }
-            }))
+        let icon = getDeviceIcon(Device(deviceID: row.id, deviceType: row.type, deviceName: row.name, deviceModel: row.model, batteryLevel: 0, isCharging: 0, lastUpdate: 0, savedLook: row.look))
+        return Row(icon: icon, title: row.displayName, detail: detail(row), isChild: row.isChild, isDimmed: row.isBlocked) {
+            HStack(spacing: Style.rowSpacing) {
+                // Another Mac's devices, and those only seen while blocked, have no identifier here
+                if row.source == .known {
+                    IconButton(symbol: "pencil", label: "Name and Icon".local) { edit(row) }
+                        .accessibilityLabel("Name and icon of %@".local(row.displayName))
+                }
+                SwitchControl(title: row.displayName, isOn: Binding(get: { !row.isBlocked }, set: { shown in
+                    change { $0.set(row.target, blocked: !shown, known: rows.map { $0.target }) }
+                }))
+            }
         }
     }
 
@@ -619,6 +639,7 @@ struct DevicesView: View {
         let formatter = RelativeDateTimeFormatter()
         formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
         let seen = age < 60 ? "Seen just now".local : String(format: "Seen %@".local, formatter.localizedString(fromTimeInterval: -age))
+        if row.displayName != row.name { return row.name + ", " + seen.prefix(1).lowercased() + seen.dropFirst() }
         return row.source == .nearcast ? "Nearcast · " + seen : seen
     }
 

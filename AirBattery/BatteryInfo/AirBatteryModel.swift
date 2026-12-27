@@ -42,6 +42,14 @@ struct Device: Hashable, Codable, ListedDevice, NamedDevice {
     var isRemote: Bool? = nil
     /// Only in the widgets' data and for AppleScript (`withFormerNames`), not sent to other Macs.
     var formerNames: [String]? = nil
+    /// Chosen name and icon, only in the data for the widgets and abtp (`withLooks`), not sent to
+    /// other Macs. In the app, `look` reads the settings.
+    var savedLook: DeviceLook? = nil
+
+    var look: DeviceLook? { return isRemote == true ? nil : savedLook ?? AirBatteryModel.looks[stableID] }
+    /// The name to show. `deviceName` stays the device's own, to recognize it.
+    var displayName: String { return look?.displayName(of: deviceName) ?? deviceName }
+    var chosenIcon: String? { return look?.icon(for: stableID) }
 
     /// To look it up in the settings (alerts, pinned and hidden devices).
     var target: EntryTarget { return EntryTarget(name: deviceName, id: stableID, isRemote: isRemote ?? false) }
@@ -195,6 +203,42 @@ class AirBatteryModel {
         return bound == entries ? nil : bound
     }
 
+    // MARK: Chosen names and icons (DeviceLook)
+
+    private static let looksLock = NSLock()
+    /// Read for every row shown: decoded again only when the setting changes.
+    private static var looksCache: (data: Data?, looks: DeviceLooks) = (nil, DeviceLooks())
+
+    static var looks: DeviceLooks {
+        let data = ud.data(forKey: "deviceLooks")
+        looksLock.lock(); defer { looksLock.unlock() }
+        if looksCache.data != data {
+            looksCache = (data, data.flatMap { try? JSONDecoder().decode(DeviceLooks.self, from: $0) } ?? DeviceLooks())
+        }
+        return looksCache.looks
+    }
+
+    static func setLook(_ look: DeviceLook, for stableID: String) {
+        var looks = self.looks
+        looks[stableID] = look
+        ud.set(try? JSONEncoder().encode(looks), forKey: "deviceLooks")
+    }
+
+    /// For the widgets and abtp, which can't read the app's settings.
+    static func withLooks(_ devices: [Device]) -> [Device] {
+        return devices.map { device in
+            var device = device
+            device.savedLook = device.look
+            return device
+        }
+    }
+
+    /// Read from the iPhone or iPad itself (USB or network), not only seen over Bluetooth.
+    static func isReadDirectly(_ stableID: String) -> Bool {
+        let id = EntryTarget(name: "", id: stableID).whole.id
+        return registry?.records.first { $0.id == id }?.aliases.contains(where: DeviceIdentity.isUDID) ?? false
+    }
+
     // MARK: Shown and blocked devices (DeviceRules)
 
     /// Blocked devices that Bluetooth sees and the app doesn't read.
@@ -261,7 +305,7 @@ class AirBatteryModel {
         let remote = getFiles(withExtension: "json", in: ncFolder).flatMap { readData(url: $0) }.filter { $0.hasBattery }
             .map { BlockedSightings.Sighting(device: DeviceSighting(id: $0.deviceID, name: $0.deviceName, type: $0.deviceType, model: $0.deviceModel), lastSeen: $0.lastUpdate) }
         return DeviceChoice.list(records: registry?.records ?? [], nearby: blockedSightings.all, remote: ud.bool(forKey: "nearCast") ? remote : [],
-                                 parents: parents, rules: rules, now: Date().timeIntervalSince1970)
+                                 parents: parents, rules: rules, looks: looks, now: Date().timeIntervalSince1970)
     }
 
     /// Every known device's name and former names, for the bug report to mask.
@@ -362,9 +406,9 @@ class AirBatteryModel {
         var devices = getAll(reverse: revList && !sorted)
         let ibStatus = InternalBattery.status
         if ibStatus.hasBattery { devices.insert(ib2ab(ibStatus), at: 0) }
-        devices = sortForDisplay(devices, reversed: revList)
+        devices = withLooks(sortForDisplay(devices, reversed: revList))
 
-        let signature = devices.map { "\($0.deviceID)|\($0.deviceName)|\($0.deviceType)|\($0.deviceModel ?? "")|\($0.batteryLevel)|\($0.isCharging)|\($0.isCharged)|\($0.isPaused)|\($0.acPowered)|\($0.lowPower)|\($0.parentName)" }.joined(separator: "\n")
+        let signature = devices.map { "\($0.deviceID)|\($0.deviceName)|\($0.displayName)|\($0.chosenIcon ?? "")|\($0.deviceType)|\($0.deviceModel ?? "")|\($0.batteryLevel)|\($0.isCharging)|\($0.isCharged)|\($0.isPaused)|\($0.acPowered)|\($0.lowPower)|\($0.parentName)" }.joined(separator: "\n")
         let now = Date().timeIntervalSince1970
         writeLock.lock()
         let due = force || signature != lastSignature || now - lastWrite >= 300

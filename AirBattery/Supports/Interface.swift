@@ -29,6 +29,14 @@ enum Style {
     static let symbolSize: CGFloat = 18
     static let symbolWidth: CGFloat = 24
     static let deviceIconSize: CGFloat = 32
+    static let iconColumns = 6
+    static let iconCellHeight: CGFloat = 46
+    static let iconCellRadius: CGFloat = 8
+    static let iconChoiceSize: CGFloat = 26
+    /// With a caption under it.
+    static let smallIconChoiceSize: CGFloat = 20
+    /// Tint of what is chosen or being moved.
+    static let selectionOpacity = 0.12
     static let numberFieldWidth: CGFloat = 44
 
     static let sidebarWidth: CGFloat = 205
@@ -375,6 +383,34 @@ struct IconButton: View {
             .buttonStyle(.borderless)
             .help(label)
             .accessibilityLabel(label)
+    }
+}
+
+/// An icon to choose in a grid.
+struct IconChoice: View {
+    let image: String
+    let label: String
+    var caption: String?
+    let isOn: Bool
+    let action: () -> Void
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: Style.iconCellRadius, style: .continuous)
+        let size = caption == nil ? Style.iconChoiceSize : Style.smallIconChoiceSize
+        Button(action: action) {
+            VStack(spacing: Style.detailSpacing) {
+                Image(image).resizable().scaledToFit().frame(width: size, height: size)
+                if let caption = caption { Text(caption).font(.system(size: Style.detailSize)) }
+            }
+            .frame(maxWidth: .infinity, minHeight: Style.iconCellHeight)
+            .background(shape.fill(Color.accentColor.opacity(isOn ? Style.selectionOpacity : 0)))
+            .overlay(shape.strokeBorder(isOn ? Color.accentColor : .clear, lineWidth: Style.line * 2))
+            .contentShape(shape)
+        }
+        .buttonStyle(.plain)
+        .help(label)
+        .accessibilityLabel(label)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }
 

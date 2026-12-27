@@ -539,10 +539,11 @@ func refreshPinnedBar() {
             // generic Bluetooth icon kept it forever, while the popover showed the right one.
             setPinnedIcon(button, device: device)
             button.title = title
-            button.toolTip = device.deviceName
+            button.toolTip = device.displayName
         } else {
             let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            // macOS saves the item's position under this name: one each
+            // macOS saves the item's position under this name: one each. The device's own name,
+            // so that a name chosen in the settings doesn't move the item.
             let name = "AirBatteryPinned.\(device.deviceName)"
             let taken = pinnedItems.contains { $0.autosaveName == name }
             statusItem.autosaveName = taken ? "AirBatteryPinned.\(device.key)" : name
@@ -550,7 +551,7 @@ func refreshPinnedBar() {
                 button.identifier = NSUserInterfaceItemIdentifier(device.key)
                 setPinnedIcon(button, device: device)
                 button.title = title
-                button.toolTip = device.deviceName
+                button.toolTip = device.displayName
             }
             pinnedItems.append(statusItem)
         }

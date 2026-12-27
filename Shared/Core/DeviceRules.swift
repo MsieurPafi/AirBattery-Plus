@@ -144,7 +144,11 @@ struct DeviceChoice: Identifiable, Equatable {
     var isBlocked: Bool
     /// Blocked because it is new, not by choice.
     var isNew: Bool
+    /// Chosen name and icon, only for the devices of this Mac.
+    var look: DeviceLook? = nil
     var isChild = false
+
+    var displayName: String { return look?.displayName(of: name) ?? name }
 
     var target: EntryTarget { return EntryTarget(name: name, id: source == .known ? id : nil, isRemote: source == .nearcast) }
 
@@ -155,12 +159,12 @@ struct DeviceChoice: Identifiable, Equatable {
     /// - `remote`: the other Macs' devices, with when they were last seen.
     /// - `parents`: permanent identifiers of the devices currently linked to another.
     static func list(records: [DeviceRecord], nearby: [BlockedSightings.Sighting], remote: [BlockedSightings.Sighting],
-                     parents: [String: String], rules: DeviceRules, now: Double) -> [DeviceChoice] {
+                     parents: [String: String], rules: DeviceRules, looks: DeviceLooks = DeviceLooks(), now: Double) -> [DeviceChoice] {
         func choice(id: String, name: String, type: String, model: String?, source: Source, lastSeen: Double) -> DeviceChoice {
             let target = EntryTarget(name: name, id: source == .known ? id : nil, isRemote: source == .nearcast)
             let rule = rules.rule(for: target)
             return DeviceChoice(id: id, name: name, type: type, model: model, source: source, lastSeen: lastSeen,
-                                isBlocked: rule?.isBlocked ?? rules.blocksNew, isNew: rule == nil && rules.blocksNew)
+                                isBlocked: rule?.isBlocked ?? rules.blocksNew, isNew: rule == nil && rules.blocksNew, look: looks[target.id])
         }
         var rows = records.compactMap { record -> DeviceChoice? in
             guard now - record.lastSeen < maxAge || rules.rule(for: EntryTarget(name: record.name, id: record.id)) != nil else { return nil }
@@ -183,7 +187,7 @@ struct DeviceChoice: Identifiable, Equatable {
             }
         }
         rows.sort {
-            let order = $0.name.localizedStandardCompare($1.name)
+            let order = $0.displayName.localizedStandardCompare($1.displayName)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }
         func parent(_ row: DeviceChoice) -> String? {

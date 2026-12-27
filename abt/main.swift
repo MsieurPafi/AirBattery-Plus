@@ -27,11 +27,12 @@ extension Device {
         // Minutes since the last update
         let min = Int((Date().timeIntervalSince1970 - stamp) / 60)
         return item(
-            device: deviceName,
+            device: displayName,
             level: batteryLevel,
             status: status,
             update: min,
-            id: stableID
+            id: stableID,
+            realName: displayName == deviceName ? nil : deviceName
         )
     }
 }
@@ -43,6 +44,8 @@ struct item: Codable, Equatable {
     let update: Int
     /// Permanent identifier: stays the same when the device is renamed. Absent for this Mac.
     let id: String?
+    /// The device's own name, when another one was chosen in the app's settings.
+    let realName: String?
 }
 
 

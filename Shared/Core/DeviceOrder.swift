@@ -14,6 +14,8 @@ protocol ListedDevice {
     var hasBattery: Bool { get }
     var deviceID: String { get }
     var deviceName: String { get }
+    /// The name shown, used to sort by name.
+    var displayName: String { get }
     var batteryLevel: Int { get }
     var parentName: String { get }
     /// Permanent identifiers (DeviceRegistry), nil in data from older versions.
@@ -22,6 +24,7 @@ protocol ListedDevice {
 }
 
 extension ListedDevice {
+    var displayName: String { return deviceName }
     var stableID: String? { return nil }
     var parentID: String? { return nil }
 
@@ -93,7 +96,7 @@ enum DeviceOrder {
             return group.filter { $0.hasBattery }.map { $0.batteryLevel }.min()
         }
         func byName(_ a: [D], _ b: [D]) -> Bool {
-            return a[0].deviceName.localizedStandardCompare(b[0].deviceName) == .orderedAscending
+            return a[0].displayName.localizedStandardCompare(b[0].displayName) == .orderedAscending
         }
         groups.sort { a, b in
             if order == "name" { return byName(a, b) }

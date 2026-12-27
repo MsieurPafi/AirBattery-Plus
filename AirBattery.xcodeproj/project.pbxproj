@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		180A51B82B84DC3700CF2D15 /* libimobiledevice in Resources */ = {isa = PBXBuildFile; fileRef = 180A51B72B84DC3700CF2D15 /* libimobiledevice */; };
 		180B1C0E2C1204E400DDB570 /* AppIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 180B1C0D2C12017400DDB570 /* AppIntent.swift */; };
+		1819E94D2CC2A8C2007B95E9 /* DeviceLookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1819E94E2CC2A8C2007B95E9 /* DeviceLookView.swift */; };
 		1819E94C2CC2A8C2007B95E9 /* BatteryAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1819E94B2CC2A8C2007B95E9 /* BatteryAlertView.swift */; };
 		18283DA42B854776009B1B13 /* AirBatteryHelperApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18283DA32B854776009B1B13 /* AirBatteryHelperApp.swift */; };
 		18283DA82B854779009B1B13 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 18283DA72B854779009B1B13 /* Assets.xcassets */; };
@@ -118,6 +119,7 @@
 /* Begin PBXFileReference section */
 		180A51B72B84DC3700CF2D15 /* libimobiledevice */ = {isa = PBXFileReference; lastKnownFileType = folder; name = libimobiledevice; path = AirBattery/libimobiledevice; sourceTree = "<group>"; };
 		180B1C0D2C12017400DDB570 /* AppIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppIntent.swift; sourceTree = "<group>"; };
+		1819E94E2CC2A8C2007B95E9 /* DeviceLookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceLookView.swift; sourceTree = "<group>"; };
 		1819E94B2CC2A8C2007B95E9 /* BatteryAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BatteryAlertView.swift; sourceTree = "<group>"; };
 		18283DA12B854776009B1B13 /* AirBatteryHelper.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AirBatteryHelper.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		18283DA32B854776009B1B13 /* AirBatteryHelperApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AirBatteryHelperApp.swift; sourceTree = "<group>"; };
@@ -344,6 +346,7 @@
 				1841D4502AA6071C0022A1BE /* ContentView.swift */,
 				18347DCD2B88417500A78DF6 /* BatteryView.swift */,
 				1819E94B2CC2A8C2007B95E9 /* BatteryAlertView.swift */,
+				1819E94E2CC2A8C2007B95E9 /* DeviceLookView.swift */,
 				1841D4802AAA28880022A1BE /* SettingsView.swift */,
 			);
 			path = ViewModel;
@@ -563,6 +566,7 @@
 				184ADF082DDB6C9F004791F0 /* Supports.swift in Sources */,
 				184ADF092DDB6C9F004791F0 /* WindowAccessor.swift in Sources */,
 				1819E94C2CC2A8C2007B95E9 /* BatteryAlertView.swift in Sources */,
+				1819E94D2CC2A8C2007B95E9 /* DeviceLookView.swift in Sources */,
 				185E382D2C2733B9005578EC /* BTDBattery.swift in Sources */,
 				185E38312C2733B9005578EC /* GamepadBattery.swift in Sources */,
 				18347DCE2B88417500A78DF6 /* BatteryView.swift in Sources */,

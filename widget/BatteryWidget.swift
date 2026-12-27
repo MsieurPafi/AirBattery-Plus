@@ -186,7 +186,7 @@ struct LargeWidgetView : View {
                                         .aspectRatio(contentMode: .fit)
                                     //.foregroundColor(.blackWhite)
                                         .frame(width: 20, height: 20, alignment: .center)
-                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName)")
+                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.displayName)")
                                         .font(.system(size: 11))
                                         .frame(height: 31, alignment: .center)
                                         .padding(.horizontal, 7)

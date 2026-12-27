@@ -515,7 +515,7 @@ struct popover: View {
                                         .foregroundColor(.blackWhite)
                                         .frame(width: 22, height: 22, alignment: .center)
                                     HStack(spacing: 1) {
-                                        Text("\(((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(allDevices[index].deviceName)")
+                                        Text("\(((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(allDevices[index].displayName)")
                                             .font(.system(size: 12))
                                             .foregroundColor(.blackWhite)
                                             .frame(height: 24, alignment: .center)
@@ -561,11 +561,7 @@ struct popover: View {
                                                 Spacer().frame(width: 1)
                                                 if !alertList.contains(allDevices[index].target) {
                                                     Button(action: {
-                                                        let alert = btAlert(for: allDevices[index])
-                                                        let alertWindowController = AlertWindowController()
-                                                        alertWindowController.showAlert(with: alert, iconName: getDeviceIcon(allDevices[index]), onConfirm: { newAlert in
-                                                            alertList = btAlert.replace(nil, with: newAlert)
-                                                        }, onCancel: {})
+                                                        btAlert.edit(allDevices[index]) { alertList = $0 }
                                                     }, label: {
                                                         Image("bell.circle")
                                                             .resizable().scaledToFit()
@@ -576,13 +572,7 @@ struct popover: View {
                                                     .onHover{ hovering in overAlertButton = hovering }
                                                 } else {
                                                     Button(action: {
-                                                        alertList = btAlert.saved
-                                                        if let alert = alertList.entry(for: allDevices[index].target) {
-                                                            let alertWindowController = AlertWindowController()
-                                                            alertWindowController.showAlert(with: alert, iconName: getDeviceIcon(allDevices[index]), onConfirm: { newAlert in
-                                                                alertList = btAlert.replace(alert, with: newAlert)
-                                                            }, onCancel: {})
-                                                        }
+                                                        btAlert.edit(allDevices[index]) { alertList = $0 }
                                                     }, label: {
                                                         Image("bell.circle.fill")
                                                             .resizable().scaledToFit()
@@ -595,9 +585,7 @@ struct popover: View {
                                                 if allDevices[index].deviceID != "@MacInternalBattery" {
                                                     if !pinnedList.contains(allDevices[index].target) {
                                                         Button(action: {
-                                                            AirBatteryModel.DeviceList.pinned.add(allDevices[index])
-                                                            pinnedList = AirBatteryModel.DeviceList.pinned.refs
-                                                            refreshPinnedBar()
+                                                            pinnedList = togglePin(allDevices[index])
                                                         }, label: {
                                                             Image("pin.circle")
                                                                 .resizable().scaledToFit()
@@ -608,9 +596,7 @@ struct popover: View {
                                                         .onHover{ hovering in overPinButton = hovering }
                                                     } else {
                                                         Button(action: {
-                                                            AirBatteryModel.DeviceList.pinned.remove(allDevices[index])
-                                                            pinnedList = AirBatteryModel.DeviceList.pinned.refs
-                                                            refreshPinnedBar()
+                                                            pinnedList = togglePin(allDevices[index])
                                                         }, label: {
                                                             Image("pin.circle.fill")
                                                                 .resizable().scaledToFit()
@@ -673,6 +659,15 @@ struct popover: View {
                                     overStackNC = -1
                                     if overStack != index { overStack = index }
                                 }
+                                .contextMenu {
+                                    DeviceMenu(device: allDevices[index], isPinned: pinnedList.contains(allDevices[index].target),
+                                               setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName) { device in
+                                        AirBatteryModel.DeviceList.hidden.add(device)
+                                        // The list may have changed while the menu was open
+                                        if let row = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(row) }
+                                        refreshPinnedBar()
+                                    }
+                                }
                             }
                             if index != allDevices.count-1 && !DeviceOrder.isNested(index + 1, in: allDevices) { Divider() }
                         }
@@ -714,7 +709,7 @@ struct popover: View {
                                     })
                                     .buttonStyle(.plain)
                                     .focusable(false)
-                                    .help(hiddenDevices[index].deviceName)
+                                    .help(hiddenDevices[index].displayName)
                                 }
                             }
                         }
@@ -774,7 +769,7 @@ final class CopiedName: ObservableObject {
     private var count = 0
 
     func copyName(of device: Device) {
-        copyToClipboard(device.deviceName)
+        copyToClipboard(device.displayName)
         key = device.key
         count += 1
         let current = count
@@ -811,7 +806,7 @@ struct nearcastView: View {
                             .foregroundColor(.blackWhite)
                             .frame(width: 22, height: 22, alignment: .center)
                         HStack(spacing: 1) {
-                            Text("\(((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(devices[index].deviceName)")
+                            Text("\(((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(devices[index].displayName)")
                                 .font(.system(size: 12))
                                 .foregroundColor(.blackWhite)
                                 .frame(height: 24, alignment: .center)
@@ -838,11 +833,7 @@ struct nearcastView: View {
                                     Spacer().frame(width: 1)
                                     if !alertList.contains(devices[index].target) {
                                         Button(action: {
-                                            let alert = btAlert(for: devices[index])
-                                            let alertWindowController = AlertWindowController()
-                                            alertWindowController.showAlert(with: alert, iconName: getDeviceIcon(devices[index]), onConfirm: { newAlert in
-                                                alertList = btAlert.replace(nil, with: newAlert)
-                                            }, onCancel: {})
+                                            btAlert.edit(devices[index]) { alertList = $0 }
                                         }, label: {
                                             Image("bell.circle")
                                                 .resizable().scaledToFit()
@@ -853,13 +844,7 @@ struct nearcastView: View {
                                         .onHover{ hovering in overAlertButton = hovering }
                                     } else {
                                         Button(action: {
-                                            alertList = btAlert.saved
-                                            if let alert = alertList.entry(for: devices[index].target) {
-                                                let alertWindowController = AlertWindowController()
-                                                alertWindowController.showAlert(with: alert, iconName: getDeviceIcon(devices[index]), onConfirm: { newAlert in
-                                                    alertList = btAlert.replace(alert, with: newAlert)
-                                                }, onCancel: {})
-                                            }
+                                            btAlert.edit(devices[index]) { alertList = $0 }
                                         }, label: {
                                             Image("bell.circle.fill")
                                                 .resizable().scaledToFit()
@@ -871,9 +856,7 @@ struct nearcastView: View {
                                     }
                                     if !pinnedList.contains(devices[index].target) {
                                         Button(action: {
-                                            AirBatteryModel.DeviceList.pinned.add(devices[index])
-                                            pinnedList = AirBatteryModel.DeviceList.pinned.refs
-                                            refreshPinnedBar()
+                                            pinnedList = togglePin(devices[index])
                                         }, label: {
                                             Image("pin.circle")
                                                 .resizable().scaledToFit()
@@ -884,9 +867,7 @@ struct nearcastView: View {
                                         .onHover{ hovering in overPinButton = hovering }
                                     } else {
                                         Button(action: {
-                                            AirBatteryModel.DeviceList.pinned.remove(devices[index])
-                                            pinnedList = AirBatteryModel.DeviceList.pinned.refs
-                                            refreshPinnedBar()
+                                            pinnedList = togglePin(devices[index])
                                         }, label: {
                                             Image("pin.circle.fill")
                                                 .resizable().scaledToFit()
@@ -925,6 +906,10 @@ struct nearcastView: View {
                     .padding(.horizontal, 10)
                     // Clear the highlight when the cursor leaves (upstream #159).
                     .onHover{ hovering in overStack = hovering ? index : -1 }
+                    .contextMenu {
+                        DeviceMenu(device: devices[index], isPinned: pinnedList.contains(devices[index].target),
+                                   setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName)
+                    }
                 }
                 .background((overStackNC == mainIndex && overStack == index) ? Color.blackWhite.opacity(0.15) : .clear)
                 .clipShape(RoundedCornersShape(radius: ListMetrics.rowCornerRadius, corners: index == devices.count - 1 ? [.bottomLeft, .bottomRight] : (index == 0 ? [.topLeft, .topRight] : [])))

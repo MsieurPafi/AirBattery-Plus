@@ -498,6 +498,7 @@ func getHeadphoneModel(_ model: String) -> String {
 }
 
 func getDeviceIcon(_ d: Device) -> String {
+    if let icon = d.chosenIcon { return icon }
     switch d.deviceType {
     case "blank":
         return "blank"

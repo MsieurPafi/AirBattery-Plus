@@ -117,6 +117,12 @@ final class DeviceRulesTests: XCTestCase {
         XCTAssertEqual(rows.map(\.isBlocked), [false, true, true, true, true, true])
         XCTAssertEqual(rows.map(\.isNew), [false, true, true, true, true, false])
         XCTAssertEqual(DeviceChoice.otherNames(rules, rows: rows).map(\.name), ["Zed"])
+
+        var looks = DeviceLooks()
+        looks["p"] = DeviceLook(name: "Zoe's phone")
+        let renamed = DeviceChoice.list(records: [record("p", "iPhone"), record("q", "Mouse")], nearby: [], remote: [], parents: [:], rules: rules, looks: looks, now: 100)
+        XCTAssertEqual(renamed.map(\.displayName), ["Mouse", "Zoe's phone"])
+        XCTAssertEqual(renamed.last?.target.name, "iPhone")
     }
 
     func testSightings() {
