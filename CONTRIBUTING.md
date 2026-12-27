@@ -114,6 +114,8 @@ Maintainer only: updates are signed with the project's EdDSA key, which stays in
 2. Build in Release, make `AirBattery-Plus-X.Y.Z.dmg` (the app and an Applications shortcut) and attach it to the GitHub release `vX.Y.Z`.
 3. `scripts/update-appcast.sh AirBattery-Plus-X.Y.Z.dmg` adds the version to `appcast.xml`, signed, with its changelog section as release notes. Commit it and get it onto `main`: installed copies read the feed from there, so the update is offered only once the DMG is online.
 
+A beta is a version with a suffix (`1.16.0-beta1`, with its own changelog section): the script puts it in the feed's `beta` channel, which only copies with **Receive beta versions** turned on read. The versions that follow, betas and the final one, each need a higher `CURRENT_PROJECT_VERSION`.
+
 ## License
 
 By contributing, you agree that your work is published under the [AGPL-3.0](LICENSE), like the rest of the project.

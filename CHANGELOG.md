@@ -6,6 +6,7 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### New
 
+- **Beta versions, if you want them**: Settings › General › **Receive beta versions** (off by default).
 - **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
 
 ### Changes

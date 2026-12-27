@@ -1625,3 +1625,11 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Fusions**, avec l'accord de Côme et un CI vert : #89 (`main` @ `f03a69c`), #90 (`main` @ `550eb35`).
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
+
+## 2026-12-27 — Canal bêta (H7)
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`. Branche `feat/beta-channel`, locale, indépendante du registre d'identifiants ; PR après les #93 et #92.
+**Fait :** D-035. Réglage, script du flux, contrôle du CI, guide EN/FR, `CONTRIBUTING.md`.
+**Testé :** build Debug non signé, `ci-checks.sh` (et son échec voulu avec une bêta hors du canal) ; flux généré avec une clé jetable et une app factice : la bêta reçoit `<sparkle:channel>beta</sparkle:channel>`, les versions existantes ne changent pas. Hauteur d'une ligne de réglage mesurée : 16 pt, contre 24 pt pour le message de quarantaine qu'elle remplace.
+**Non testé :** la page Général à l'écran ; une vraie mise à jour vers une bêta (il faut en publier une) ; `update-appcast.sh` de bout en bout.
+**À savoir :** la ligne du changelog est sous *Unreleased* : la remettre dans la 1.16 si la #93 a transformé cette section en 1.15.0.

@@ -328,3 +328,11 @@ Journal des décisions du fork (ADR léger). On ajoute, on n'efface pas : une d�
 Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut être pas mal »). L'historique est mis en doute par Côme (utilité).
 **Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
 **Validée par Côme :** oui (2026-12-24)
+
+## D-035 — Versions bêta : canal Sparkle dans le même flux   (2026-12-27, statut : acceptée ; complète D-026)
+**Contexte :** H7 du plan de la 2.0. Les versions d'essai passaient par un DMG donné à la main.
+**Options envisagées :** A. un canal Sparkle « beta » dans `appcast.xml` / B. un second flux.
+**Décision :** A. Réglages › Général › **Recevoir les versions bêta**, désactivé par défaut. Une version avec un suffixe (`1.16.0-beta1`) va dans le canal ; `update-appcast.sh` et `ci-checks.sh` vérifient que les bêta, et elles seules, y sont.
+**Pourquoi :** un seul fichier à publier et à signer ; les copies qui n'ont pas activé l'option ignorent ces versions, y compris les anciennes (canaux gérés depuis Sparkle 2).
+**Conséquences :** chaque bêta, puis la version finale, demande un numéro de build supérieur. Désactiver l'option ne fait pas revenir en arrière. Une bêta reste une publication : accord de Côme à chaque fois. L'option est cachée quand les mises à jour sont bloquées (quarantaine) : la page Général ne doit pas dépasser la fenêtre (COMPAT note 18).
+**Validée par Côme :** oui pour la fonction (2026-12-27) ; choix technique de Claude

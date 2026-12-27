@@ -4071,6 +4071,28 @@
           }
         }
       }
+    },
+    "Receive beta versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recevoir les versions bêta"
+          }
+        }
+      }
+    },
+    "Beta versions bring new features earlier, but are less tested. If you turn this off, you keep the version you have until the next final version.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les versions bêta apportent les nouveautés plus tôt, mais sont moins testées. Si vous désactivez ce réglage, vous gardez votre version jusqu’à la prochaine version finale."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
