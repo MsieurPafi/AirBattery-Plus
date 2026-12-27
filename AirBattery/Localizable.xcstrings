@@ -1048,29 +1048,6 @@
         }
       }
     },
-    "Displays the battery usage of a specific device": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Affiche la batterie d’un appareil choisi"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示某台特定设备的电量信息"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "顯示某臺特定裝置的電量資訊"
-          }
-        }
-      }
-    },
     "Dock": {
       "extractionState": "manual",
       "localizations": {
@@ -4414,6 +4391,50 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descendre"
+          }
+        }
+      }
+    },
+    "Device": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil"
+          }
+        }
+      }
+    },
+    "Unknown Device": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareil inconnu"
+          }
+        }
+      }
+    },
+    "Displays the battery of a device you choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche la batterie d’un appareil choisi"
+          }
+        }
+      }
+    },
+    "Shows the devices you choose, in the order you choose": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche les appareils choisis, dans l’ordre choisi"
           }
         }
       }

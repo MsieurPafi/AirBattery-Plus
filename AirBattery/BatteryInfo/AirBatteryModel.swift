@@ -440,6 +440,7 @@ class AirBatteryModel {
             try jsonData.write(to: getJsonURL(), options: .atomic)
             if Bundle.main.bundleIdentifier == AppIdentifiers.app {
                 try JSONEncoder().encode(nearcastFilter()).write(to: nearcastFilterURL(), options: .atomic)
+                try JSONEncoder().encode(withLooks(unlistedDevices())).write(to: knownDevicesURL(), options: .atomic)
             }
         } catch {
             Log.data.error("Write JSON error: \(String(describing: error), privacy: .public)")
@@ -499,6 +500,24 @@ class AirBatteryModel {
         var rules: [DeviceRule]? = nil
 
         var deviceRules: DeviceRules { return DeviceRules(saved: rules ?? [], names: blocked, blocksNew: whitelistMode) }
+    }
+
+    private static func knownDevicesURL() -> URL {
+        return getJsonURL().deletingLastPathComponent().appendingPathComponent("knownDevices.json")
+    }
+
+    /// The devices of Settings › Devices, without a level: a widget can be set to one that isn't
+    /// seen at the moment, and keeps its choice while it is away, or blocked (`isHidden`).
+    private static func unlistedDevices() -> [Device] {
+        return deviceChoices().filter { $0.source == .known }.map {
+            Device(hasBattery: false, deviceID: $0.id, deviceType: $0.type.hasPrefix("ap_") ? "ap_case" : $0.type, deviceName: $0.name, deviceModel: $0.model,
+                   batteryLevel: 0, isCharging: 0, isHidden: $0.isBlocked, lastUpdate: $0.lastSeen, stableID: $0.id)
+        }
+    }
+
+    /// For the widgets. Empty until the app has written it.
+    static func knownDevices() -> [Device] {
+        return (try? Data(contentsOf: knownDevicesURL())).flatMap { try? JSONDecoder().decode([Device].self, from: $0) } ?? []
     }
 
     static func nearcastFilterURL() -> URL {

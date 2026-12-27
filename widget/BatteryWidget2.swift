@@ -310,7 +310,7 @@ struct singleBatteryWidgetEntryView: View {
                                     .offset(y: -55.5)
                             }
                         }.frame(width: 110, height: 110, alignment: .center)
-                        Text(item.hasBattery ? "\(item.batteryLevel)%" : "")
+                        Text(item.hasBattery ? "\(item.batteryLevel)%" : "–")
                             .font(.system(size: 17))
                             .offset(x: 1, y: 47)
                     }.compositingGroup()
@@ -353,7 +353,7 @@ struct batteryWidgetEntryView2: View {
             switch entry.family {
             case .systemSmall:
                 if #available(macOS 14, *) {
-                    let item = entry.data.device(named: entry.deviceName)
+                    let item = entry.chosen ?? entry.data.device(named: entry.deviceName)
                     singleBatteryWidgetEntryView(entry: entry, item: item, deviceName: entry.deviceName, warringText: "Right click to configure".local)
                 } else {
                     let deviceName = AirBatteryModel.singleDeviceName()
@@ -385,7 +385,7 @@ struct batteryWidget2New: Widget {
                 .widgetBackground(Color("WidgetBackground"))
         }
         .configurationDisplayName("Batteries")
-        .description("Displays the battery usage of a specific device")
+        .description("Displays the battery of a device you choose")
         .disableContentMarginsIfNeeded()
         .supportedFamilies([.systemSmall])
     }

@@ -33,7 +33,7 @@ struct ViewSizeTimelineProviderNew: AppIntentTimelineProvider {
         } else if context.family ==  .systemLarge {
             if data.count >= 11 { data = Array(data[0..<11]) }
         }
-        return SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName)
+        return SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName, chosen: configuration.device.flatMap { WidgetDevices().shown($0.id) })
     }
     
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
@@ -52,7 +52,7 @@ struct ViewSizeTimelineProviderNew: AppIntentTimelineProvider {
         } else if context.family ==  .systemLarge {
             if data.count >= 11 { data = Array(data[0..<11]) }
         }
-        entry = SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName)
+        entry = SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName, chosen: configuration.device.flatMap { WidgetDevices().shown($0.id) })
         let entries: [SimpleEntry] = [entry]
         return Timeline(entries: entries, policy: .atEnd)
     }
@@ -112,6 +112,8 @@ struct SimpleEntry: TimelineEntry {
     let family: WidgetFamily
     let mainApp: Bool
     let deviceName: String
+    /// The single device widget's, chosen in its list; else `deviceName`, typed before 1.16.
+    var chosen: Device? = nil
     //let configuration: Any?
 }
 
