@@ -1668,3 +1668,12 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Testé :** 85 tests, `ci-checks.sh`, build Debug non signé, `abtp --help`. **Non testé :** l'app n'a pas été lancée.
 **Prochaine étape :** DMG de test avec `feat/beta-channel` et `feat/help-and-welcome`.
+
+### Suite : DMG d'essai 1.16.0-beta1
+
+- Branche locale jetable `test/1.16.0-beta1` (`e467a6d`) : `feat/device-registry` + `feat/beta-channel` + `release/1.15.0` + `feat/help-and-welcome`. Ni poussée, ni à publier. `build/AirBattery-Plus-1.16.0-beta1.dmg` (build 1151), SHA-256 `7a30ff0d14bfd59d3157c02a5e3ff063a69a64889add5dc126a9a219afc8c5b9`, `CDHash` `b75a0a44…`.
+- **À reprendre dans les vraies fusions** (fait seulement sur la branche d'essai) : `DeviceVisibility` (`HelpFacts.swift`) passe par `DeviceList.hidden`, sinon « Afficher » laisse l'identifiant dans `blackListIDs` ; `pairedAddresses` est réglé avant `FirstLaunch.whenReady` ; les lignes du changelog tombent sous 1.15.0 à la fusion automatique, à remettre sous *Unreleased*.
+- **Échec :** premier DMG de 17 Ko, vide : sous zsh, `rm -rf dossier/*` sur un dossier vide échoue (« no matches found ») et a interrompu la chaîne `&&` avant la copie. `hdiutil verify` le déclarait pourtant valide : toujours monter le DMG et contrôler l'app.
+
+**Testé :** 99 tests, `ci-checks.sh`, signature de l'app dans le DMG. Même code lancé 100 s à côté de la 1.15.0 installée : pas de crash, réglages intacts. **Aucun appareil Bluetooth ni iPhone n'était connecté** : le registre n'a donc encore reçu aucun appareil réel.
+**Prochaine étape :** test du DMG par Côme.
