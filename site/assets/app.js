@@ -80,7 +80,7 @@ const texts=()=>{$('#it').textContent=plug?T.h1:T.h;$('#ip').textContent=plug?T.
 const setPlug=v=>{plug=v;told='';$('#al').hidden=true;root.classList.toggle('plein',v);texts();kick()};
 /* Every release is a pre-release for now, so GitHub's /releases/latest answers 404: ask the API
    for the newest DMG when the visitor clicks, and fall back to the releases page. */
-const download=async()=>{let url=RELEASES;note='finding';texts();try{const r=await fetch('https://api.github.com/repos/MsieurPafi/AirBattery-Plus/releases?per_page=10',{signal:AbortSignal.timeout(4000)});if(r.ok)for(const v of await r.json()){const d=!v.draft&&!/beta/i.test(v.tag_name)&&v.assets.find(a=>a.name.endsWith('.dmg'));if(d){url=d.browser_download_url;break}}}catch{}note=url==RELEASES?'fallback':'started';texts();location.href=url};
+const download=async()=>{let url=RELEASES;note='finding';texts();try{const r=await fetch('https://api.github.com/repos/MsieurPafi/AirBattery-Plus/releases?per_page=10',{signal:AbortSignal.timeout(4000)});if(r.ok)for(const v of await r.json()){const d=!v.draft&&/^v\d+\.\d+\.\d+$/.test(v.tag_name)&&v.assets.find(a=>a.name.endsWith('.dmg'));if(d){url=d.browser_download_url;break}}}catch{}note=url==RELEASES?'fallback':'started';texts();location.href=url};
 $('#go').addEventListener('click',e=>{if(got||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();got=true;setPlug(true);download()});
 $('.pr').addEventListener('click',()=>setPlug(!plug));$('#off').addEventListener('click',()=>setPlug(false));
 $('#me').addEventListener('click',()=>setPlug(!plug));

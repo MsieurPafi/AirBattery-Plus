@@ -1762,3 +1762,8 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 - `main` @ `cbd7e71` (#94 fusionnée) repris par une fusion. Ligne du changelog remise sous *Unreleased*.
 - Ce code est dans les DMG 1.16.0-beta1 et beta2, validés par Côme dans l'ensemble ; il n'a rien dit de ce réglage en particulier. Une vraie mise à jour vers une bêta reste à essayer.
+
+### Suite : contrôle des versions bêta (2026-12-28)
+
+- Un simple tiret servait à reconnaître une bêta : « 1.16.0b1 » serait partie à tout le monde. Corrigé (D-035, précision), branche `fix/beta-version-names`.
+- **Testé :** le vrai flux passe ; refusés comme voulu : `1.16.0b1`, `1.16.0 beta 1`, bêta hors du canal, version finale dans le canal, version non signée. Étiquettes du dépôt relues avec le filtre du site. **Non testé :** le bouton du site dans un navigateur.
