@@ -46,6 +46,43 @@ final class DeviceRegistryTests: XCTestCase {
         XCTAssertEqual(registry.records.count, 3)
     }
 
+    func testReplacedIPhoneSeenFirstOverBluetooth() throws {
+        let old = try XCTUnwrap(see(udid, "iPhone", "iPhone"))
+        XCTAssertEqual(see(uuid2, "iPhone", "iPhone"), old) // nothing tells them apart yet
+        let new = try XCTUnwrap(see(udid2, "iPhone", "iPhone"))
+        let doubt = try XCTUnwrap(see(uuid2, "iPhone", "iPhone"))
+        XCTAssertFalse([old, new].contains(doubt))
+        XCTAssertEqual(registry.record(id: doubt)?.isIdentified, false) // not shown beside the new one (DevicePlacement)
+        XCTAssertNil(registry.successor(of: old))
+        // A month without the old one
+        clock += DeviceRegistry.replacedAfter + 10
+        XCTAssertEqual(see(uuid2, "iPhone", "iPhone"), doubt) // the app may just have been closed
+        see(udid2, "iPhone", "iPhone")
+        registry.lastActivity = clock
+        XCTAssertEqual(registry.successor(of: old), new)
+        XCTAssertNil(registry.successor(of: new))
+        XCTAssertEqual(see(uuid2, "iPhone", "iPhone"), new)
+        XCTAssertEqual(see(uuid, "iPhone", "iPhone"), new)
+        XCTAssertEqual(registry.records.map(\.id), [old, new])
+    }
+
+    func testNoSuccessorInDoubt() throws {
+        let old = try XCTUnwrap(see(udid, "iPhone", "iPhone"))
+        clock = DeviceRegistry.replacedAfter + 10
+        see(udid2, "iPhone", "iPhone"); see(udid2.replacingOccurrences(of: "A", with: "B"), "iPhone", "iPhone")
+        registry.lastActivity = clock
+        XCTAssertNil(registry.successor(of: old))
+        XCTAssertNil(registry.successor(of: "unknown"))
+    }
+
+    func testAccessoriesHaveNoSuccessor() throws {
+        let old = try XCTUnwrap(see(mac, "DualSense", "Gamepad"))
+        clock = 31 * 86400
+        XCTAssertNotEqual(see(mac2, "DualSense", "Gamepad", paired: [mac, mac2]), old)
+        registry.lastActivity = clock
+        XCTAssertNil(registry.successor(of: old))
+    }
+
     func testTwoAddressesAreTwoDevicesUnlessTheOldOneWasUnpaired() {
         let a = see(mac, "Mouse", "Mouse")
         XCTAssertNotEqual(see(mac2, "Mouse", "Mouse"), a) // paired devices unknown
@@ -170,6 +207,20 @@ final class DeviceRegistryStoreTests: XCTestCase {
         let id = DeviceRegistryStore(url: url).stableID(for: mouse)
         XCTAssertNotNil(id)
         XCTAssertEqual(DeviceRegistryStore(url: url).stableID(for: mouse), id)
+    }
+
+    func testAgesAreCountedFromTheLastLaunch() throws {
+        let old = DeviceSighting(id: "00008160-0004683222A00036", name: "iPhone", type: "iPhone")
+        let new = DeviceSighting(id: "00008150-000A1B2C3D4E5F60", name: "iPhone", type: "iPhone")
+        let month = DeviceRegistry.replacedAfter + 1
+        var store = DeviceRegistryStore(url: url)
+        let oldID = try XCTUnwrap(store.stableID(for: old, now: 1))
+        store = DeviceRegistryStore(url: url)
+        let newID = store.stableID(for: new, now: month + 1)
+        XCTAssertNil(store.successor(of: oldID)) // the app wasn't used for a month
+        store = DeviceRegistryStore(url: url)
+        XCTAssertEqual(store.successor(of: oldID), newID)
+        XCTAssertFalse(try String(contentsOf: url, encoding: .utf8).contains("lastActivity"))
     }
 
     func testLastSeenAloneIsRarelyWritten() throws {

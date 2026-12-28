@@ -73,6 +73,8 @@ struct DeviceRecord: Codable, Equatable {
     /// Identifiers that belong to one device for good, or until it is unpaired. Without any, the
     /// record rests on its name and on identifiers that macOS may change.
     var isIdentified: Bool { return aliases.contains { AliasKind($0) != .other } }
+
+    var hasUDID: Bool { return aliases.contains { AliasKind($0) == .udid || AliasKind($0) == .pencil } }
 }
 
 enum AliasKind {
@@ -94,9 +96,16 @@ struct DeviceRegistry: Codable, Equatable {
     static let currentVersion = 1
     static let maxOtherAliases = 8
     static let maxFormerNames = 10
+    /// A device not seen for this long may have been replaced by one with the same name.
+    static let replacedAfter = 30 * 86400.0
 
     var version = DeviceRegistry.currentVersion
     private(set) var records: [DeviceRecord] = []
+    /// Latest sighting before this launch, 0 if there is none: ages are counted from it, not from
+    /// now, or every device would look replaced after a month without the app.
+    var lastActivity = 0.0
+
+    private enum CodingKeys: String, CodingKey { case version, records }
 
     /// The record of a device, created if needed, with whether something other than `lastSeen`
     /// changed. `pairedAddresses`: Bluetooth devices paired with this Mac, nil if unknown;
@@ -106,6 +115,9 @@ struct DeviceRegistry: Codable, Equatable {
     /// 2. Otherwise, the only record with the same name and a compatible type.
     /// 3. Never two UDIDs in one record, nor two addresses unless the old one was unpaired.
     /// 4. In doubt, a new record: two records for one device can be told apart, not the reverse.
+    /// 5. A second iPhone with the same name takes the changing identifiers away from the first
+    ///    one: they were matched by name, and may be the new one's. They go to the only one still
+    ///    in use, once the other hasn't been seen for `replacedAfter`.
     @discardableResult
     mutating func resolve(_ sighting: DeviceSighting, pairedAddresses: () -> Set<String>? = { nil }, now: Double,
                           newID: () -> String = { UUID().uuidString.lowercased() }) -> (id: String, changed: Bool)? {
@@ -113,7 +125,7 @@ struct DeviceRegistry: Codable, Equatable {
         let alias = DeviceIdentity.normalizedID(rawID)
         guard !alias.isEmpty, !name.isEmpty else { return nil }
 
-        var changed = false
+        var changed = mergeUnidentified(alias)
         let index: Int
         if let known = records.firstIndex(where: { $0.aliases.contains(alias) }) {
             index = known
@@ -124,6 +136,7 @@ struct DeviceRegistry: Codable, Equatable {
                 records[index].aliases.append(alias)
                 trimAliases(at: index)
             } else {
+                if AliasKind(alias) == .udid { dropChangingAliases(name: name, type: sighting.type) }
                 records.append(DeviceRecord(id: newID(), aliases: [alias], name: name, type: sighting.type, model: sighting.model, lastSeen: now))
                 index = records.count - 1
             }
@@ -185,16 +198,54 @@ struct DeviceRegistry: Codable, Equatable {
         }
     }
 
-    private func match(alias: String, name: String, type: String, paired: () -> Set<String>?) -> Int? {
-        let candidates = records.indices.filter {
-            DeviceIdentity.sameName(records[$0].name, name)
-                && DeviceFamily(records[$0].type).isCompatible(with: DeviceFamily(type))
-                && !conflicts(records[$0], with: alias, paired: paired)
+    /// The device that replaced this one: not seen for `replacedAfter`, and only one other with the
+    /// same name is in use. Only for devices known by a UDID (or an iPad's, for a Pencil): two
+    /// accessories with the same name may both be kept, and rule 3 handles a replaced one.
+    func successor(of stableID: String) -> String? {
+        guard let record = record(id: stableID), record.hasUDID, isReplaceable(record) else { return nil }
+        let inUse = sameNamed(record.name, record.type).filter { records[$0].hasUDID && !isReplaceable(records[$0]) }
+        return inUse.count == 1 ? Self.stableID(record: records[inUse[0]].id, part: Self.part(of: stableID)) : nil
+    }
+
+    private func isReplaceable(_ record: DeviceRecord) -> Bool { return record.lastSeen < lastActivity - Self.replacedAfter }
+
+    private func sameNamed(_ name: String, _ type: String) -> [Int] {
+        return records.indices.filter {
+            DeviceIdentity.sameName(records[$0].name, name) && DeviceFamily(records[$0].type).isCompatible(with: DeviceFamily(type))
         }
+    }
+
+    /// The only iPhone (known by its UDID) in use among several with this name.
+    private func onlyOneInUse(_ indices: [Int]) -> Int? {
+        let phones = indices.filter { records[$0].aliases.contains { AliasKind($0) == .udid } }
+        let inUse = phones.filter { !isReplaceable(records[$0]) }
+        return phones.count > 1 && inUse.count == 1 ? inUse[0] : nil
+    }
+
+    private mutating func dropChangingAliases(name: String, type: String) {
+        for index in sameNamed(name, type) where records[index].aliases.contains(where: { AliasKind($0) == .udid }) {
+            records[index].aliases.removeAll { AliasKind($0) == .other }
+        }
+    }
+
+    /// A record made in doubt between two iPhones joins the one still in use (rule 5).
+    private mutating func mergeUnidentified(_ alias: String) -> Bool {
+        guard AliasKind(alias) == .other,
+              let index = records.firstIndex(where: { $0.aliases.contains(alias) }), !records[index].isIdentified,
+              let target = onlyOneInUse(sameNamed(records[index].name, records[index].type)) else { return false }
+        records[target].aliases += records[index].aliases
+        trimAliases(at: target)
+        records.remove(at: index)
+        return true
+    }
+
+    private func match(alias: String, name: String, type: String, paired: () -> Set<String>?) -> Int? {
+        let candidates = sameNamed(name, type).filter { !conflicts(records[$0], with: alias, paired: paired) }
         if candidates.count == 1 { return candidates[0] }
         // Several: a changing identifier goes to the latest record that has nothing better, or
         // each new CoreBluetooth UUID would add a record.
         guard AliasKind(alias) == .other else { return nil }
+        if let index = onlyOneInUse(candidates) { return index }
         return candidates.filter { !records[$0].isIdentified }.max { records[$0].lastSeen < records[$1].lastSeen }
     }
 
@@ -299,6 +350,7 @@ final class DeviceRegistryStore {
         }
         if let saved = try? JSONDecoder().decode(DeviceRegistry.self, from: data) {
             registry = saved
+            registry.lastActivity = saved.records.map(\.lastSeen).max() ?? 0
             isReadOnly = saved.version > DeviceRegistry.currentVersion
         } else if (try? JSONDecoder().decode(VersionOnly.self, from: data)).map({ $0.version > DeviceRegistry.currentVersion }) == true {
             isReadOnly = true
@@ -321,6 +373,8 @@ final class DeviceRegistryStore {
     func isKnown(_ stableID: String) -> Bool { lock.lock(); defer { lock.unlock() }; return registry.record(id: stableID) != nil }
 
     func isOnlyOneNamed(_ stableID: String) -> Bool { lock.lock(); defer { lock.unlock() }; return registry.isOnlyOneNamed(stableID) }
+
+    func successor(of stableID: String) -> String? { lock.lock(); defer { lock.unlock() }; return registry.successor(of: stableID) }
 
     func isIdentified(_ stableID: String) -> Bool {
         lock.lock(); defer { lock.unlock() }

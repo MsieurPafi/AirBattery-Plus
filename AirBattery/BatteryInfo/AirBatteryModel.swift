@@ -107,6 +107,14 @@ class AirBatteryModel {
         return getAll(noFilter: true).first { $0.stableID == stableID }
     }
 
+    /// Same, from an identifier already seen: nothing is added to the registry. `name` is only used
+    /// without a registry.
+    static func getKnown(id: String, name: String) -> Device? {
+        guard let registry = registry else { return getByName(name) }
+        guard let stableID = registry.knownID(id) else { return nil }
+        return getAll(noFilter: true).first { $0.stableID == stableID }
+    }
+
     static func updateDevice(_ update: Device) {
         // Before taking devicesLock: the registry has its own lock, and may write its file
         var device = update
@@ -126,7 +134,13 @@ class AirBatteryModel {
             return DevicePlacement.Row(id: d.deviceID, name: d.deviceName, type: d.deviceType, stableID: d.stableID, isListed: d.lastUpdate > oldest)
         }
         switch DevicePlacement.place(row(device), isIdentified: isIdentified, in: _devices.map(row)) {
-        case .replace(let index): _devices[index] = device
+        case .replace(let index):
+            // Read without an identifier (an old Magic device): matched by name, it stays the same device
+            if device.stableID == nil, device.deviceID.isEmpty {
+                device.stableID = _devices[index].stableID
+                device.deviceID = _devices[index].deviceID
+            }
+            _devices[index] = device
         case .append: _devices.append(device)
         case .ignore: break
         }
@@ -173,10 +187,11 @@ class AirBatteryModel {
         func remove(_ device: Device) { save(refs.filter { !$0.matches(device.target) }) }
     }
 
-    /// See `Array.bound(to:isKnown:isOnlyOne:)`. Nil when nothing changes.
-    static func bind<T: DeviceEntry & Equatable>(_ entries: [T]) -> [T]? {
+    /// See `Array.bound(to:isKnown:isOnlyOne:successor:)`. Nil when nothing changes.
+    static func bind<T: DeviceEntry & Equatable>(_ entries: [T], followsReplacements: Bool = true) -> [T]? {
         guard let registry = registry, !entries.isEmpty else { return nil }
-        let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown, isOnlyOne: registry.isOnlyOneNamed)
+        let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown,
+                                  isOnlyOne: registry.isOnlyOneNamed, successor: { followsReplacements ? registry.successor(of: $0) : nil })
         return bound == entries ? nil : bound
     }
 
@@ -226,6 +241,7 @@ class AirBatteryModel {
     }
 
     /// Rules follow renamed devices too. From the registry: blocked devices aren't listed.
+    /// Not replaced ones: a blocked iPhone must not block the one you use, if they have the same name.
     static func bindRules() {
         guard let registry = registry else { return }
         let rules = self.rules

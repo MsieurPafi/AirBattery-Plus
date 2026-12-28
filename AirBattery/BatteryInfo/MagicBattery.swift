@@ -33,12 +33,13 @@ class SPBluetoothDataModel {
         }
     }
 
-    /// Addresses of the devices this Mac knows, connected or not; nil without a report.
+    /// Addresses of the devices this Mac knows, connected or not; nil without a report, or if it lists none.
     var pairedAddresses: Set<String>? {
         guard let json = try? JSONSerialization.jsonObject(with: Data(data.utf8)) as? [String: Any],
               let report = (json["SPBluetoothDataType"] as? [Any])?.first as? [String: Any] else { return nil }
-        let entries = ["device_connected", "device_not_connected"].flatMap { report[$0] as? [[String: Any]] ?? [] }
-        return Set(entries.flatMap { $0.values }.compactMap { ($0 as? [String: Any])?["device_address"] as? String })
+        let lists = ["device_connected", "device_not_connected"].compactMap { report[$0] as? [[String: Any]] }
+        if lists.isEmpty { return nil }
+        return Set(lists.joined().flatMap { $0.values }.compactMap { ($0 as? [String: Any])?["device_address"] as? String })
     }
 
     func refreshData(completion: (String) -> Void, error: (() -> Void)? = nil) {

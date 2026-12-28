@@ -90,6 +90,7 @@ open "build/DerivedData/Build/Products/Debug/AirBattery Plus.app" --args -demoDe
 | `Shared/` | Code shared by all targets: identifiers, logging. |
 | `scripts/` | `build-libimobiledevice.sh` rebuilds the bundled iPhone/iPad/Watch tools from pinned sources; `icon/` generates the app icon artwork. |
 | `docs/guide/` | User guide. |
+| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `index.html` is English, `fr/index.html` French. Preview: `python3 -m http.server -d site`. `.github/workflows/pages.yml` publishes it when it changes on `main`. |
 | `docs/dev/` | The maintainers' working notes (in French): journal, decisions, compatibility notes. |
 
 The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.sh`; their versions are listed in `AirBattery/libimobiledevice/VERSIONS.txt`. Don't replace them with binaries built another way.
@@ -105,6 +106,7 @@ The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.
 
 - **The app** is in English and French, with Chinese (simplified and traditional) translations that are out of date: updates are welcome. Translations live in String Catalogs (`AirBattery/Localizable.xcstrings`, `AirBattery/InfoPlist.xcstrings`): open them in Xcode to see, language by language, which phrases are missing.
 - **The user guide** is written in English (`docs/guide/en/`) and mirrored in French (`docs/guide/fr/`), like the README (`README.fr.md`). A change to either updates both languages in the same pull request.
+- **The website** follows the same rule: `site/index.html` and `site/fr/index.html`, plus the `T` table at the top of `site/assets/app.js`.
 
 ## Releases
 
@@ -113,6 +115,8 @@ Maintainer only: updates are signed with the project's EdDSA key, which stays in
 1. Bump `MARKETING_VERSION` and `CURRENT_PROJECT_VERSION` (Sparkle compares the latter), and turn *Unreleased* in `CHANGELOG.md` into a `## X.Y.Z` section.
 2. Build in Release, make `AirBattery-Plus-X.Y.Z.dmg` (the app and an Applications shortcut) and attach it to the GitHub release `vX.Y.Z`.
 3. `scripts/update-appcast.sh AirBattery-Plus-X.Y.Z.dmg` adds the version to `appcast.xml`, signed, with its changelog section as release notes. Commit it and get it onto `main`: installed copies read the feed from there, so the update is offered only once the DMG is online.
+
+A beta is a version with a dash and a suffix (`1.16.0-beta1`, with its own changelog section; other forms such as `1.16.0b1` are refused): the script puts it in the feed's `beta` channel, which only copies with **Receive beta versions** turned on read. The versions that follow, betas and the final one, each need a higher `CURRENT_PROJECT_VERSION`.
 
 ## License
 

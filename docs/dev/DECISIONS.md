@@ -329,13 +329,37 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Conséquences :** l'accord porte sur la direction, pas sur le début du développement de la Phase 3. Le compte payant changera le certificat de signature : à préparer avec les mises à jour Sparkle (JOURNAL 2026-10-28 suite 4).
 **Validée par Côme :** oui (2026-12-24)
 
+## D-033 — Site : page statique dans `site/`, sans dépendance ni service tiers   (2026-12-25, statut : acceptée)
+**Contexte :** D-031 et D-032 demandent un site GitHub Pages avant la 2.0. Côme voulait « un truc un peu rigolo ».
+**Options envisagées :** A. même genre de page que l'AirBattery d'origine / B. page qui est elle-même une batterie : elle se vide au défilement et se recharge quand on télécharge, avec une fausse barre des menus.
+**Décision :** B, sur maquette validée par Côme.
+- HTML, CSS et JavaScript simples, sans étape de build. Anglais à la racine, français dans `fr/`.
+- Police Unbounded (OFL 1.1) servie avec le site : aucune requête vers un service tiers au chargement. Seul le clic sur Télécharger interroge l'API de GitHub, pour trouver le dernier DMG (toutes les versions sont des pre-releases, donc `/releases/latest` répond 404), avec repli sur la page des versions. Les versions dont le tag contient « beta » sont ignorées.
+- Icônes d'appareils redessinées : d'après des développeurs sur les forums d'Apple (fils 650900, 739742, 837003), la licence des SF Symbols ne permet pas de les utiliser telles quelles sur un site ; une capture de l'app devrait passer. Texte de la licence **non lu**.
+
+**Conséquences :** GitHub Pages ne sert une branche que depuis la racine ou `/docs`. `site/` évite de publier `docs/dev/`, mais demandera un workflow de déploiement. Il sera ajouté au moment de la mise en ligne, avec l'accord de Côme. Le site montre la DualSense (PR #90) et la liste en retrait (PR #89) : ne pas le mettre en ligne avant la 1.15.0.
+**Validée par Côme :** oui (2026-12-25) pour le concept, les icônes et la préparation de la PR ; mise en ligne : pas encore.
+
 ## D-034 — Identifiant permanent par appareil : registre d'alias   (2026-12-25, statut : acceptée ; complète D-025)
 **Contexte :** issue #56. Un appareil est vu sous plusieurs identifiants, dont certains changent (UUID CoreBluetooth), et les réglages le retrouvent par son nom : le renommer les perd. Home Assistant (2.0) demande un identifiant qui ne change jamais.
 **Options envisagées :** A. garder le nom / B. indexer par l'identifiant de la source / C. registre : un identifiant tiré au hasard par appareil, les autres en alias.
 **Décision :** C, pour la 1.16. Règles : un alias connu gagne toujours ; sinon la seule fiche de même nom et de type compatible ; jamais deux UDID, ni deux adresses Bluetooth sauf si l'ancienne n'est plus jumelée ; dans le doute, une nouvelle fiche.
 **Pourquoi :** B perd les réglages dès qu'un appareil passe de l'USB au Bluetooth. Deux fiches pour un appareil se corrigent, deux appareils confondus non.
 **Conséquences :** un fichier de plus dans Application Support. Limite connue : deux appareils de même nom, vus seulement par un UUID CoreBluetooth, restent confondus, comme aujourd'hui. Mise en place par étapes : registre seul, sources, réglages et migration, puis widget, Nearcast et `abtp`.
+**Précisions (2026-12-28, relecture de la #94) :**
+- iPhone remplacé par un neuf de même nom : le nouvel UDID retire à l'ancienne fiche ses UUID Bluetooth, rattachés par nom. Tant que les deux ont servi depuis moins de 30 jours, un UUID ne dit pas lequel c'est : fiche à part, jamais affichée à côté de l'un d'eux.
+- Quand l'ancien n'a pas été vu depuis 30 jours et qu'un seul appareil de même nom sert encore, celui-ci reprend l'UUID et les réglages (alertes, épingle ; pas le masquage, qui ferait disparaître un iPhone dont on se sert). Seulement pour les appareils connus par un UDID : deux accessoires de même nom peuvent servir tous les deux. S'il a déjà les siens, ceux de l'ancien sont supprimés. Les 30 jours sont comptés jusqu'à la dernière lecture avant le lancement : une app fermée un mois ne fait rien changer de main.
+- **Limites :** pendant ces 30 jours, les réglages de l'ancien ne se retirent pas dans l'interface, et ceux du nouveau ne valent pas quand il est lu seulement en Bluetooth. Deux vrais iPhone de même nom sont dans le même cas en Bluetooth. Un iPhone aussi lu en USB ou Wi-Fi garde le nom donné par cette source jusqu'à sa prochaine lecture. Par Nearcast, deux iPhone différents de même nom partagent épingle et masquage (comparaison par nom). `readConnectedPeripherals` compare encore par nom : un UUID ne dit pas lequel de deux accessoires de même nom est lu.
 **Validée par Côme :** oui (2026-12-25)
+
+## D-035 — Versions bêta : canal Sparkle dans le même flux   (2026-12-27, statut : acceptée ; complète D-026)
+**Contexte :** H7 du plan de la 2.0. Les versions d'essai passaient par un DMG donné à la main.
+**Options envisagées :** A. un canal Sparkle « beta » dans `appcast.xml` / B. un second flux.
+**Décision :** A. Réglages › Général › **Recevoir les versions bêta**, désactivé par défaut. Une version avec un suffixe (`1.16.0-beta1`) va dans le canal ; `update-appcast.sh` et `ci-checks.sh` vérifient que les bêta, et elles seules, y sont.
+**Pourquoi :** un seul fichier à publier et à signer ; les copies qui n'ont pas activé l'option ignorent ces versions, y compris les anciennes (canaux gérés depuis Sparkle 2).
+**Conséquences :** chaque bêta, puis la version finale, demande un numéro de build supérieur. Désactiver l'option ne fait pas revenir en arrière. Une bêta reste une publication : accord de Côme à chaque fois. L'option est cachée quand les mises à jour sont bloquées (quarantaine) : la page Général ne doit pas dépasser la fenêtre (COMPAT note 18).
+**Précision (2026-12-28, relecture de la #96) :** seules les formes `X.Y.Z` (pour tous) et `X.Y.Z-suffixe` (canal bêta) sont acceptées, par le même contrôle dans les deux scripts (`scripts/check-appcast.py`). Le bouton du site ne propose que les étiquettes `vX.Y.Z`.
+**Validée par Côme :** oui pour la fonction (2026-12-27) ; choix technique de Claude
 
 ## D-037 — Blocage : un interrupteur par appareil   (2026-12-27, statut : acceptée ; complète D-034)
 **Contexte :** la liste de blocage demandait de taper des noms exacts, et son « mode liste d'autorisation » inversait le sens de la même liste. Maquette validée par Côme pour les fonctions.

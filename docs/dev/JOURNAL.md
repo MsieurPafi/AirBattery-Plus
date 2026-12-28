@@ -1626,6 +1626,36 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
 
+## 2026-12-25 — Site web : maquette validée, version du dépôt
+
+**Contexte :** travail fait dans un conteneur Linux, pas sur le Mac. `main` @ `89108b3`, branche `feature/project-thread-5ct4l0`. L'app n'est pas touchée.
+
+**Fait :**
+- Maquette en trois versions avec Côme : idée validée, fausse barre des menus corrigée (le curseur clique sur la batterie du Mac, ouvre la liste, puis épingle l'iPhone). Côme ne connaissait pas l'épinglage : la fonction existe (`refreshPinnedBar`), non retestée ce jour.
+- `site/` : pages anglaise et française, images de partage, police hébergée (D-033).
+- Vérifié avec Chromium (Playwright) en 1280 et 390 px, dans les deux langues : aucune erreur JavaScript, pas de défilement horizontal, aucune requête externe avant le clic sur Télécharger, DMG le plus récent choisi en ignorant une bêta (réponse de l'API simulée).
+
+**Échecs :** aucun.
+**Contournements :** aucun.
+**Décisions :** D-033.
+**Testé sur appareil réel :** non. Safari et Firefox non testés, ni la lecture de la vraie batterie du visiteur (Chrome et Edge), ni un vrai téléchargement.
+**Prochaine étape :** relecture par Côme, 1.15.0, vraie capture de l'app, puis workflow de déploiement et activation de Pages avec son accord.
+
+### Suite : corrections de la revue (PR #92)
+
+- **Titre français cassé :** `T.fr.h` valait « Vite, setPlugz-la » (reste d'un rechercher-remplacer), non vu car les captures de l'étape d'installation n'avaient été relues qu'en anglais. Corrigé.
+- Téléchargement : délai maximal de 4 s sur l'API, message différent quand on se replie sur la page des versions, Cmd/Ctrl-clic laissé au navigateur. Alerte à 10 % affichée après la fermeture de la liste.
+- Textes alignés sur le guide : iPhone (Se fier, Wi-Fi dans le Finder), alertes à régler, tailles des widgets, relance après `xattr`, en-tête de la sortie d'`abtp`.
+- Vérifié avec Chromium : API muette, erreur 403, API simulée correcte, Ctrl-clic, largeur de 320 px.
+
+## 2026-12-27 — 1.15.0 publiée
+
+- **PR #91 fusionnée** (`main` @ `b74d2ba`), CI vert et accord de Côme. `gh pr merge` est resté figé sur le Mac alors que GitHub avait fusionné : le Mac était en veille sur batterie, réveillé 2 à 4 s toutes les 15 min (`pmset -g log`, « DarkWake »). Même cause pour les tests et la compilation, très lents. **À retenir :** vérifier l'état sur GitHub (`gh api …/pulls/<N>`) avant de relancer une fusion.
+- **DMG 1.15.0** (build 1150), même code que la 1.15.0-beta1, installé et validé par Côme (« On est tout bon pour la 1.15.0 ! »). App installée identique à celle du DMG (`CDHash` `4fc3ce4d…`).
+- **Publiée** : pre-release `v1.15.0` (tag sur `0c0fc5f`), SHA-256 du fichier téléchargé identique (`5ab8e780…`). Flux de mise à jour dans la PR de la branche `release/1.15.0`.
+
+**Prochaine étape :** CI puis fusion de la PR du flux ; ensuite identifiants stables (#56) pour la 1.16.
+
 ## 2026-12-27 — Registre d'identifiants (#56), étape 1 ; maquette du blocage
 
 **Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`, 1.15.0 installée. Branche `feat/device-registry`, locale : la PR attend que le CI ait traité les #93 et #92 (pénurie de machines macOS). Aucun rapport de crash.
@@ -1689,6 +1719,55 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - « Tout est bon visiblement ! ». Vérifié ensuite sur le Mac : la souris MX Anywhere 3 a sa fiche, une seule ligne par appareil dans `abtp --json`, aucun rapport de crash. L'épingle et l'alerte d'essai des AirPods ne sont plus dans les réglages : sans doute retirées par Côme (aucun code ne les retire tout seul), à lui confirmer.
 - **Pas vu dans le registre :** le clavier Air75 V3 et la DualSense, pas connectés au moment du contrôle.
 
+### Suite : PR ouverte (2026-12-28)
+
+- `main` @ `552f624` (#93 et #92 fusionnées) repris dans la branche par une fusion, pas un rebase : les branches suivantes sont bâties dessus. Conflits seulement dans DECISIONS et JOURNAL, les deux côtés gardés ; lignes du changelog remises sous *Unreleased*.
+- Côme confirme avoir retiré lui-même l'épingle et l'alerte des AirPods : pas de bug.
+- Rapport de crash du 2026-12-28 à 11:19 : copie de test d'un autre chantier (`io.github.msieurpafi.shot.AirBattery`, code de captures), pas l'app.
+- CI : GitHub manque de machines macOS, les vérifications se font sur le Mac de Côme (`mac-check`), à sa demande, pour un temps.
+
+### Suite : corrections après relecture de la #94 (2026-12-28)
+
+- **Nom figé en Bluetooth LE** (régression) : la ligne retrouvée par identifiant gardait l'ancien nom. Corrigé ; le modèle est aussi appliqué par identifiant.
+- **iPhone remplacé par un neuf de même nom :** plus de double ligne enregistrée, et reprise des réglages après 30 jours (D-034, précisions).
+- **Accessoires lus dans les journaux :** suivis par adresse, plus par nom. Le second de deux appareils de même nom disparaissait après 20 min.
+- Appareil Magic lu sans adresse : garde son identifiant permanent. `pairedAddresses` : nil si le rapport n'a aucune liste.
+- **Non testé sur appareil réel :** ces corrections, y compris le changement de nom d'un appareil lu seulement en Bluetooth LE.
+- **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») ne doit **pas** passer `successor` à `bound` : comme pour les masqués, un iPhone bloqué ferait disparaître celui de même nom dont on se sert.
+- **Seconde relecture :** la reprise des réglages est limitée aux appareils à UDID, et ne vaut plus pour les masqués.
+
+## 2026-12-28 — Site : vraies captures et déploiement automatique
+
+**Contexte :** PR #92 fusionnée (`main` @ `552f624`). Côme choisit la mise en ligne « avec une vraie capture ». Branche `feature/project-thread-5ct4l0`.
+
+**Fait :**
+- **Captures** prises sur le Mac de Côme, code de la 1.15.0 (`552f624`), mode démo : `site/assets/app-{fr,en}-{light,dark}.png`, 704 × 728 px. L'app installée (1.16.0-beta3, 1153) n'a pas été quittée : copie temporaire avec un identifiant à part, sans scan réel, ni Nearcast, ni widget, supprimée ensuite. Son icône n'apparaissait pas dans la barre des menus (Thaw probable, non vérifié) : la copie a ouvert la liste elle-même, sur un fond uni.
+- Nouveau bloc « Et en vrai, ça donne ça » dans les deux langues. Lien vers le site dans les README.
+- `.github/workflows/pages.yml` : publie `site/` quand il change sur `main` (machine Linux, sans build), actions épinglées par commit.
+
+**Échecs :** l'API GitHub Pages n'est pas accessible depuis le conteneur : Côme choisit la source « GitHub Actions » lui-même dans les réglages du dépôt, **avant** la fusion, sinon le premier déploiement échoue.
+**Testé :** Chromium en 1280, 720 et 390 px : images chargées, aucune erreur JavaScript, pas de défilement horizontal. Le workflow ne peut être essayé qu'après la fusion.
+**Crashs :** aucun rapport de l'app installée.
+**Prochaine étape :** `mac-check`, activation de Pages, fusion, contrôle du site en ligne, puis lien du dépôt vers le site.
+
+## 2026-12-27 — Canal bêta (H7)
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`. Branche `feat/beta-channel`, locale, indépendante du registre d'identifiants ; PR après les #93 et #92.
+**Fait :** D-035. Réglage, script du flux, contrôle du CI, guide EN/FR, `CONTRIBUTING.md`.
+**Testé :** build Debug non signé, `ci-checks.sh` (et son échec voulu avec une bêta hors du canal) ; flux généré avec une clé jetable et une app factice : la bêta reçoit `<sparkle:channel>beta</sparkle:channel>`, les versions existantes ne changent pas. Hauteur d'une ligne de réglage mesurée : 16 pt, contre 24 pt pour le message de quarantaine qu'elle remplace.
+**Non testé :** la page Général à l'écran ; une vraie mise à jour vers une bêta (il faut en publier une) ; `update-appcast.sh` de bout en bout.
+**À savoir :** la ligne du changelog est sous *Unreleased* : la remettre dans la 1.16 si la #93 a transformé cette section en 1.15.0.
+
+### Suite : PR ouverte (2026-12-28)
+
+- `main` @ `cbd7e71` (#94 fusionnée) repris par une fusion. Ligne du changelog remise sous *Unreleased*.
+- Ce code est dans les DMG 1.16.0-beta1 et beta2, validés par Côme dans l'ensemble ; il n'a rien dit de ce réglage en particulier. Une vraie mise à jour vers une bêta reste à essayer.
+
+### Suite : contrôle des versions bêta (2026-12-28)
+
+- Un simple tiret servait à reconnaître une bêta : « 1.16.0b1 » serait partie à tout le monde. Corrigé (D-035, précision), branche `fix/beta-version-names`.
+- **Testé :** le vrai flux passe ; refusés comme voulu : `1.16.0b1`, `1.16.0 beta 1`, bêta hors du canal, version finale dans le canal, version non signée. Étiquettes du dépôt relues avec le filtre du site. **Non testé :** le bouton du site dans un navigateur.
+
 ## 2026-12-27 — Page « Appareils » (blocage)
 
 **Contexte :** branche `feat/devices-page`, locale, au-dessus de `feat/device-registry`. PR à part, après celle des identifiants.
@@ -1697,3 +1776,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 **Testé :** 92 tests, `ci-checks.sh`, build Debug ; page rendue en image avec les vrais appareils de Côme, dans les deux modes (code de rendu temporaire, retiré), hauteur 418 pt pour une fenêtre de 440.
 **Non testé :** les clics, le menu de l'œil, le mode « Les bloquer » en usage réel.
 **À reprendre à la fusion avec `feat/help-and-welcome` :** `DeviceVisibility` et les textes de l'aide parlent encore de liste de blocage ; utiliser `AirBatteryModel.setBlocked` et `rules`.
+
+### Suite : PR préparée (2026-12-28)
+
+- Repris : #94 (corrections de la relecture), #96, et `fix/beta-version-names` (#97). Conflits dans les traductions, DECISIONS et JOURNAL : tout est gardé des deux côtés.
+- `bindRules` ne passe pas `successor` : un iPhone bloqué ne transmet pas son blocage à celui de même nom qui le remplace.
+- Côme a essayé la page et « Masquer / Bloquer » dans le DMG 1.16.0-beta2 (2026-12-27) : bloquer un appareil puis le réactiver fonctionne. Ce DMG date d'avant les corrections de la #94.
+- **Limite :** quand deux iPhone ont le même nom, la fiche « non identifiée » lue en Bluetooth (D-034) a sa propre ligne dans la page.
