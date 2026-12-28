@@ -39,6 +39,16 @@ final class DeviceEntryTests: XCTestCase {
         XCTAssertEqual(bind([DeviceRef(name: "Souris", stableID: "gone")], []), [DeviceRef(name: "Souris")])
     }
 
+    func testAReplacedDeviceGivesItsEntryToTheNewOne() {
+        let old = DeviceRef(name: "iPhone", stableID: "a"), new = DeviceRef(name: "iPhone", stableID: "b")
+        func bound(_ refs: [DeviceRef]) -> [DeviceRef] {
+            refs.bound(to: [], isKnown: { _ in true }, isOnlyOne: { _ in false }, successor: { $0 == "a" ? "b" : nil })
+        }
+        XCTAssertEqual(bound([old, DeviceRef(name: "Souris", stableID: "m")]), [new, DeviceRef(name: "Souris", stableID: "m")])
+        XCTAssertEqual(bound([old, new]), [new])
+        XCTAssertEqual(bound([old, old]), [new])
+    }
+
     func testCaseNameInAnotherLanguageIsNotARename() {
         let refs = [DeviceRef(name: "AirPods (Case)", stableID: "a")]
         XCTAssertEqual(bind(refs, [EntryTarget(name: "AirPods (boîtier)", id: "a")]), refs)

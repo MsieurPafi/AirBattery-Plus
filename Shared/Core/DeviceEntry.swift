@@ -62,8 +62,18 @@ extension Array where Element: DeviceEntry {
     /// - `isKnown`: whether an identifier is in the registry; it isn't after the registry was
     ///   lost, and the name is then all that's left.
     /// - `isOnlyOne`: whether no other known device has the same name.
-    func bound(to devices: [EntryTarget], isKnown: (String) -> Bool, isOnlyOne: (String) -> Bool) -> [Element] {
-        var result = self
+    /// - `successor`: the device that replaced this one, if any. It takes over its entry, which
+    ///   nothing in the app could remove any more, unless it already has its own.
+    func bound(to devices: [EntryTarget], isKnown: (String) -> Bool, isOnlyOne: (String) -> Bool,
+               successor: (String) -> String? = { _ in nil }) -> [Element] {
+        var result: [Element] = []
+        for var entry in self {
+            if let id = entry.stableID, let newID = successor(id) {
+                if (self + result).contains(where: { $0.stableID == newID }) { continue }
+                entry.stableID = newID
+            }
+            result.append(entry)
+        }
         for index in result.indices {
             if let id = result[index].stableID, !isKnown(id) { result[index].stableID = nil }
             if let id = result[index].stableID {

@@ -1725,3 +1725,12 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Côme confirme avoir retiré lui-même l'épingle et l'alerte des AirPods : pas de bug.
 - Rapport de crash du 2026-12-28 à 11:19 : copie de test d'un autre chantier (`io.github.msieurpafi.shot.AirBattery`, code de captures), pas l'app.
 - CI : GitHub manque de machines macOS, les vérifications se font sur le Mac de Côme (`mac-check`), à sa demande, pour un temps.
+
+### Suite : corrections après relecture de la #94 (2026-12-28)
+
+- **Nom figé en Bluetooth LE** (régression) : la ligne retrouvée par identifiant gardait l'ancien nom. Corrigé ; le modèle est aussi appliqué par identifiant.
+- **iPhone remplacé par un neuf de même nom :** plus de double ligne enregistrée, et reprise des réglages après 30 jours (D-034, précisions).
+- **Accessoires lus dans les journaux :** suivis par adresse, plus par nom. Le second de deux appareils de même nom disparaissait après 20 min.
+- Appareil Magic lu sans adresse : garde son identifiant permanent. `pairedAddresses` : nil si le rapport n'a aucune liste.
+- **Non testé sur appareil réel :** ces corrections, y compris le changement de nom d'un appareil lu seulement en Bluetooth LE.
+- **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») doit aussi passer `successor` à `bound`.

@@ -548,6 +548,8 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
                 }
                 bleDevicesLevel[deviceName] = data[0]
                 if var device = AirBatteryModel.getListed(id: identifier.uuidString, name: deviceName, type: isIOSConnection ? iosType(deviceName) : getType(deviceName)) {
+                    // Renamed. A name from another source (USB, logs) stays: Bluetooth's may be older.
+                    if device.deviceID == identifier.uuidString { device.deviceName = deviceName }
                     // Keep the UDID of an iPhone or iPad also read over USB or Wi-Fi: that source
                     // finds it by this ID, and would otherwise re-read it every 15 s.
                     if !isIOSConnection { device.deviceID = peripheral.identifier.uuidString }
@@ -584,7 +586,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
             // its icon. Kept when the device isn't listed yet: the battery level adds it.
             if isIOSConnection, let model = characteristic.value?.ascii(), let deviceName = peripheral.name {
                 iosModels[deviceName] = model
-                if var device = AirBatteryModel.getByName(deviceName), device.deviceModel != model {
+                if var device = AirBatteryModel.getKnown(id: identifier.uuidString, name: deviceName), device.deviceModel != model {
                     device.deviceType = iosType(deviceName)
                     device.deviceModel = model
                     AirBatteryModel.updateDevice(device)
@@ -744,7 +746,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
     func applyReportedModel(_ name: String, _ identifier: UUID) {
         guard bleDevicesVendor[name] == "Apple Inc.", let model = bleDevicesModel[name] else { return }
         if model.contains("Watch") { otherAppleDevices.insert(identifier) }
-        guard var device = AirBatteryModel.getByName(name), device.deviceModel != model else { return }
+        guard var device = AirBatteryModel.getKnown(id: identifier.uuidString, name: name), device.deviceModel != model else { return }
         device.deviceType = model.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "\\d", with: "", options: .regularExpression, range: nil)
         device.deviceModel = model
         device.lastUpdate = Date().timeIntervalSince1970
