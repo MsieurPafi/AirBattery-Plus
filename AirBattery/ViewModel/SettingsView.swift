@@ -740,8 +740,7 @@ struct DevicesView: View {
         // A blocked device isn't read: its level would only come at the next interval
         if rows.contains(where: { !$0.isBlocked && blocked.contains($0.id) }) { DeviceReading.refresh() }
         refreshPinnedBar()
-        AirBatteryModel.writeData(force: true)
-        WidgetCenter.shared.reloadAllTimelines()
+        Scheduler.shared.updateWidgetsNow()
     }
 
     private func refresh() {

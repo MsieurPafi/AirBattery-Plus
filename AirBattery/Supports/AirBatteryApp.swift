@@ -640,6 +640,14 @@ final class Scheduler {
     private var reloadPlanned = false
     private var lastSoonReload = Date.distantPast
 
+    /// After a choice of the user's, such as blocking a device. Always writes: a change to another
+    /// Mac's device isn't in this Mac's data. Reloads once: the next interval has nothing to add.
+    func updateWidgetsNow() {
+        AirBatteryModel.writeData(force: true)
+        _ = AirBatteryModel.takeWidgetReloadNeeded()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
     /// A device is back: its widgets don't wait for the next interval. Devices often come back
     /// together (launch, wake): one reload for all, and at most four a minute.
     func reloadWidgetsSoon() {

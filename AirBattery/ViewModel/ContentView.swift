@@ -647,6 +647,7 @@ struct popover: View {
             // The list may have changed while the menu was open
             if let row = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(row) }
             refreshPinnedBar()
+            Scheduler.shared.updateWidgetsNow()
         }
     }
 }
