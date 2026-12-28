@@ -2019,3 +2019,9 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **beta7 essayée par Côme** en français et en chinois : tout est bon.
 - **Corrigé**, branche `fix/chinese-details` : « min » traduit (分钟 / 分鐘) ; le lien « En savoir plus » ne se coupe plus au milieu en chinois (caractère invisible U+2060 entre les signes, dans `Interface.swift`). Vérifié en captures dans les deux écritures ; le français ne change pas.
 - **Piège :** les `.xcstrings` du dépôt s'écrivent avec `json.dumps(…, ensure_ascii=False, indent=2)`, séparateurs par défaut. Avec les séparateurs d'Xcode (`" : "`), tout le fichier change.
+
+### Suite : relecture de la PR #103 (2026-12-28)
+
+- **Correction de l'entrée précédente :** « le français ne change pas » était faux pour le commit `70c4568`. « En savoir plus » contient des espaces insécables (U+00A0), que `contains(" ")` ne reconnaît pas : le lien français recevait un U+2060 entre chaque lettre, invisible sur une capture. Trouvé à la relecture.
+- **Corrigé :** la règle est dans `Shared/Core/LinkText.swift` et reconnaît toute espace (`isWhitespace`). Un test (`LinkTextTests`) compare, caractère par caractère, le texte produit dans chaque langue du catalogue.
+- **Pas connu :** la façon dont VoiceOver lit les U+2060 dans le lien chinois.
