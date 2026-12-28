@@ -351,3 +351,11 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 - Quand l'ancien n'a pas été vu depuis 30 jours et qu'un seul appareil de même nom sert encore, celui-ci reprend l'UUID et les réglages (alertes, épingle ; pas le masquage, qui ferait disparaître un iPhone dont on se sert). Seulement pour les appareils connus par un UDID : deux accessoires de même nom peuvent servir tous les deux. S'il a déjà les siens, ceux de l'ancien sont supprimés. Les 30 jours sont comptés jusqu'à la dernière lecture avant le lancement : une app fermée un mois ne fait rien changer de main.
 - **Limites :** pendant ces 30 jours, les réglages de l'ancien ne se retirent pas dans l'interface, et ceux du nouveau ne valent pas quand il est lu seulement en Bluetooth. Deux vrais iPhone de même nom sont dans le même cas en Bluetooth. Un iPhone aussi lu en USB ou Wi-Fi garde le nom donné par cette source jusqu'à sa prochaine lecture. Par Nearcast, deux iPhone différents de même nom partagent épingle et masquage (comparaison par nom). `readConnectedPeripherals` compare encore par nom : un UUID ne dit pas lequel de deux accessoires de même nom est lu.
 **Validée par Côme :** oui (2026-12-25)
+
+## D-035 — Versions bêta : canal Sparkle dans le même flux   (2026-12-27, statut : acceptée ; complète D-026)
+**Contexte :** H7 du plan de la 2.0. Les versions d'essai passaient par un DMG donné à la main.
+**Options envisagées :** A. un canal Sparkle « beta » dans `appcast.xml` / B. un second flux.
+**Décision :** A. Réglages › Général › **Recevoir les versions bêta**, désactivé par défaut. Une version avec un suffixe (`1.16.0-beta1`) va dans le canal ; `update-appcast.sh` et `ci-checks.sh` vérifient que les bêta, et elles seules, y sont.
+**Pourquoi :** un seul fichier à publier et à signer ; les copies qui n'ont pas activé l'option ignorent ces versions, y compris les anciennes (canaux gérés depuis Sparkle 2).
+**Conséquences :** chaque bêta, puis la version finale, demande un numéro de build supérieur. Désactiver l'option ne fait pas revenir en arrière. Une bêta reste une publication : accord de Côme à chaque fois. L'option est cachée quand les mises à jour sont bloquées (quarantaine) : la page Général ne doit pas dépasser la fenêtre (COMPAT note 18).
+**Validée par Côme :** oui pour la fonction (2026-12-27) ; choix technique de Claude

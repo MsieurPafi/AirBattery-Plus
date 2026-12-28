@@ -4,6 +4,8 @@
 # The DMG must be the one attached to the GitHub release vX.Y.Z (same file, same name).
 # Its release notes are the "## X.Y.Z" section of CHANGELOG.md. The new item is signed
 # with the fork's EdDSA key, read from the login keychain (account below).
+# A version with a suffix (1.16.0-beta1) goes to the "beta" channel: only offered to those who
+# turned on "Receive beta versions". The final version needs a higher build number.
 # Then commit appcast.xml and get it onto main: the app reads the feed from there.
 set -euo pipefail
 
@@ -24,7 +26,9 @@ version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/
 build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info.plist")"
 hdiutil detach "$mnt" >/dev/null
 rmdir "$mnt"
-echo "DMG: version $version (build $build)"
+channel=()
+case "$version" in *-*) channel=(--channel beta) ;; esac
+echo "DMG: version $version (build $build)${channel[1]:+, beta channel}"
 
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
@@ -70,6 +74,7 @@ EOF
     --download-url-prefix "https://github.com/$REPO/releases/download/v$version/" \
     --full-release-notes-url "https://github.com/$REPO/blob/main/CHANGELOG.md" \
     --link "https://github.com/$REPO" \
+    ${channel[@]+"${channel[@]}"} \
     --embed-release-notes --maximum-versions 0 --maximum-deltas 0 \
     "$work"
 
@@ -77,5 +82,12 @@ grep -q "<sparkle:version>$build</sparkle:version>" "$work/appcast.xml" || { ech
 # generate_appcast silently leaves an item unsigned when the app has no SUPublicEDKey,
 # and the app would refuse that update.
 grep "releases/download/v$version/" "$work/appcast.xml" | grep -q "sparkle:edSignature=" || { echo "The new item is not signed: does the app in the DMG have SUPublicEDKey?" >&2; exit 1; }
+python3 -I - "$work/appcast.xml" <<'EOF' || exit 1
+import sys, xml.etree.ElementTree as ET
+ns = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
+for item in ET.parse(sys.argv[1]).getroot().findall("./channel/item"):
+    version, channel = item.findtext(ns + "shortVersionString"), item.findtext(ns + "channel")
+    if ("-" in version) != (channel == "beta"): sys.exit(f"{version} is in the wrong channel ({channel})")
+EOF
 cp "$work/appcast.xml" "$ROOT/appcast.xml"
 echo "appcast.xml updated with $version. Check it (git diff appcast.xml), then commit it and get it onto main."

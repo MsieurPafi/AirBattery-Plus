@@ -18,7 +18,7 @@ while IFS= read -r f; do python3 -I -c 'import json, sys; json.load(open(sys.arg
 
 check "appcast.xml is well formed, every update is signed"
 xmllint --noout appcast.xml || fail "appcast.xml is not well formed"
-python3 -I - appcast.xml <<'EOF' || fail "appcast.xml has an unsigned update"
+python3 -I - appcast.xml <<'EOF' || fail "appcast.xml has an unsigned update, or one in the wrong channel"
 import sys, xml.etree.ElementTree as ET
 ns = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
 items = ET.parse(sys.argv[1]).getroot().findall("./channel/item")
@@ -26,6 +26,8 @@ unsigned = [i.findtext(ns + "shortVersionString") for i in items
             if (e := i.find("enclosure")) is None or not e.get(ns + "edSignature")]
 print(f"{len(items)} update(s)")
 if unsigned: sys.exit(f"Unsigned: {', '.join(unsigned)}")
+wrong = [v for i in items if ("-" in (v := i.findtext(ns + "shortVersionString"))) != (i.findtext(ns + "channel") == "beta")]
+if wrong: sys.exit(f"Wrong channel (betas, and only them, go to beta): {', '.join(wrong)}")
 EOF
 
 check "Bundle ID prefix matches AppIdentifiers.prefix"

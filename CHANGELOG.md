@@ -4,6 +4,10 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ## Unreleased
 
+### New
+
+- **Beta versions, if you want them**: Settings › General › **Receive beta versions** (off by default).
+
 ### Changes
 
 - **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.

@@ -1749,3 +1749,16 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 **Testé :** Chromium en 1280, 720 et 390 px : images chargées, aucune erreur JavaScript, pas de défilement horizontal. Le workflow ne peut être essayé qu'après la fusion.
 **Crashs :** aucun rapport de l'app installée.
 **Prochaine étape :** `mac-check`, activation de Pages, fusion, contrôle du site en ligne, puis lien du dépôt vers le site.
+
+## 2026-12-27 — Canal bêta (H7)
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`. Branche `feat/beta-channel`, locale, indépendante du registre d'identifiants ; PR après les #93 et #92.
+**Fait :** D-035. Réglage, script du flux, contrôle du CI, guide EN/FR, `CONTRIBUTING.md`.
+**Testé :** build Debug non signé, `ci-checks.sh` (et son échec voulu avec une bêta hors du canal) ; flux généré avec une clé jetable et une app factice : la bêta reçoit `<sparkle:channel>beta</sparkle:channel>`, les versions existantes ne changent pas. Hauteur d'une ligne de réglage mesurée : 16 pt, contre 24 pt pour le message de quarantaine qu'elle remplace.
+**Non testé :** la page Général à l'écran ; une vraie mise à jour vers une bêta (il faut en publier une) ; `update-appcast.sh` de bout en bout.
+**À savoir :** la ligne du changelog est sous *Unreleased* : la remettre dans la 1.16 si la #93 a transformé cette section en 1.15.0.
+
+### Suite : PR ouverte (2026-12-28)
+
+- `main` @ `cbd7e71` (#94 fusionnée) repris par une fusion. Ligne du changelog remise sous *Unreleased*.
+- Ce code est dans les DMG 1.16.0-beta1 et beta2, validés par Côme dans l'ensemble ; il n'a rien dit de ce réglage en particulier. Une vraie mise à jour vers une bêta reste à essayer.

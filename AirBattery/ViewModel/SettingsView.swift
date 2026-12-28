@@ -111,7 +111,7 @@ struct GeneralView: View {
             }.padding(.top, -20)
             if updatesEnabled {
                 SGroupBox(label: "Update") {
-                    UpdaterSettingsView(updater: updaterController.updater)
+                    UpdaterSettingsView(updater: updaterController.updater, isBlocked: updateBlocker != nil)
                     if let blocker = updateBlocker { UpdateBlockerNotice(blocker: blocker) }
                 }
                 .onAppear { updateBlocker = UpdateBlocker.current }
