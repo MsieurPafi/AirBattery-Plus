@@ -27,7 +27,8 @@ build="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$app/Contents/Info
 hdiutil detach "$mnt" >/dev/null
 rmdir "$mnt"
 channel=()
-case "$version" in *-*) channel=(--channel beta) ;; esac
+if [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+-[0-9A-Za-z.]+$ ]]; then channel=(--channel beta)
+elif [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then echo "Version \"$version\": expected X.Y.Z, or X.Y.Z-suffix for a beta." >&2; exit 1; fi
 echo "DMG: version $version (build $build)${channel[1]:+, beta channel}"
 
 work="$(mktemp -d)"
@@ -82,12 +83,6 @@ grep -q "<sparkle:version>$build</sparkle:version>" "$work/appcast.xml" || { ech
 # generate_appcast silently leaves an item unsigned when the app has no SUPublicEDKey,
 # and the app would refuse that update.
 grep "releases/download/v$version/" "$work/appcast.xml" | grep -q "sparkle:edSignature=" || { echo "The new item is not signed: does the app in the DMG have SUPublicEDKey?" >&2; exit 1; }
-python3 -I - "$work/appcast.xml" <<'EOF' || exit 1
-import sys, xml.etree.ElementTree as ET
-ns = "{http://www.andymatuschak.org/xml-namespaces/sparkle}"
-for item in ET.parse(sys.argv[1]).getroot().findall("./channel/item"):
-    version, channel = item.findtext(ns + "shortVersionString"), item.findtext(ns + "channel")
-    if ("-" in version) != (channel == "beta"): sys.exit(f"{version} is in the wrong channel ({channel})")
-EOF
+python3 -I "$ROOT/scripts/check-appcast.py" "$work/appcast.xml"
 cp "$work/appcast.xml" "$ROOT/appcast.xml"
 echo "appcast.xml updated with $version. Check it (git diff appcast.xml), then commit it and get it onto main."
