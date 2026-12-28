@@ -163,7 +163,8 @@ struct HelpSnapshot {
         // A blocked device isn't read: Settings › Devices still knows what it is
         let choices = AirBatteryModel.deviceChoices().filter { $0.source != .nearcast }
         let blockedByChoice = choices.filter { $0.isBlocked && !$0.isNew && HelpSnapshot.kind(ofType: $0.type) == kind }
-        facts.blocked = unique(names.filter { DeviceVisibility.isBlocked($0) } + blockedByChoice.map(\.name))
+        let rules = AirBatteryModel.rules, targets = DeviceVisibility.targets
+        facts.blocked = unique(names.filter { !rules.blockedTargets(named: $0, among: targets).isEmpty } + blockedByChoice.map(\.name))
         // Hidden devices are only left out of this Mac's own list, not of the Nearcast ones
         let listed = (kind == .mac ? [] : hiddenNames) + (facts.allowlist ? [] : DeviceVisibility.blockedNames)
         let recognized = devices.map(\.deviceName) + system.filter { self.kind(of: $0) != nil }.map(\.name)
@@ -203,20 +204,17 @@ enum DeviceVisibility {
     static var hiddenNames: [String] { return AirBatteryModel.DeviceList.hidden.refs.map(\.name) }
     static var blockedNames: [String] { return AirBatteryModel.rules.rules.filter(\.isBlocked).map(\.name) }
 
-    static func isBlocked(_ name: String) -> Bool {
-        return !AirBatteryModel.rules.blockedTargets(named: name, among: AirBatteryModel.Devices.map(\.target)).isEmpty
+    /// The listed devices, and those with a choice in Settings › Devices, by their current name.
+    static var targets: [EntryTarget] {
+        return AirBatteryModel.Devices.map(\.target) + AirBatteryModel.deviceChoices().filter { !$0.isNew }.map(\.target)
     }
 
     /// Shows these devices again: neither hidden nor blocked.
     static func show(_ names: [String]) {
         let hidden = AirBatteryModel.DeviceList.hidden
         hidden.save(hidden.refs.filter { !names.containsDeviceName($0.name) })
-        let devices = AirBatteryModel.Devices.map(\.target)
-        var rules = AirBatteryModel.rules
-        for name in names {
-            for target in rules.blockedTargets(named: name, among: devices) { rules.set(target, blocked: false) }
-        }
-        AirBatteryModel.save(rules)
+        let rules = AirBatteryModel.rules, targets = self.targets
+        for target in names.flatMap({ rules.blockedTargets(named: $0, among: targets) }) { AirBatteryModel.setBlocked(target, false) }
         for var device in AirBatteryModel.Devices where device.isHidden && names.containsDeviceName(device.deviceName) {
             device.isHidden = false
             AirBatteryModel.updateDevice(device)

@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import Combine
 import ServiceManagement
 import WidgetKit
 
@@ -674,7 +675,7 @@ struct DevicesView: View {
             }
             Spacer()
             Toggle(row.name, isOn: Binding(get: { !row.isBlocked }, set: { shown in
-                change { $0.set(row.target, blocked: !shown) }
+                change { $0.set(row.target, blocked: !shown, known: rows.map { $0.target }) }
             }))
             .labelsHidden()
             .toggleStyle(.switch)

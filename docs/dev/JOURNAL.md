@@ -1784,6 +1784,13 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Côme a essayé la page et « Masquer / Bloquer » dans le DMG 1.16.0-beta2 (2026-12-27) : bloquer un appareil puis le réactiver fonctionne. Ce DMG date d'avant les corrections de la #94.
 - **Limite :** quand deux iPhone ont le même nom, la fiche « non identifiée » lue en Bluetooth (D-034) a sa propre ligne dans la page.
 
+### Suite : corrections après relecture de la #98 (2026-12-28)
+
+- **Deux appareils de même nom, une ancienne règle par nom :** changer l'un changeait aussi l'autre. `DeviceRules.set` reçoit les appareils connus, et l'autre garde son choix par une règle à lui.
+- Appareil Bluetooth LE renommé pendant qu'il est bloqué : une seule ligne, avec le nouveau nom, et l'interrupteur agit bien sur lui.
+- Menu de l'œil : la ligne cachée est retrouvée par appareil, plus par position. `import Combine` manquant (deux avertissements).
+- **Non testé dans l'app.**
+
 ## 2026-12-27 — Lot « aide et accueil » de la 2.0 codé en local
 
 **Contexte :** macOS 27.2.1 (26B131), Xcode 27.3, départ `b74d2ba`, branche locale `feat/help-and-welcome` dans le worktree `worktrees/help-welcome` (pas poussée : #93 et #92 d'abord).
@@ -1796,9 +1803,9 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 ### Suite : page « Appareils » reprise dans la branche (2026-12-28)
 
-- Fusion de `feat/devices-page` (`f8dee96`, PR #98, avec #92 à #97). Conflits : `AirBatteryApp.swift` (`pairedAddresses` réglé avant `FirstLaunch.whenReady`), CHANGELOG, DECISIONS, JOURNAL. Tout est gardé des deux côtés.
+- Fusion de `feat/devices-page` (`f8dee96`, puis `fcb55bb`, PR #98, avec #92 à #97). Conflits : `AirBatteryApp.swift` (`pairedAddresses` réglé avant `FirstLaunch.whenReady`), CHANGELOG, DECISIONS, JOURNAL. Tout est gardé des deux côtés.
 - `DeviceVisibility` suit les règles et les identifiants. Textes de `c5da539` (`feat/unified-ui`) repris tels quels ; le code va plus loin : un appareil bloqué n'est plus lu, donc son type vient de `deviceChoices()`, et deux appareils de même nom sont distingués (`DeviceRules.blockedTargets`, testé). **Au rebase de `feat/unified-ui`, garder cette version de `HelpFacts.swift`.**
 - Rapport de bogue : masque aussi les noms du registre (anciens noms compris) et les appareils bloqués vus à proximité ; la ligne des réglages dit « blocked » et « new devices blocked ».
 - Rapport de crash `AirBattery Plus-2026-12-28-111950.ips` (1.14.4, lancée depuis `/private/tmp`) : exception dans `Harness.swift`, un code de rendu temporaire absent du dépôt, pas dans l'app.
-- **Testé :** TESTCOUNT, `ci-checks.sh`, builds Debug (signé) et Release (non signé). **Pas testé :** l'app n'a pas été lancée depuis la fusion, pour ne pas gêner l'essai de la beta4 ; le bouton « Afficher » sur un appareil bloqué est à cliquer.
+- **Testé :** 118 tests unitaires, `ci-checks.sh`, builds Debug (signé) et Release (non signé). **Pas testé :** l'app n'a pas été lancée depuis la fusion, pour ne pas gêner l'essai de la beta4 ; le bouton « Afficher » sur un appareil bloqué est à cliquer.
 - **Prochaine étape :** PR une fois la #98 fusionnée.
