@@ -1979,3 +1979,9 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par le vrai code du menu et de l'aide : manette locale, iPad d'un autre Mac et cet autre Mac bloqués, puis réaffichés ; Watch masquée ; noms bloqués à la main. Données justes aussitôt, un rechargement demandé à chaque action (compté à la place de l'appel à WidgetKit).
 - **Non testé :** vrais widgets (macOS choisit le moment où il les redessine), vrai Nearcast, clic dans la page « Appareils » (même fonction que le menu).
 - **Pas changé :** réafficher un appareil masqué, en bas du menu, attend encore la prochaine écriture (autre bouton).
+
+### Suite : réafficher un appareil masqué, et beta6 (2026-12-28)
+
+- **Réafficher un appareil masqué** (icône en bas du menu) passe aussi par `updateWidgetsNow()`. C'était le dernier bouton de ce genre : il n'y a pas de « tout réafficher », et « Afficher » dans l'aide est déjà corrigé.
+- **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par de vrais clics sur les icônes : niveau de retour aussitôt dans les données, un seul rechargement demandé par clic ; de même pour masquer, bloquer et débloquer.
+- **Essai sur de vrais widgets :** à faire par Côme avec la beta6. L'ordre corrigé (Mac au-dessus de ses accessoires) ne se voit qu'avec un accessoire Magic connecté : seul `MagicBattery` donne le Mac comme parent.
