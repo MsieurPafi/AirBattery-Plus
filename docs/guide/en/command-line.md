@@ -20,4 +20,6 @@ abtp --nearcast   # include the devices of your other Macs (Nearcast)
 abtp --help
 ```
 
+In the JSON output, `id` identifies the device for good: use it rather than the name, which can change. Your Mac's own battery has none. Each Mac gives its own `id`: with `--nearcast`, the same device has a different one on another Mac.
+
 In the table, the status column shows `+` while a device is charging or plugged in, `=` when charging is paused, and `-` on battery.

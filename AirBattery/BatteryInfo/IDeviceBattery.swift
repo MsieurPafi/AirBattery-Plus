@@ -120,7 +120,7 @@ class IDeviceBattery {
                         if let level = json["level"] as? Int, let model = json["model"] as? String, let vendor = json["vendor"] as? String {
                             let status = (json["status"] as? Int) ?? 0
                             Log.idevice.debug("Pencil of \(d.deviceName): \(result)")
-                            AirBatteryModel.updateDevice(Device(deviceID: "Pencil_"+d.deviceID, deviceType: vendor == "Apple" ? "ApplePencil" : "Pencil", deviceName: vendor == "Apple" ? "Apple Pencil" : "Pencil", deviceModel: model, batteryLevel: level, isCharging: status, parentName: d.deviceName, lastUpdate: Date().timeIntervalSince1970))
+                            AirBatteryModel.updateDevice(Device(deviceID: "Pencil_"+d.deviceID, deviceType: vendor == "Apple" ? "ApplePencil" : "Pencil", deviceName: vendor == "Apple" ? "Apple Pencil" : "Pencil", deviceModel: model, batteryLevel: level, isCharging: status, parentName: d.deviceName, lastUpdate: Date().timeIntervalSince1970, parentID: d.deviceID))
                         }
                     }
                 }
@@ -186,7 +186,7 @@ class IDeviceBattery {
                                let watchName = w.filter({ $0.contains("DeviceName") }).first?.components(separatedBy: ": ").last,
                                let watchModel = w.filter({ $0.contains("ProductType") }).first?.components(separatedBy: ": ").last,
                                let watchBattery = IDeviceBattery.parseBattery(w) {
-                                AirBatteryModel.updateDevice(Device(deviceID: watchID, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: watchBattery.level, isCharging: watchBattery.state, parentName: deviceName, lastUpdate: lastUpdate))
+                                AirBatteryModel.updateDevice(Device(deviceID: watchID, deviceType: "Watch", deviceName: watchName, deviceModel: watchModel, batteryLevel: watchBattery.level, isCharging: watchBattery.state, parentName: deviceName, lastUpdate: lastUpdate, parentID: id))
                                 Log.idevice.notice("Read Watch \(watchName) through \(deviceName) over \(via, privacy: .public): \(watchBattery.level, privacy: .public)%\(IDeviceBattery.describe(watchBattery.state), privacy: .public)")
                             } else {
                                 Log.idevice.error("Could not parse Watch battery info for \(deviceName)")

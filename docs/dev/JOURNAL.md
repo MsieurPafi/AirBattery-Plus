@@ -1656,6 +1656,86 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Prochaine étape :** CI puis fusion de la PR du flux ; ensuite identifiants stables (#56) pour la 1.16.
 
+## 2026-12-27 — Registre d'identifiants (#56), étape 1 ; maquette du blocage
+
+**Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`, 1.15.0 installée. Branche `feat/device-registry`, locale : la PR attend que le CI ait traité les #93 et #92 (pénurie de machines macOS). Aucun rapport de crash.
+
+**Fait :**
+- `Shared/Core/DeviceRegistry.swift` (D-034) : règles de rattachement, parties des AirPods, fichier JSON (écrit si quelque chose a changé, sinon au plus une fois par heure ; fichier abîmé mis de côté ; fichier d'une version plus récente jamais écrasé). **L'app ne s'en sert pas encore.**
+- Ajouts par rapport au plan : au plus 8 UUID CoreBluetooth par fiche ; en cas de doute sur un UUID, une seule fiche « non identifiée » par nom et type, pour ne pas en créer une à chaque changement ; un Apple Pencil est distingué par son iPad.
+- Maquette du blocage (rien n'est codé) : https://claude.ai/artifact/Q4g8kPXVC8ZGVgYJT4wmvQ. Proposé à Côme : un interrupteur par appareil, un choix « nouveaux appareils : afficher ou bloquer » à la place du mode liste d'autorisation, Masquer et Bloquer distincts.
+
+**Testé :** 66 tests (`swift test`), dont 19 nouveaux ; `ci-checks.sh` ; build Debug non signé. **Testé sur appareil réel :** non, rien n'est branché.
+**Prochaine étape :** étape 2, brancher les sources ; avis de Côme sur la maquette.
+
+### Suite : étape 2, sources branchées sur le registre
+
+- **Avis de Côme sur la maquette :** fonctions validées. Le style lui plaît, comme option de personnalisation : la page « Appareils » gardera l'apparence actuelle, le nouveau style relève de l'onglet Apparence (2.x).
+- `Device` gagne `stableID` et `parentID`, optionnels (données d'une version plus ancienne lisibles). `updateDevice` cherche la ligne par identifiant permanent ; la Watch, le Pencil et les écouteurs pointent vers leur parent par identifiant.
+- **Changements visibles attendus :** deux appareils de même nom avec des adresses différentes ont chacun leur ligne ; la Watch suit le bon iPhone même si deux ont le même nom ; une lecture Bluetooth d'un « iPhone » ambigu est ignorée, au lieu de modifier le premier de la liste.
+- Correction de l'étape 1 : un « ap_case » sans suffixe (AirPods Max, Beats) est l'appareil entier, pas un boîtier ; sinon il serait apparu deux fois à côté de la ligne « Headphones » des journaux.
+- `system_profiler` (dernier rapport en mémoire) sert à savoir si une ancienne adresse est encore connue ; aucun lancement en plus.
+
+**Testé :** 74 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée ; à vérifier sur appareils réels avec un DMG de test.
+**Prochaine étape :** étape 3, réglages (alertes, épingles, masqués) par identifiant, avec reprise des anciens.
+
+### Suite : étape 3, alertes, épingles et masqués par identifiant
+
+- `Shared/Core/DeviceEntry.swift` : une entrée a un nom et un identifiant permanent ; reprise des anciens réglages sans action de l'utilisateur, seulement s'il n'y a pas de doute ; un registre perdu ramène à la comparaison par nom.
+- Les anciennes clés gardent les noms : revenir à la 1.15 ne perd rien.
+- Barre des menus : les éléments épinglés sont suivis par identifiant (ils l'étaient par leur bulle d'aide, donc par nom). **Limite :** la position de l'icône est enregistrée par macOS sous le nom de l'appareil, un appareil renommé peut donc changer de place au lancement suivant.
+- « Reporter de 30 min » vaut pour l'appareil, plus pour son nom.
+
+**Testé :** 82 tests, `ci-checks.sh`, build Debug non signé. **Non testé :** l'app n'a pas été lancée.
+**Prochaine étape :** étape 4 (widget, Nearcast, `abtp`) ; canal bêta dans une branche à part (H7, accord de Côme le 2026-12-27 pour la 1.16).
+
+### Suite : étape 4, widget, Nearcast, `abtp`
+
+- Widget à un seul appareil et AppleScript : le nom saisi reste valable après un changement de nom. Le réglage du widget reste un texte libre, pour ne pas perdre ceux déjà configurés.
+- Nearcast : deux iPhone de même nom sur deux Mac ne se masquent plus l'un l'autre ; le même appareil renommé d'un côté n'apparaît plus deux fois (même identifiant de source).
+- `abtp --json` : champ `id`, absent pour la batterie du Mac.
+- **Correction (2026-12-27) de « la page "Appareils" gardera l'apparence actuelle »** (suite « étape 2 ») : Côme a choisi « Menu actuel, fenêtres unifiées », la page prendra le style commun avec les autres pages de réglages.
+
+**Testé :** 85 tests, `ci-checks.sh`, build Debug non signé, `abtp --help`. **Non testé :** l'app n'a pas été lancée.
+**Prochaine étape :** DMG de test avec `feat/beta-channel` et `feat/help-and-welcome`.
+
+### Suite : DMG d'essai 1.16.0-beta1
+
+- Branche locale jetable `test/1.16.0-beta1` (`e467a6d`) : `feat/device-registry` + `feat/beta-channel` + `release/1.15.0` + `feat/help-and-welcome`. Ni poussée, ni à publier. `build/AirBattery-Plus-1.16.0-beta1.dmg` (build 1151), SHA-256 `7a30ff0d14bfd59d3157c02a5e3ff063a69a64889add5dc126a9a219afc8c5b9`, `CDHash` `b75a0a44…`.
+- **À reprendre dans les vraies fusions** (fait seulement sur la branche d'essai) : `DeviceVisibility` (`HelpFacts.swift`) passe par `DeviceList.hidden`, sinon « Afficher » laisse l'identifiant dans `blackListIDs` ; `pairedAddresses` est réglé avant `FirstLaunch.whenReady` ; les lignes du changelog tombent sous 1.15.0 à la fusion automatique, à remettre sous *Unreleased*.
+- **Échec :** premier DMG de 17 Ko, vide : sous zsh, `rm -rf dossier/*` sur un dossier vide échoue (« no matches found ») et a interrompu la chaîne `&&` avant la copie. `hdiutil verify` le déclarait pourtant valide : toujours monter le DMG et contrôler l'app.
+
+**Testé :** 99 tests, `ci-checks.sh`, signature de l'app dans le DMG. Même code lancé 100 s à côté de la 1.15.0 installée : pas de crash, réglages intacts. **Aucun appareil Bluetooth ni iPhone n'était connecté** : le registre n'a donc encore reçu aucun appareil réel.
+**Prochaine étape :** test du DMG par Côme.
+
+### Suite : premier test réel du DMG 1.16.0-beta1 (Côme, 2026-12-27)
+
+- **AirPods Pro renommés par Côme :** nouveau nom « quasi instantané », épingle et alerte conservées. Vérifié dans les fichiers : même identifiant permanent, ancien nom gardé dans `formerNames`, `pinnedListIDs` et `alertList` à jour avec le nouveau nom.
+- Registre : 3 fiches (iPhone, Apple Watch, AirPods), sans doublon ; l'iPhone réunit son UDID et son UUID CoreBluetooth dans la même fiche. Aucun rapport de crash.
+- **Pas encore vu :** souris MX Anywhere 3 et clavier Air75 V3 (leurs alertes n'ont pas encore d'identifiant, normal tant qu'ils ne sont pas connectés), manette, page Général, aide.
+
+### Suite : DMG 1.16.0-beta1 validé par Côme (2026-12-27)
+
+- « Tout est bon visiblement ! ». Vérifié ensuite sur le Mac : la souris MX Anywhere 3 a sa fiche, une seule ligne par appareil dans `abtp --json`, aucun rapport de crash. L'épingle et l'alerte d'essai des AirPods ne sont plus dans les réglages : sans doute retirées par Côme (aucun code ne les retire tout seul), à lui confirmer.
+- **Pas vu dans le registre :** le clavier Air75 V3 et la DualSense, pas connectés au moment du contrôle.
+
+### Suite : PR ouverte (2026-12-28)
+
+- `main` @ `552f624` (#93 et #92 fusionnées) repris dans la branche par une fusion, pas un rebase : les branches suivantes sont bâties dessus. Conflits seulement dans DECISIONS et JOURNAL, les deux côtés gardés ; lignes du changelog remises sous *Unreleased*.
+- Côme confirme avoir retiré lui-même l'épingle et l'alerte des AirPods : pas de bug.
+- Rapport de crash du 2026-12-28 à 11:19 : copie de test d'un autre chantier (`io.github.msieurpafi.shot.AirBattery`, code de captures), pas l'app.
+- CI : GitHub manque de machines macOS, les vérifications se font sur le Mac de Côme (`mac-check`), à sa demande, pour un temps.
+
+### Suite : corrections après relecture de la #94 (2026-12-28)
+
+- **Nom figé en Bluetooth LE** (régression) : la ligne retrouvée par identifiant gardait l'ancien nom. Corrigé ; le modèle est aussi appliqué par identifiant.
+- **iPhone remplacé par un neuf de même nom :** plus de double ligne enregistrée, et reprise des réglages après 30 jours (D-034, précisions).
+- **Accessoires lus dans les journaux :** suivis par adresse, plus par nom. Le second de deux appareils de même nom disparaissait après 20 min.
+- Appareil Magic lu sans adresse : garde son identifiant permanent. `pairedAddresses` : nil si le rapport n'a aucune liste.
+- **Non testé sur appareil réel :** ces corrections, y compris le changement de nom d'un appareil lu seulement en Bluetooth LE.
+- **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») ne doit **pas** passer `successor` à `bound` : comme pour les masqués, un iPhone bloqué ferait disparaître celui de même nom dont on se sert.
+- **Seconde relecture :** la reprise des réglages est limitée aux appareils à UDID, et ne vaut plus pour les masqués.
+
 ## 2026-12-28 — Site : vraies captures et déploiement automatique
 
 **Contexte :** PR #92 fusionnée (`main` @ `552f624`). Côme choisit la mise en ligne « avec une vraie capture ». Branche `feature/project-thread-5ct4l0`.
