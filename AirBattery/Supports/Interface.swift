@@ -271,7 +271,7 @@ struct Row<Control: View, Below: View>: View {
     private func detailText(_ detail: String) -> some View {
         var text = AttributedString(detail)
         if let more = more {
-            var link = AttributedString("Learn more".local)
+            var link = AttributedString(LinkText.unbroken("Learn more".local))
             link.link = more
             text += " " + link
         }

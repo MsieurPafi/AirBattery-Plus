@@ -2004,3 +2004,24 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 **Non testé :** l'app affichée en chinois (textes coupés éventuels) ; aucun lecteur chinois n'a relu. Les captures de l'app sur la page chinoise sont celles de la page anglaise (« Case »).
 **Échecs :** Chrome sans interface écrit l'image puis ne se ferme pas : l'arrêter dès que le fichier existe.
 **Prochaine étape :** accord de Côme pour pousser et ouvrir la PR de l'app ; celle du site à fusionner quand la 1.16 est publiée.
+
+### Suite : fusion, écrans en chinois et beta7 (2026-12-28)
+
+- **PR #102 fusionnée** (`main` @ `5f4bcc7`) avec l'accord de Côme, `mac-check` publié sur `b8d812b`. Le site chinois reste sur `feat/chinese-website`, local.
+- **DMG d'essai `build/AirBattery-Plus-1.16.0-beta7.dmg` (1157)**, SHA-256 `c618a40bbbff1e3dc59bae07a66c5427499ffab974da15de499ad490452203b9`, branche locale jetable `test/1.16.0-beta7` (numéros de version seulement). Contrôlé : signature, exigence de signature de l'app installée, flux et clé du fork, deux architectures, deux écritures chinoises. Pas publié, pas encore testé par Côme.
+- **Écrans regardés en chinois**, simplifié et traditionnel, dans une copie jetable (autre identifiant, faux appareils, fenêtres hors écran) : 7 pages des Réglages en entier, groupe Nearcast (rejoindre, code, quitter), accueil, nouveautés, aide et 15 diagnostics, rapport, alerte, nom et icône, menu, iPhone autorisés. **Aucun texte coupé.**
+- **À corriger (proposé) :** « min » de « Actualiser toutes les » est écrit en dur (`SettingsView.swift:188`), à traduire en 分钟 / 分鐘 ; le lien « En savoir plus » peut se couper au milieu (进 / 一步了解), défaut d'aspect seulement.
+- **Non regardé :** widgets, menus déroulants ouverts, bulles d'aide, notifications.
+- **Piège :** les Réglages ont une hauteur fixe ; pour capturer une page entière, l'augmenter dans la copie. Un code Nearcast inventé est refusé : utiliser `Nearcast.newGroupCode()`.
+
+### Suite : beta7 validée, « min » et lien en chinois (2026-12-28)
+
+- **beta7 essayée par Côme** en français et en chinois : tout est bon.
+- **Corrigé**, branche `fix/chinese-details` : « min » traduit (分钟 / 分鐘) ; le lien « En savoir plus » ne se coupe plus au milieu en chinois (caractère invisible U+2060 entre les signes, dans `Interface.swift`). Vérifié en captures dans les deux écritures ; le français ne change pas.
+- **Piège :** les `.xcstrings` du dépôt s'écrivent avec `json.dumps(…, ensure_ascii=False, indent=2)`, séparateurs par défaut. Avec les séparateurs d'Xcode (`" : "`), tout le fichier change.
+
+### Suite : relecture de la PR #103 (2026-12-28)
+
+- **Correction de l'entrée précédente :** « le français ne change pas » était faux pour le commit `70c4568`. « En savoir plus » contient des espaces insécables (U+00A0), que `contains(" ")` ne reconnaît pas : le lien français recevait un U+2060 entre chaque lettre, invisible sur une capture. Trouvé à la relecture.
+- **Corrigé :** la règle est dans `Shared/Core/LinkText.swift` et reconnaît toute espace (`isWhitespace`). Un test (`LinkTextTests`) compare, caractère par caractère, le texte produit dans chaque langue du catalogue.
+- **Pas connu :** la façon dont VoiceOver lit les U+2060 dans le lien chinois.
