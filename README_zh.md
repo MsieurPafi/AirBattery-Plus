@@ -6,6 +6,10 @@
 </p>
 
 > [!NOTE]
+> **AirBattery Plus 的界面已提供完整的简体中文和繁体中文翻译。** 本项目的维护者不懂中文，如果您发现翻译有误或不自然，欢迎[提交 issue](https://github.com/MsieurPafi/AirBattery-Plus/issues) 告诉我们，中文或英文均可。
+>
+> 本页介绍的是 lihaoyun6 开发的原版 AirBattery，部分内容可能不适用于 AirBattery Plus。
+>
 > This page describes the original [AirBattery](https://github.com/lihaoyun6/AirBattery) by lihaoyun6 and may be out of date for AirBattery Plus. The [English README](./README.md) covers this fork. Pull requests updating this page are welcome.
 
 ## 运行截图

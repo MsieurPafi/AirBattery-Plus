@@ -465,3 +465,13 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 - En modes « Dock » et « Les deux », un clic sur l'icône ramène d'abord les Réglages réduits ; sinon il ouvre la liste des batteries, comme avant.
 - Le bouton vert reste grisé (taille fixe). Les autres fenêtres ne se réduisent pas.
 **Validée par Côme :** oui (2026-12-28)
+
+## D-046 — Chinois tenu à jour, dans l'app et sur le site   (2026-12-28, statut : acceptée ; remplace « Chinois figé » de D-017 et D-021 pour l'app)
+**Contexte :** l'interface unifiée (D-038) a remplacé des textes que l'app d'origine traduisait en chinois, et ceux ajoutés depuis n'avaient que l'anglais et le français. Côme ne lit pas le chinois.
+**Décision :**
+- Chinois simplifié et traditionnel complets dans les trois catalogues (app, aide, demandes de macOS) et les crédits, traduits par Claude.
+- Vocabulaire de macOS, relevé dans ses propres fichiers de langue (réglage du Finder pour le Wi-Fi, « Ouvrir quand même », réseau local, trackpad…). Les traductions humaines de l'app d'origine et de callieskye sont gardées, sauf erreur ou nom d'option qui a changé.
+- Relecture complète dans une passe séparée de la traduction, puis appel aux corrections : fenêtre « À propos » en chinois, `README_zh.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, page du site.
+- Site : une page en chinois simplifié (`site/zh/`), sur une branche à part, à fusionner quand la 1.16 est publiée : le site se publie seul, et ne doit pas annoncer une version qui n'existe pas encore.
+**Conséquences :** chaque nouveau texte de l'app doit avoir ses deux versions chinoises, comme le français. Le guide et les README restent en anglais et en français ; `README_zh.md` décrit toujours l'app d'origine. Aucun lecteur chinois n'a encore validé ces textes.
+**Validée par Côme :** oui pour le chinois dans la 1.16 et le site (2026-12-28) ; date de mise en ligne du site à confirmer

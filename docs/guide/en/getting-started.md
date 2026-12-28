@@ -48,4 +48,4 @@ Most devices show up on their own. An iPhone, iPad or Apple Watch needs one extr
 
 ## Language
 
-AirBattery Plus is in English and French (and in Chinese, with an older translation). It follows the languages set in **System Settings › General › Language & Region**, and falls back to English. To use another language for this app only, add it under **Applications** in the same pane.
+AirBattery Plus is in English, French and Chinese (simplified and traditional). It follows the languages set in **System Settings › General › Language & Region**, and falls back to English. To use another language for this app only, add it under **Applications** in the same pane.

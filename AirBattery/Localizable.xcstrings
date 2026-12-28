@@ -143,6 +143,18 @@
             "state": "translated",
             "value": "Sur secteur"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用电源适配器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用電源轉接器"
+          }
         }
       }
     },
@@ -175,6 +187,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入"
           }
         }
       }
@@ -292,7 +316,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "AirBattery Plus 只會連線在此處授權的裝置。請僅配對您自己的 iPhone 或 iPad；裝置上可能會顯示一次系統配對請求。"
+            "value": "AirBattery Plus 只會連接在此處授權的裝置。請僅配對您自己的 iPhone 或 iPad；裝置上可能會顯示一次系統配對要求。"
           }
         }
       }
@@ -488,6 +512,18 @@
             "state": "translated",
             "value": "Batterie : la plus élevée d’abord"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量：从高到低"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量：由高到低"
+          }
         }
       }
     },
@@ -497,6 +533,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batterie : la plus faible d’abord"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量：从低到高"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量：由低到高"
           }
         }
       }
@@ -577,6 +625,18 @@
             "state": "translated",
             "value": "Batterie interne"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内置电池"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "內建電池"
+          }
         }
       }
     },
@@ -592,7 +652,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "内建电池样式"
+            "value": "内置电池样式"
           }
         },
         "zh-Hant": {
@@ -609,6 +669,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par nom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依名稱"
           }
         }
       }
@@ -665,6 +737,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "En charge"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在充电"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在充電"
           }
         }
       }
@@ -814,6 +898,18 @@
             "state": "translated",
             "value": "Créer un élément"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建项目"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立項目"
+          }
         }
       }
     },
@@ -847,6 +943,18 @@
             "state": "translated",
             "value": "Dossier des données"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "数据文件夹"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "資料檔案夾"
+          }
         }
       }
     },
@@ -857,6 +965,18 @@
             "state": "translated",
             "value": "Débogage"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除錯"
+          }
         }
       }
     },
@@ -866,6 +986,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mode débogage"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "调试模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "除錯模式"
           }
         }
       }
@@ -923,6 +1055,18 @@
             "state": "translated",
             "value": "Identifiant de l’appareil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备 ID"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置 ID"
+          }
         }
       }
     },
@@ -956,6 +1100,18 @@
             "state": "translated",
             "value": "Modèle de l’appareil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备型号"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置型號"
+          }
         }
       }
     },
@@ -966,6 +1122,18 @@
             "state": "translated",
             "value": "Nom de l’appareil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置名稱"
+          }
         }
       }
     },
@@ -975,6 +1143,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Type d’appareil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备类型"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置類型"
           }
         }
       }
@@ -1244,13 +1424,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一般设置"
+            "value": "通用"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "一般設定"
+            "value": "一般"
           }
         }
       }
@@ -1377,6 +1557,18 @@
             "state": "translated",
             "value": "Masquer le menu de débogage"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏调试菜单"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏除錯選單"
+          }
         }
       }
     },
@@ -1502,6 +1694,18 @@
             "state": "translated",
             "value": "Niveau"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量"
+          }
         }
       }
     },
@@ -1580,6 +1784,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Économie d’énergie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低电量模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低耗電模式"
           }
         }
       }
@@ -1661,6 +1877,18 @@
             "state": "translated",
             "value": "Proximité"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近裝置"
+          }
         }
       }
     },
@@ -1695,6 +1923,18 @@
             "state": "translated",
             "value": "Nearcast"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast"
+          }
         }
       }
     },
@@ -1705,6 +1945,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearcast utilise désormais un nouveau protocole, plus sûr. Créez un nouveau groupe dans Réglages › Nearcast, puis rejoignez-le depuis vos autres Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 现已采用更安全的新协议。请在“设置 › Nearcast”中创建新群组，然后在您的其他 Mac 上加入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 現已採用更安全的新協定。請在「設定 › Nearcast」中建立新群組，然後在您的其他 Mac 上加入。"
           }
         }
       }
@@ -1855,6 +2107,18 @@
             "state": "translated",
             "value": "Notifications désactivées"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知已關閉"
+          }
         }
       }
     },
@@ -1865,6 +2129,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les notifications sont désactivées pour AirBattery Plus : cette alerte ne s’affichera pas. Vous pouvez les activer dans Réglages Système › Notifications."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus 的通知已关闭，因此不会显示此提醒。您可以在“系统设置 › 通知”中开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus 的通知已關閉，因此不會顯示此提醒。您可以在「系統設定 › 通知」中開啟。"
           }
         }
       }
@@ -1899,6 +2175,18 @@
             "state": "translated",
             "value": "Ouvrir"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開"
+          }
         }
       }
     },
@@ -1909,6 +2197,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir les réglages"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開設定"
           }
         }
       }
@@ -1966,6 +2266,18 @@
             "state": "translated",
             "value": "Nom du parent"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上级设备名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上層裝置名稱"
+          }
         }
       }
     },
@@ -1975,6 +2287,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "En pause"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停充电"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暫停充電"
           }
         }
       }
@@ -2106,13 +2430,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重载"
+            "value": "重新载入"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "過載"
+            "value": "重新載入"
           }
         }
       }
@@ -2146,6 +2470,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batterie distante"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "远程设备电池"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遠端裝置電池"
           }
         }
       }
@@ -2214,7 +2550,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "右鍵單擊以配置此小工具"
+            "value": "按右鍵以設定此小工具"
           }
         }
       }
@@ -2231,13 +2567,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "与 Nearbility 同步"
+            "value": "与“附近设备”相同"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "與 Nearbility 同步"
+            "value": "與「附近裝置」相同"
           }
         }
       }
@@ -2323,7 +2659,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在搜寻: "
+            "value": "正在搜索: "
           }
         },
         "zh-Hant": {
@@ -2369,13 +2705,13 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "偏好设置..."
+            "value": "设置…"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "偏好設定..."
+            "value": "設定…"
           }
         }
       }
@@ -2792,7 +3128,7 @@
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "iOS 藍芽裝置"
+            "value": "iOS 藍牙裝置"
           }
         }
       }
@@ -2808,6 +3144,18 @@
             "state": "translated",
             "value": "Partagez la batterie de vos appareils entre vos Mac du même réseau."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在同一网络中的多台 Mac 之间共享设备电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在同一網路中的多部 Mac 之間分享裝置電量。"
+          }
         }
       }
     },
@@ -2818,6 +3166,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer un groupe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建群组"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立群組"
           }
         }
       }
@@ -2830,6 +3190,18 @@
             "state": "translated",
             "value": "Rejoindre un groupe"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入群组"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入群組"
+          }
         }
       }
     },
@@ -2840,6 +3212,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collez le code affiché sur votre autre Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴另一台 Mac 上显示的代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貼上另一部 Mac 上顯示的代碼。"
           }
         }
       }
@@ -2852,6 +3236,18 @@
             "state": "translated",
             "value": "Coller"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "貼上"
+          }
         }
       }
     },
@@ -2862,6 +3258,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code valide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代码有效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代碼有效"
           }
         }
       }
@@ -2874,6 +3282,18 @@
             "state": "translated",
             "value": "Rejoindre"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入"
+          }
         }
       }
     },
@@ -2884,6 +3304,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Code du groupe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "群组代码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "群組代碼"
           }
         }
       }
@@ -2896,6 +3328,18 @@
             "state": "translated",
             "value": "Masquer"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隐藏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "隱藏"
+          }
         }
       }
     },
@@ -2906,6 +3350,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示"
           }
         }
       }
@@ -2918,6 +3374,18 @@
             "state": "translated",
             "value": "Copier"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝"
+          }
         }
       }
     },
@@ -2928,6 +3396,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Partager"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共享"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享"
           }
         }
       }
@@ -2940,6 +3420,18 @@
             "state": "translated",
             "value": "Saisissez ce code sur vos autres Mac avec « Rejoindre un groupe ». Ne le communiquez à personne d’autre."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在您的其他 Mac 上选择“加入群组”并输入此代码。请勿将它告诉其他人。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在您的其他 Mac 上選擇「加入群組」並輸入此代碼。請勿將它告訴其他人。"
+          }
         }
       }
     },
@@ -2950,6 +3442,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac connectés"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接的 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已連接的 Mac"
           }
         }
       }
@@ -2962,6 +3466,18 @@
             "state": "translated",
             "value": "Nearcast est désactivé."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已關閉。"
+          }
         }
       }
     },
@@ -2972,6 +3488,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearcast s’arrête sur ce Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac 将停用 Nearcast。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這部 Mac 將停用 Nearcast。"
           }
         }
       }
@@ -2984,6 +3512,18 @@
             "state": "translated",
             "value": "Quitter"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出"
+          }
         }
       }
     },
@@ -2994,6 +3534,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Quitter le groupe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出群组"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "退出群組"
           }
         }
       }
@@ -3006,6 +3558,18 @@
             "state": "translated",
             "value": "Les mises à jour ne peuvent pas être installées depuis cet emplacement"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法从此位置安装更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法從此位置安裝更新"
+          }
         }
       }
     },
@@ -3016,6 +3580,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copié"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷贝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷貝"
           }
         }
       }
@@ -3028,6 +3604,18 @@
             "state": "translated",
             "value": "Mises à jour bloquées"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新被阻止"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新遭到阻擋"
+          }
         }
       }
     },
@@ -3038,6 +3626,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier la commande"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝命令"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝指令"
           }
         }
       }
@@ -3050,6 +3650,18 @@
             "state": "translated",
             "value": "Appareils"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置"
+          }
         }
       }
     },
@@ -3060,6 +3672,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveaux appareils"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新裝置"
           }
         }
       }
@@ -3072,6 +3696,18 @@
             "state": "translated",
             "value": "Les afficher"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示"
+          }
         }
       }
     },
@@ -3082,6 +3718,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les bloquer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "封鎖"
           }
         }
       }
@@ -3094,6 +3742,18 @@
             "state": "translated",
             "value": "Un nouvel appareil reste bloqué tant que vous ne l’activez pas ici."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新设备会一直被屏蔽，直到您在此处将其打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新裝置會一直遭到封鎖，直到您在此處將其開啟。"
+          }
         }
       }
     },
@@ -3104,6 +3764,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout appareil trouvé est affiché. Désactivez ceux que vous ne voulez pas."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示找到的所有设备。请关闭您不需要的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示找到的所有裝置。請關閉您不需要的裝置。"
           }
         }
       }
@@ -3116,6 +3788,18 @@
             "state": "translated",
             "value": "Aucun appareil pour l’instant"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚無裝置"
+          }
         }
       }
     },
@@ -3126,6 +3810,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autoriser aussi par nom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另外按名称允许"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另外依名稱允許"
           }
         }
       }
@@ -3138,6 +3834,18 @@
             "state": "translated",
             "value": "Bloquer aussi par nom"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另外按名称屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另外依名稱封鎖"
+          }
         }
       }
     },
@@ -3148,6 +3856,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除"
           }
         }
       }
@@ -3160,6 +3880,18 @@
             "state": "translated",
             "value": "Nom exact de l’appareil"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准确的设备名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準確的裝置名稱"
+          }
         }
       }
     },
@@ -3170,6 +3902,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nouveau, bloqué"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新设备，已屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新裝置，已封鎖"
           }
         }
       }
@@ -3182,6 +3926,18 @@
             "state": "translated",
             "value": "Bloqué"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已封鎖"
+          }
         }
       }
     },
@@ -3192,6 +3948,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vu à l’instant"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刚刚检测到"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剛剛偵測到"
           }
         }
       }
@@ -3204,6 +3972,18 @@
             "state": "translated",
             "value": "Vu %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次检测到：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上次偵測到：%@"
+          }
         }
       }
     },
@@ -3214,6 +3994,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bloquer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "封鎖"
           }
         }
       }
@@ -3226,6 +4018,18 @@
             "state": "translated",
             "value": "Rangé en bas de ce menu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收在此菜单底部"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收在此選單底部"
+          }
         }
       }
     },
@@ -3236,6 +4040,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ignoré partout. Se réactive dans Réglages › Appareils"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在所有位置忽略。可在“设置 › 设备”中重新显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在所有位置忽略。可在「設定 › 裝置」中重新顯示"
           }
         }
       }
@@ -3248,6 +4064,18 @@
             "state": "translated",
             "value": "Recevoir les versions bêta"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接收测试版"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接收測試版"
+          }
         }
       }
     },
@@ -3258,6 +4086,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bêta"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试版"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試版"
           }
         }
       }
@@ -3270,6 +4110,18 @@
             "state": "translated",
             "value": "En savoir plus"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进一步了解"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進一步瞭解"
+          }
         }
       }
     },
@@ -3280,6 +4132,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démarrage, affichage et mises à jour de l’app."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 的启动、显示和更新方式。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 的啟動、顯示和更新方式。"
           }
         }
       }
@@ -3292,6 +4156,18 @@
             "state": "translated",
             "value": "Dans le Dock, l’app consomme un peu plus d’énergie."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在程序坞中显示时，耗电会略有增加。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Dock 中顯示時，耗電會略有增加。"
+          }
         }
       }
     },
@@ -3302,6 +4178,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mises à jour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新"
           }
         }
       }
@@ -3314,6 +4202,18 @@
             "state": "translated",
             "value": "Rechercher automatiquement"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动检查"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動檢查"
+          }
         }
       }
     },
@@ -3324,6 +4224,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Télécharger automatiquement"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动下载"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動下載"
           }
         }
       }
@@ -3336,6 +4248,18 @@
             "state": "translated",
             "value": "Plus tôt, mais moins testées. En les refusant, vous gardez la vôtre jusqu’à la prochaine finale."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "抢先体验新功能，但测试较少。关闭后，会保留当前版本，直到下一个正式版发布。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搶先體驗新功能，但測試較少。關閉後，會保留目前版本，直到下一個正式版推出。"
+          }
         }
       }
     },
@@ -3346,6 +4270,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Version %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "版本 %@"
           }
         }
       }
@@ -3358,6 +4294,18 @@
             "state": "translated",
             "value": "Rechercher…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "检查…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "檢查…"
+          }
         }
       }
     },
@@ -3368,6 +4316,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "终端"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "終端機"
           }
         }
       }
@@ -3380,6 +4340,18 @@
             "state": "translated",
             "value": "La commande abtp affiche tous vos appareils."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 abtp 命令可列出您的所有设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 abtp 指令可列出您的所有裝置。"
+          }
         }
       }
     },
@@ -3390,6 +4362,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Besoin d’aide ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要帮助？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要協助？"
           }
         }
       }
@@ -3402,6 +4386,18 @@
             "state": "translated",
             "value": "Trouver un appareil manquant, ou préparer un rapport de bogue."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找未显示的设备，或准备问题报告。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尋找未顯示的裝置，或準備問題報告。"
+          }
         }
       }
     },
@@ -3412,6 +4408,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les appareils que l’app cherche autour de ce Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 在这台 Mac 周围搜索的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 在這部 Mac 周圍搜尋的裝置。"
           }
         }
       }
@@ -3424,6 +4432,18 @@
             "state": "translated",
             "value": "iPhone, iPad et Apple Watch"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone、iPad 和 Apple Watch"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone、iPad 和 Apple Watch"
+          }
         }
       }
     },
@@ -3434,6 +4454,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher sur le réseau"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过网络搜索"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過網路搜尋"
           }
         }
       }
@@ -3446,6 +4478,18 @@
             "state": "translated",
             "value": "Avec un câble ou en Wi-Fi, une fois ce Mac autorisé sur l’appareil."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备信任这台 Mac 后，可通过连接线或 Wi-Fi 读取。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置信任這部 Mac 後，可透過連接線或 Wi-Fi 讀取。"
+          }
         }
       }
     },
@@ -3456,6 +4500,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher en Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过蓝牙搜索"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過藍牙搜尋"
           }
         }
       }
@@ -3468,6 +4524,18 @@
             "state": "translated",
             "value": "Seulement les iPhone et iPad que vous autorisez, sans leur Apple Watch."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅限您授权的 iPhone 和 iPad，不包括与其配对的 Apple Watch。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅限您授權的 iPhone 和 iPad，不包括與其配對的 Apple Watch。"
+          }
         }
       }
     },
@@ -3478,6 +4546,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gérer…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理…"
           }
         }
       }
@@ -3490,6 +4570,18 @@
             "state": "translated",
             "value": "La première lecture peut prendre 10 minutes ou plus, et l’iPad peut se décharger plus vite."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次读取可能需要 10 分钟或更久，且 iPad 的耗电可能会加快。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "首次讀取可能需要 10 分鐘或更久，且 iPad 的耗電可能會加快。"
+          }
         }
       }
     },
@@ -3500,6 +4592,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Accessoires Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙配件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙配件"
           }
         }
       }
@@ -3512,6 +4616,18 @@
             "state": "translated",
             "value": "Rechercher les accessoires"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜索配件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "搜尋配件"
+          }
         }
       }
     },
@@ -3522,6 +4638,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirPods, souris, claviers, casques, manettes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods、鼠标、键盘、耳机、游戏控制器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods、滑鼠、鍵盤、耳機、遊戲控制器。"
           }
         }
       }
@@ -3534,6 +4662,18 @@
             "state": "translated",
             "value": "Autres marques"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他品牌"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他品牌"
+          }
         }
       }
     },
@@ -3544,6 +4684,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lit plus d’accessoires. Leur niveau arrive quand ils se reconnectent, ou quand le Mac sort de veille."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取更多配件。配件重新连接或 Mac 唤醒时，才会获取其电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取更多配件。配件重新連接或 Mac 喚醒時，才會取得其電量。"
           }
         }
       }
@@ -3556,6 +4708,18 @@
             "state": "translated",
             "value": "Tous les appareils à portée"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "范围内的所有设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "範圍內的所有裝置"
+          }
         }
       }
     },
@@ -3566,6 +4730,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Refusez toute demande de jumelage d’un appareil qui n’est pas à vous, puis bloquez-le dans Appareils."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如有不属于您的设备请求配对，请拒绝，然后在“设备”中将其屏蔽。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如有不屬於您的裝置要求配對，請拒絕，然後在「裝置」中將其封鎖。"
           }
         }
       }
@@ -3578,6 +4754,18 @@
             "state": "translated",
             "value": "Lecture"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取"
+          }
         }
       }
     },
@@ -3588,6 +4776,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actualiser toutes les"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "刷新间隔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新整理間隔"
           }
         }
       }
@@ -3600,6 +4800,18 @@
             "state": "translated",
             "value": "La fréquence de lecture des batteries."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "读取电量的频率。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讀取電量的頻率。"
+          }
         }
       }
     },
@@ -3610,6 +4822,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Regrouper les écouteurs"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合并左右耳机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合併左右耳機"
           }
         }
       }
@@ -3622,6 +4846,18 @@
             "state": "translated",
             "value": "Un seul appareil quand l’écart entre les deux est inférieur."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左右耳机的电量差小于此值时，显示为一个设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "左右耳機的電量差小於此值時，顯示為一個裝置。"
+          }
         }
       }
     },
@@ -3632,6 +4868,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ne choisissez que votre iPhone ou iPad"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请仅选择您自己的 iPhone 或 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請僅選擇您自己的 iPhone 或 iPad"
           }
         }
       }
@@ -3644,6 +4892,18 @@
             "state": "translated",
             "value": "Ouvrez Partage de connexion dessus et approchez-le du Mac. Des Mac et des Apple Watch peuvent aussi apparaître."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表中也可能出现 Mac 和 Apple Watch。连接前，请在设备上打开“个人热点”页面，并将其靠近 Mac。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "列表中也可能出現 Mac 和 Apple Watch。連接前，請在裝置上打開「個人熱點」頁面，並將其靠近 Mac。"
+          }
         }
       }
     },
@@ -3654,6 +4914,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sur votre premier Mac. Vous obtenez un code pour les autres."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在第一台 Mac 上操作，您会获得供其他 Mac 使用的代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在第一部 Mac 上操作，您會取得供其他 Mac 使用的代碼。"
           }
         }
       }
@@ -3666,6 +4938,18 @@
             "state": "translated",
             "value": "Avec le code affiché sur votre autre Mac."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用另一台 Mac 上显示的代码。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用另一部 Mac 上顯示的代碼。"
+          }
         }
       }
     },
@@ -3676,6 +4960,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Créer"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立"
           }
         }
       }
@@ -3688,6 +4984,18 @@
             "state": "translated",
             "value": "Rejoindre…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入…"
+          }
         }
       }
     },
@@ -3698,6 +5006,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce n’est pas un code de groupe"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这不是群组代码"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這不是群組代碼"
           }
         }
       }
@@ -3710,6 +5030,18 @@
             "state": "translated",
             "value": "Il commence par nc2-, suivi de 26 lettres et chiffres."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "群组代码以 nc2- 开头，后接 26 个字母和数字。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "群組代碼以 nc2- 開頭，後接 26 個字母和數字。"
+          }
         }
       }
     },
@@ -3720,6 +5052,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour vos Mac seulement"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅供您自己的 Mac 使用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅供您自己的 Mac 使用"
           }
         }
       }
@@ -3732,6 +5076,18 @@
             "state": "translated",
             "value": "Aucun autre Mac connecté pour l’instant"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未连接其他 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未連接其他 Mac"
+          }
         }
       }
     },
@@ -3742,6 +5098,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ils doivent être sur le même réseau, avec Nearcast activé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他 Mac 需处于同一网络，并已开启 Nearcast。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他 Mac 需處於同一網路，並已開啟 Nearcast。"
           }
         }
       }
@@ -3754,6 +5122,18 @@
             "state": "translated",
             "value": "L’icône montre la batterie de ce Mac."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标会显示这台 Mac 的电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖示會顯示這部 Mac 的電量。"
+          }
         }
       }
     },
@@ -3764,6 +5144,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Liste des appareils"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备列表"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置列表"
           }
         }
       }
@@ -3776,6 +5168,18 @@
             "state": "translated",
             "value": "La batterie de ce Mac dans l’icône du Dock."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "程序坞图标中这台 Mac 的电池。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dock 圖示中這部 Mac 的電池。"
+          }
         }
       }
     },
@@ -3786,6 +5190,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’icône du Dock fait défiler tous vos appareils."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "程序坞图标会循环显示您的所有设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dock 圖示會循環顯示您的所有裝置。"
           }
         }
       }
@@ -3798,6 +5214,18 @@
             "state": "translated",
             "value": "L’ordre des appareils dans les widgets, et leur actualisation."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小组件列出设备和刷新的方式。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "小工具列出裝置和重新整理的方式。"
+          }
         }
       }
     },
@@ -3808,6 +5236,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si un widget semble figé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当小组件停止更新时使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "當小工具停止更新時使用。"
           }
         }
       }
@@ -3820,6 +5260,18 @@
             "state": "translated",
             "value": "Valeurs d’essai, pour le développement seulement."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "测试数值，仅供开发使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "測試數值，僅供開發使用。"
+          }
         }
       }
     },
@@ -3830,6 +5282,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ajouter…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "添加…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加入…"
           }
         }
       }
@@ -3842,6 +5306,18 @@
             "state": "translated",
             "value": "Placez AirBattery Plus dans le dossier Applications, puis ouvrez-la depuis celui-ci."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请将 AirBattery Plus 移到“应用程序”文件夹，然后从该处打开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請將 AirBattery Plus 移到「應用程式」檔案夾，然後從該處打開。"
+          }
         }
       }
     },
@@ -3852,6 +5328,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Alerte de batterie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量提醒"
           }
         }
       }
@@ -3864,6 +5352,18 @@
             "state": "translated",
             "value": "Alerte pour %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的电量提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的電量提醒"
+          }
         }
       }
     },
@@ -3874,6 +5374,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS vous envoie une notification."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 会向您发送通知。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 會向您傳送通知。"
           }
         }
       }
@@ -3886,6 +5398,18 @@
             "state": "translated",
             "value": "Charge terminée"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充电完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充電完成"
+          }
         }
       }
     },
@@ -3896,6 +5420,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "En dessous de"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低于"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "低於"
           }
         }
       }
@@ -3908,6 +5444,18 @@
             "state": "translated",
             "value": "Au-dessus de"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高于"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高於"
+          }
         }
       }
     },
@@ -3918,6 +5466,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec un son"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放提示音"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "播放提示聲"
           }
         }
       }
@@ -3930,6 +5490,18 @@
             "state": "translated",
             "value": "macOS les bloque. Lancez cette commande dans le Terminal, puis relancez l’app."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对于通过浏览器下载的 App，macOS 会阻止其更新。请在“终端”中运行此命令，然后重新启动 App。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "對於透過瀏覽器下載的 App，macOS 會阻擋其更新。請在「終端機」中執行此指令，然後重新啟動 App。"
+          }
         }
       }
     },
@@ -3940,6 +5512,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom et icône"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称和图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱和圖示"
           }
         }
       }
@@ -3952,6 +5536,18 @@
             "state": "translated",
             "value": "Nom et icône…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称和图标…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱和圖示…"
+          }
         }
       }
     },
@@ -3962,6 +5558,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom et icône de %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的名称和图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的名稱和圖示"
           }
         }
       }
@@ -3974,6 +5582,18 @@
             "state": "translated",
             "value": "Nom"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱"
+          }
         }
       }
     },
@@ -3984,6 +5604,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Icône"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖示"
           }
         }
       }
@@ -3996,6 +5628,18 @@
             "state": "translated",
             "value": "Seulement dans AirBattery Plus, sur ce Mac. Laissez vide pour suivre le nom de l’appareil."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅用于这台 Mac 上的 AirBattery Plus。留空则使用设备自身的名称。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅用於這部 Mac 上的 AirBattery Plus。留空則使用裝置本身的名稱。"
+          }
         }
       }
     },
@@ -4006,6 +5650,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatique : l’icône du modèle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动：使用对应型号的图标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動：使用對應型號的圖示"
           }
         }
       }
@@ -4018,6 +5674,18 @@
             "state": "translated",
             "value": "Auto"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動"
+          }
         }
       }
     },
@@ -4028,6 +5696,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rétablir"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还原"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還原"
           }
         }
       }
@@ -4040,6 +5720,18 @@
             "state": "translated",
             "value": "Appareil lié : %@."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关联到 %@。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已關聯到 %@。"
+          }
         }
       }
     },
@@ -4050,6 +5742,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Boîtier et écouteurs."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充电盒和耳机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "充電盒和耳機。"
           }
         }
       }
@@ -4062,6 +5766,18 @@
             "state": "translated",
             "value": "%@, lu en USB ou par le réseau local."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，通过 USB 或网络读取。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，透過 USB 或網路讀取。"
+          }
         }
       }
     },
@@ -4072,6 +5788,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@, lu en Bluetooth."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，通过蓝牙读取。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@，透過藍牙讀取。"
           }
         }
       }
@@ -4084,6 +5812,18 @@
             "state": "translated",
             "value": "Clavier Bluetooth."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙键盘。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙鍵盤。"
+          }
         }
       }
     },
@@ -4094,6 +5834,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Souris Bluetooth."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙鼠标。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙滑鼠。"
           }
         }
       }
@@ -4106,6 +5858,18 @@
             "state": "translated",
             "value": "Trackpad Bluetooth."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙触控板。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙觸控式軌跡板。"
+          }
         }
       }
     },
@@ -4116,6 +5880,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manette."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏控制器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲控制器。"
           }
         }
       }
@@ -4128,6 +5904,18 @@
             "state": "translated",
             "value": "Casque ou écouteurs Bluetooth."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙耳机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙耳機。"
+          }
         }
       }
     },
@@ -4138,6 +5926,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enceinte Bluetooth."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙扬声器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙揚聲器。"
           }
         }
       }
@@ -4150,6 +5950,18 @@
             "state": "translated",
             "value": "Appareil Bluetooth."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙裝置。"
+          }
         }
       }
     },
@@ -4160,6 +5972,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Mac de bureau"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "台式 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "桌上型 Mac"
           }
         }
       }
@@ -4172,6 +5996,18 @@
             "state": "translated",
             "value": "Boîtier d’AirPods"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 充电盒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 充電盒"
+          }
         }
       }
     },
@@ -4182,6 +6018,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Casque"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "耳机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "耳機"
           }
         }
       }
@@ -4194,6 +6042,18 @@
             "state": "translated",
             "value": "Enceinte"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扬声器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "揚聲器"
+          }
         }
       }
     },
@@ -4204,6 +6064,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Manette"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏控制器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲控制器"
           }
         }
       }
@@ -4216,6 +6088,18 @@
             "state": "translated",
             "value": "Souris"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑鼠"
+          }
         }
       }
     },
@@ -4226,6 +6110,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Clavier"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键盘"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鍵盤"
           }
         }
       }
@@ -4238,6 +6134,18 @@
             "state": "translated",
             "value": "Alerte…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "电量提醒…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電量提醒…"
+          }
         }
       }
     },
@@ -4248,6 +6156,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Épingler"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "固定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "釘選"
           }
         }
       }
@@ -4260,6 +6180,18 @@
             "state": "translated",
             "value": "Désépingler"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消固定"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消釘選"
+          }
         }
       }
     },
@@ -4270,6 +6202,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier le nom"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝名称"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝名稱"
           }
         }
       }
@@ -4282,6 +6226,18 @@
             "state": "translated",
             "value": "Ce que l’app affiche, sous quel nom et dans quel ordre."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置 App 显示哪些设备，以及设备的名称和顺序。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定 App 顯示哪些裝置，以及裝置的名稱和順序。"
+          }
         }
       }
     },
@@ -4292,6 +6248,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que montrent les icônes."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置图标显示的内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定圖示顯示的內容。"
           }
         }
       }
@@ -4304,6 +6272,18 @@
             "state": "translated",
             "value": "Ordre"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序方式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "排序方式"
+          }
         }
       }
     },
@@ -4314,6 +6294,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aussi dans le menu, le Dock et les widgets."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同时应用于菜单、程序坞和小组件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "同時套用至選單、Dock 和小工具。"
           }
         }
       }
@@ -4326,6 +6318,18 @@
             "state": "translated",
             "value": "Mon ordre"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义顺序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自訂順序"
+          }
         }
       }
     },
@@ -4336,6 +6340,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Glissez un appareil pour le ranger. Les appareils liés suivent, comme la Watch son iPhone."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖移设备可调整顺序。关联的设备会一起移动，例如 Apple Watch 会跟随其 iPhone。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖移裝置可調整順序。關聯的裝置會一起移動，例如 Apple Watch 會跟隨其 iPhone。"
           }
         }
       }
@@ -4348,6 +6364,18 @@
             "state": "translated",
             "value": "Glisser pour ranger"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖移以调整顺序"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拖移以調整順序"
+          }
         }
       }
     },
@@ -4358,6 +6386,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déplacer %@ avec les flèches haut et bas"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用上下箭头键移动 %@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用上下方向鍵移動 %@"
           }
         }
       }
@@ -4370,6 +6410,18 @@
             "state": "translated",
             "value": "%1$d sur %2$d"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$d 个，共 %2$d 个"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %1$d 個，共 %2$d 個"
+          }
         }
       }
     },
@@ -4380,6 +6432,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Monter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上移"
           }
         }
       }
@@ -4392,6 +6456,18 @@
             "state": "translated",
             "value": "Descendre"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下移"
+          }
         }
       }
     },
@@ -4402,6 +6478,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Appareil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置"
           }
         }
       }
@@ -4414,6 +6502,18 @@
             "state": "translated",
             "value": "Appareil inconnu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未知裝置"
+          }
         }
       }
     },
@@ -4424,6 +6524,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Affiche la batterie d’un appareil choisi"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示您所选设备的电量"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示您所選裝置的電量"
           }
         }
       }
@@ -4436,6 +6548,18 @@
             "state": "translated",
             "value": "Affiche les appareils choisis, dans l’ordre choisi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按您选择的顺序显示所选设备"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "依您選擇的順序顯示所選裝置"
+          }
         }
       }
     },
@@ -4446,6 +6570,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Actions pour %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的操作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 的動作"
           }
         }
       }
