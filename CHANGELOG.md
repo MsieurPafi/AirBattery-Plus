@@ -23,6 +23,10 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 - **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
 - **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
 
+### Fixes
+
+- **The Settings window can no longer open blank or with its top cut off** when a page is taller than the window.
+
 ## 1.15.0 — 2026-12-27 (pre-release)
 
 ### New
@@ -35,7 +39,6 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Fixes
 
-- **The Settings window can no longer open blank or with its top cut off** when a page is taller than the window.
 - **The app no longer comes back after a force quit** with **Launch at login** on: its login helper stayed in the background, and macOS restarted it when it was force quit too, which reopened the app. The helper now closes once the app is open (macOS 13 and later).
 
 ## 1.14.4 — 2026-12-24 (pre-release)
