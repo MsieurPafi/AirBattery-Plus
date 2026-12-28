@@ -110,6 +110,10 @@ header img{width:24px;height:24px}
 .dk span svg{width:88%;height:auto;fill:none;stroke-width:13;stroke-linecap:round;grid-area:1/1}.dk .i{width:44%!important;stroke-width:3.4!important}
 .c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 44px;margin-top:32px}.c3 p{margin-top:4px}
 
+.real{display:grid;grid-template-columns:1fr 1.25fr;gap:36px 64px;align-items:center;margin-top:clamp(72px,9vw,120px)}
+.caps{display:flex;padding-bottom:44px}.caps img{display:block;width:58%;max-width:352px;height:auto;border-radius:9.5%/9.2%;box-shadow:0 26px 50px -20px #0009}
+.caps img+img{margin:44px 0 -44px -16%}
+
 /* nearcast */
 .duo{display:grid;grid-template-columns:1fr 1.15fr;gap:40px 72px;align-items:center}
 .net{display:grid;grid-template-columns:1fr 64px 1fr;align-items:center}
@@ -152,7 +156,7 @@ pre b{color:#8defb2;font-weight:400}pre em{color:#ff8d7e;font-style:normal}
 footer{background:#062e2c;color:#e6f7ee;padding:44px max(5vw,16px);font-size:15px}
 footer>div{max-width:1200px;margin:auto;display:flex;flex-wrap:wrap;gap:20px 48px;align-items:start;justify-content:space-between}
 footer p{max-width:40em}footer nav{display:flex;flex-wrap:wrap;gap:0 24px}footer nav a{min-height:44px;display:flex;align-items:center}
-@media(max-width:860px){.hero,.duo,.eco{grid-template-columns:minmax(0,1fr)}.nav{display:none!important}.c3,.st{grid-template-columns:minmax(0,1fr)}#top{align-content:start}.scr{height:640px}.wg{top:auto;bottom:104px;left:50%;transform:translateX(-50%)}.pile{order:0;height:min(44vw,230px)}}
+@media(max-width:860px){.hero,.duo,.eco,.real{grid-template-columns:minmax(0,1fr)}.nav{display:none!important}.c3,.st{grid-template-columns:minmax(0,1fr)}#top{align-content:start}.scr{height:640px}.wg{top:auto;bottom:104px;left:50%;transform:translateX(-50%)}.pile{order:0;height:min(44vw,230px)}}
 @media(max-width:520px){.net{grid-template-columns:1fr 30px 1fr}.wv{width:30px}.lap ul{padding:6px 8px;font-size:13px}.g{grid-template-columns:repeat(2,minmax(0,1fr))}.cmd{flex-wrap:wrap}header time{display:none}}
 @media(max-width:350px){header b{position:absolute;width:1px;overflow:hidden;clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}

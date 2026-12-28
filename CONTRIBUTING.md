@@ -90,7 +90,7 @@ open "build/DerivedData/Build/Products/Debug/AirBattery Plus.app" --args -demoDe
 | `Shared/` | Code shared by all targets: identifiers, logging. |
 | `scripts/` | `build-libimobiledevice.sh` rebuilds the bundled iPhone/iPad/Watch tools from pinned sources; `icon/` generates the app icon artwork. |
 | `docs/guide/` | User guide. |
-| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `index.html` is English, `fr/index.html` French. Preview: `python3 -m http.server -d site`. |
+| `site/` | The website: plain HTML, CSS and JavaScript, no build step. `index.html` is English, `fr/index.html` French. Preview: `python3 -m http.server -d site`. `.github/workflows/pages.yml` publishes it when it changes on `main`. |
 | `docs/dev/` | The maintainers' working notes (in French): journal, decisions, compatibility notes. |
 
 The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.sh`; their versions are listed in `AirBattery/libimobiledevice/VERSIONS.txt`. Don't replace them with binaries built another way.
