@@ -1985,3 +1985,22 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **Réafficher un appareil masqué** (icône en bas du menu) passe aussi par `updateWidgetsNow()`. C'était le dernier bouton de ce genre : il n'y a pas de « tout réafficher », et « Afficher » dans l'aide est déjà corrigé.
 - **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par de vrais clics sur les icônes : niveau de retour aussitôt dans les données, un seul rechargement demandé par clic ; de même pour masquer, bloquer et débloquer.
 - **Essai sur de vrais widgets :** à faire par Côme avec la beta6. L'ordre corrigé (Mac au-dessus de ses accessoires) ne se voit qu'avec un accessoire Magic connecté : seul `MagicBattery` donne le Mac comme parent.
+
+## 2026-12-28 — Traduction chinoise complète (D-046)
+
+**Contexte :** macOS 27.2.1 (26B131), départ `main` @ `918bdd9` (PR #101 fusionnée). Branches locales, pas poussées : `feat/chinese-translation` (app), puis `feat/chinese-website` (site), posée dessus.
+**Objectif :** chinois complet dans la 1.16, que Côme ne peut pas vérifier.
+
+**Fait :**
+- App : 178 textes sans chinois dans `Localizable.xcstrings`, 127 dans `Help.xcstrings`, traduits en simplifié et en traditionnel. Il n'en manque plus aucun. Les anciennes traductions retirées avec #100 ont servi de base au vocabulaire, mais les phrases anglaises ont changé : aucune n'est reprise telle quelle.
+- Corrections dans l'existant : « Reload » disait « surcharge » en traditionnel, « Bluetooth » avait deux graphies en traditionnel, « Réglages » et « Général » suivent macOS.
+- Libellés de macOS relevés dans ses fichiers `.loctable` (Finder, Réglages Système), pas de mémoire.
+- `HelpText.swift` : « 3 points à corriger » s'écrit avec un chiffre en chinois (en toutes lettres, « deux » serait faux devant un nom).
+- `Credits.rtf` chinois : crédit à lihaoyun6, qui manquait, et lien pour signaler une erreur.
+- Relecture séparée des trois catalogues, dans les deux écritures : « vu à l'instant », nom exact, enregistrer et rechercher corrigés.
+- Site : `site/zh/`, image de partage, liens entre les trois langues. Sur téléphone, le nom de l'app laisse la place au deuxième lien de langue (il chevauchait le pourcentage).
+
+**Testé :** 140 tests, `ci-checks.sh`, build Debug, marqueurs `%@`/`%d` comparés à l'anglais par script. Site rendu dans Chrome en 1200, 375 et 320 px.
+**Non testé :** l'app affichée en chinois (textes coupés éventuels) ; aucun lecteur chinois n'a relu. Les captures de l'app sur la page chinoise sont celles de la page anglaise (« Case »).
+**Échecs :** Chrome sans interface écrit l'image puis ne se ferme pas : l'arrêter dès que le fichier existe.
+**Prochaine étape :** accord de Côme pour pousser et ouvrir la PR de l'app ; celle du site à fusionner quand la 1.16 est publiée.
