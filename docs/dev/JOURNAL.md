@@ -1655,3 +1655,17 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Publiée** : pre-release `v1.15.0` (tag sur `0c0fc5f`), SHA-256 du fichier téléchargé identique (`5ab8e780…`). Flux de mise à jour dans la PR de la branche `release/1.15.0`.
 
 **Prochaine étape :** CI puis fusion de la PR du flux ; ensuite identifiants stables (#56) pour la 1.16.
+
+## 2026-12-28 — Site : vraies captures et déploiement automatique
+
+**Contexte :** PR #92 fusionnée (`main` @ `552f624`). Côme choisit la mise en ligne « avec une vraie capture ». Branche `feature/project-thread-5ct4l0`.
+
+**Fait :**
+- **Captures** prises sur le Mac de Côme, code de la 1.15.0 (`552f624`), mode démo : `site/assets/app-{fr,en}-{light,dark}.png`, 704 × 728 px. L'app installée (1.16.0-beta3, 1153) n'a pas été quittée : copie temporaire avec un identifiant à part, sans scan réel, ni Nearcast, ni widget, supprimée ensuite. Son icône n'apparaissait pas dans la barre des menus (Thaw probable, non vérifié) : la copie a ouvert la liste elle-même, sur un fond uni.
+- Nouveau bloc « Et en vrai, ça donne ça » dans les deux langues. Lien vers le site dans les README.
+- `.github/workflows/pages.yml` : publie `site/` quand il change sur `main` (machine Linux, sans build), actions épinglées par commit.
+
+**Échecs :** l'API GitHub Pages n'est pas accessible depuis le conteneur : Côme choisit la source « GitHub Actions » lui-même dans les réglages du dépôt, **avant** la fusion, sinon le premier déploiement échoue.
+**Testé :** Chromium en 1280, 720 et 390 px : images chargées, aucune erreur JavaScript, pas de défilement horizontal. Le workflow ne peut être essayé qu'après la fusion.
+**Crashs :** aucun rapport de l'app installée.
+**Prochaine étape :** `mac-check`, activation de Pages, fusion, contrôle du site en ligne, puis lien du dépôt vers le site.
