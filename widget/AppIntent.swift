@@ -24,8 +24,8 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
 
     static var parameterSummary: some ParameterSummary { Summary { \.$device } }
 
-    /// The device chosen in the list, else the one with the name typed before 1.16. Nil if it is
-    /// blocked, or unknown.
+    /// The device chosen in the list, nil if it is blocked; else the one with the name typed before
+    /// 1.16, without a level if it is blocked. Nil if unknown.
     var shownDevice: Device? {
         let devices = WidgetDevices()
         return device.map { devices.shown($0.id) } ?? devices.named(deviceName)
@@ -150,16 +150,19 @@ struct WidgetDevices {
         return remote.flatMap { $0.devices }.first { $0.choiceID == id }.map(withoutLevel)
     }
 
-    /// For a widget set by name: the device, without a level when it isn't listed. Nil if no known
-    /// device has this name, or if it is blocked.
+    /// For a widget set by name: the device, without a level when it isn't listed, or is blocked.
+    /// Nil only if the name is unknown: the widget then says it is searching for it.
     func named(_ name: String) -> Device? {
-        if let device = listed.device(named: name) { return unlessBlocked(device) }
+        if let device = listed.device(named: name) { return Self.isBlocked(device, rules) ? withoutLevel(device) : device }
         let whole = DevicePart.wholeName(name)
         if let device = known.device(named: whole), let id = device.stableID {
             let part = DevicePart.allCases.first { DeviceIdentity.sameName($0.name(of: whole), name) } ?? .main
-            return shown(DeviceRegistry.stableID(record: id, part: part))
+            return self.device(DeviceRegistry.stableID(record: id, part: part)).map { Self.isBlocked($0, rules) ? withoutLevel($0) : $0 }
         }
-        return unlessBlocked(remote.flatMap { $0.devices }.device(named: name).map(withoutLevel))
+        if let device = remote.flatMap({ $0.devices }).device(named: name) { return withoutLevel(device) }
+        // Blocked by name, and never read since the registry exists (1.16)
+        guard rules.hasBlockedName(name) else { return nil }
+        return Device(hasBattery: false, deviceID: "", deviceType: "general_bt", deviceName: name, batteryLevel: 0, isCharging: 0, lastUpdate: 0)
     }
 
     private func withoutLevel(_ device: Device) -> Device {

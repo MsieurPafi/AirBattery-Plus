@@ -51,6 +51,12 @@ struct DeviceRules: Equatable {
 
     func isBlocked(_ target: EntryTarget) -> Bool { return rule(for: target)?.isBlocked ?? blocksNew }
 
+    /// Whether a rule blocks this name. Not for a name that would only be blocked as a new
+    /// device: nothing says that a device has it.
+    func hasBlockedName(_ name: String) -> Bool {
+        return !name.isEmpty && rule(for: EntryTarget(name: name))?.isBlocked == true
+    }
+
     /// The blocked devices a name can mean: two devices may share it, and a device blocked by
     /// choice isn't in `devices`, the listed ones. A name nobody knows is judged as a new device.
     func blockedTargets(named name: String, among devices: [EntryTarget]) -> [EntryTarget] {

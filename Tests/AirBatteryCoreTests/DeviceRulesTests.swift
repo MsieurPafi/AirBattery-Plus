@@ -174,4 +174,14 @@ final class DeviceRulesTests: XCTestCase {
     func testBlockedTargetsOfANameWithoutRule() {
         XCTAssertTrue(DeviceRules().blockedTargets(named: "Mouse", among: []).isEmpty)
     }
+
+    func testBlockedName() {
+        let rules = DeviceRules(rules: [DeviceRule(name: "Mouse", stableID: "m", isBlocked: true), DeviceRule(name: "AirPods", isBlocked: true),
+                                        DeviceRule(name: "Keyboard", isBlocked: false)], blocksNew: true)
+        XCTAssertTrue(rules.hasBlockedName("Mouse"))
+        XCTAssertTrue(rules.hasBlockedName("AirPods (Case)"))
+        XCTAssertFalse(rules.hasBlockedName("Keyboard"))
+        XCTAssertFalse(rules.hasBlockedName("Nobody knows")) // only blocked as a new device
+        XCTAssertFalse(rules.hasBlockedName(""))
+    }
 }

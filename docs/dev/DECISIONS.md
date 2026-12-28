@@ -423,7 +423,7 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Conséquences :**
 - **Ne jamais renommer ni changer le type de `deviceName`** dans `ConfigurationAppIntent` : les widgets réglés avant la 1.16 en dépendent.
 - Le choix est un identifiant permanent. L'app écrit `knownDevices.json` dans le container du widget, pour qu'un appareil absent garde son nom, son icône et sa place (« – » au lieu du niveau).
-- Un appareil bloqué n'est pas affiché, mais son choix est gardé.
+- Un appareil bloqué n'est pas affiché, mais son choix est gardé. **Précision (2026-12-28) :** cela vaut aussi pour un appareil d'un autre Mac et pour cet autre Mac. Un petit widget réglé par nom affiche le nom avec « – », jamais son niveau : « Recherche » voudrait dire que l'app le cherche encore. Ce texte ne reste que pour un nom inconnu.
 - Dans un widget réglé par nom, la liste n'indique aucun appareil tant qu'on n'en choisit pas un.
 **Validée par Côme :** oui pour la maquette (2026-12-27)
 

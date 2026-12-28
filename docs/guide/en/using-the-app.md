@@ -54,6 +54,6 @@ On macOS 14 and later, two of them let you choose the devices: right-click the w
 - **Single device** (small): choose the device in the list. A widget set up before by typing a name keeps its device; the list then shows no device until you choose one.
 - **Chosen devices** (medium, up to 4, and large, up to 8): add devices and put them in the order you want. Without a choice, the widget shows the first ones of the list.
 
-When the app has just been opened, the widgets keep the last known levels until each device is read again, for 20 minutes at most. After that, a chosen device that isn't seen keeps its place, with "–" instead of its level. So does a device hidden in the menu, which the list no longer offers. A blocked device isn't shown. On macOS 12 and 13, choose the single device in **Settings › Widget › Single Device Widget**.
+When the app has just been opened, the widgets keep the last known levels until each device is read again, for 20 minutes at most. After that, a chosen device that isn't seen keeps its place, with "–" instead of its level. So does a device hidden in the menu, which the list no longer offers. A blocked device isn't shown, except in a widget set by typing its name, which keeps the name with "–". On macOS 12 and 13, choose the single device in **Settings › Widget › Single Device Widget**.
 
 Widgets only update while the app is running. If one says AirBattery Plus is not running, launch the app.
