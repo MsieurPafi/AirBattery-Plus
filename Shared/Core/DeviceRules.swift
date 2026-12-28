@@ -51,6 +51,14 @@ struct DeviceRules: Equatable {
 
     func isBlocked(_ target: EntryTarget) -> Bool { return rule(for: target)?.isBlocked ?? blocksNew }
 
+    /// The blocked devices a name can mean: two devices may share it, and a device blocked by
+    /// choice isn't in `devices`, the listed ones. A name nobody knows is judged as a new device.
+    func blockedTargets(named name: String, among devices: [EntryTarget]) -> [EntryTarget] {
+        let known = devices.filter { DeviceIdentity.sameName($0.name, name) }
+            + rules.filter { DeviceIdentity.sameName($0.name, name) }.map { EntryTarget(name: $0.name, id: $0.stableID) }
+        return (known.isEmpty ? [EntryTarget(name: name)] : known).filter(isBlocked)
+    }
+
     /// The user's choice for a whole device. Replaces the rules of its parts. A rule that only has
     /// a name may also hold for other devices: those in `known` keep it, as their own.
     mutating func set(_ target: EntryTarget, blocked: Bool, known: [EntryTarget] = []) {

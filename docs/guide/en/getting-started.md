@@ -34,7 +34,9 @@ macOS may keep showing the old app icon for a while after an update: it caches i
 
 ## First launch
 
-AirBattery Plus asks for a few permissions. Why each one is needed is explained in [Permissions and privacy](permissions-privacy.md).
+On a new Mac, a welcome window asks which batteries you want to see and explains how to add an iPhone, an Apple Watch or an Apple Pencil. You can open it again from **Settings › General › Help › Getting Started**.
+
+When you close it, macOS asks for a few permissions. Why each one is needed is explained in [Permissions and privacy](permissions-privacy.md).
 
 - **Bluetooth**: to read AirPods, Beats and Bluetooth accessories.
 - **Local network**: for iPhone, iPad and Apple Watch over Wi-Fi, and for Nearcast.

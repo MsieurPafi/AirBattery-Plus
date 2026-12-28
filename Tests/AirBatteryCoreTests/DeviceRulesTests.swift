@@ -128,4 +128,39 @@ final class DeviceRulesTests: XCTestCase {
         XCTAssertTrue(sightings.isRecent("D49", now: 100))
         XCTAssertFalse(sightings.isRecent("D49", now: 200))
     }
+
+    // MARK: By name, for the help window
+
+    func testBlockedTargetsFindTheOtherDeviceOfTheSameName() {
+        // Only the shown iPhone is listed; the blocked one is known by its rule
+        var rules = DeviceRules(rules: [DeviceRule(name: "iPhone", stableID: "B", isBlocked: true)])
+        let listed = [EntryTarget(name: "iPhone", id: "A")]
+        XCTAssertEqual(rules.blockedTargets(named: "iPhone", among: listed).map(\.id), ["B"])
+        for target in rules.blockedTargets(named: "iPhone", among: listed) { rules.set(target, blocked: false) }
+        XCTAssertTrue(rules.blockedTargets(named: "iPhone", among: listed).isEmpty)
+    }
+
+    func testShowingANameBlockedByNameOnly() {
+        // Two iPhones, one listed, blocked by a rule that only has their name
+        var rules = DeviceRules(rules: [DeviceRule(name: "iPhone", isBlocked: true)])
+        let known = [EntryTarget(name: "iPhone", id: "A"), EntryTarget(name: "iPhone", id: "B")]
+        for target in rules.blockedTargets(named: "iPhone", among: [known[0]]) { rules.set(target, blocked: false, known: known) }
+        XCTAssertFalse(known.contains { rules.isBlocked($0) })
+    }
+
+    func testBlockedTargetsFollowARenamedDevice() {
+        // Listed under its new name, blocked under the former one
+        let rules = DeviceRules(rules: [DeviceRule(name: "Old", stableID: "A", isBlocked: true)])
+        XCTAssertEqual(rules.blockedTargets(named: "New", among: [EntryTarget(name: "New", id: "A")]).map(\.id), ["A"])
+    }
+
+    func testBlockedTargetsWhenNewDevicesAreBlocked() {
+        let rules = DeviceRules(rules: [DeviceRule(name: "Mouse", stableID: "A", isBlocked: false)], blocksNew: true)
+        XCTAssertTrue(rules.blockedTargets(named: "Mouse", among: []).isEmpty)
+        XCTAssertEqual(rules.blockedTargets(named: "Headset", among: []).map(\.name), ["Headset"])
+    }
+
+    func testBlockedTargetsOfANameWithoutRule() {
+        XCTAssertTrue(DeviceRules().blockedTargets(named: "Mouse", among: []).isEmpty)
+    }
 }

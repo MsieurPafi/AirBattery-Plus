@@ -264,6 +264,12 @@ class AirBatteryModel {
                                  parents: parents, rules: rules, now: Date().timeIntervalSince1970)
     }
 
+    /// Every known device's name and former names, for the bug report to mask.
+    static var registeredNames: [String] {
+        guard let registry = registry else { return [] }
+        return registry.records.flatMap { [$0.name] + registry.formerNames($0.id) }
+    }
+
     /// To find a device by a name typed before it was renamed.
     static func withFormerNames(_ devices: [Device]) -> [Device] {
         guard let registry = registry else { return devices }

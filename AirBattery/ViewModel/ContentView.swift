@@ -327,6 +327,7 @@ struct popover: View {
     @State private var overQuitButton = false
     @State private var overSettButton = false
     @State private var overReloButton = false
+    @State private var overHelpButton = false
     @State private var overStack = -1
     @State private var overStack2 = -1
     @State private var overStackNC = -1
@@ -412,6 +413,18 @@ struct popover: View {
                     .focusable(false)
                     .buttonStyle(PlainButtonStyle())
                     .onHover{ hovering in overSettButton = hovering }
+                    Button(action: { openMissingDeviceHelp() }, label: {
+                        Image(systemName: "questionmark.circle")
+                            .font(.system(size: 14, weight: .light))
+                            .frame(width: 14, height: 14, alignment: .center)
+                            .foregroundColor(overHelpButton ? .accentColor : .secondary)
+                            .opacity(overHelpButton ? 1 : 0.7)
+                    })
+                    .focusable(false)
+                    .buttonStyle(PlainButtonStyle())
+                    .help("Why isn’t my device showing?".help)
+                    .accessibilityLabel("Why isn’t my device showing?".help)
+                    .onHover{ hovering in overHelpButton = hovering }
                     Spacer()
                     if nearCast {
                         Button(action: {

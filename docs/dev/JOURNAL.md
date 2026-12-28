@@ -1790,3 +1790,30 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Appareil Bluetooth LE renommé pendant qu'il est bloqué : une seule ligne, avec le nouveau nom, et l'interrupteur agit bien sur lui.
 - Menu de l'œil : la ligne cachée est retrouvée par appareil, plus par position. `import Combine` manquant (deux avertissements).
 - **Non testé dans l'app.**
+
+## 2026-12-27 — Lot « aide et accueil » de la 2.0 codé en local
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3, départ `b74d2ba`, branche locale `feat/help-and-welcome` dans le worktree `worktrees/help-welcome` (pas poussée : #93 et #92 d'abord).
+**Fait :** H1, H4, H5, H6 (D-036). Entrées : bouton « ? » du menu, clic droit sur l'icône du Dock, Réglages › Général › Aide.
+**Vérifié :** 61 tests unitaires, `ci-checks.sh`, builds Debug (signé) et Release (non signé). Écrans rendus en PNG hors écran, en français (code temporaire, retiré). Vérifications et rapport exécutés sur ce Mac en ~2 s ; aucun nom d'appareil du rapport Bluetooth ni nom de Côme dans le texte produit. Copie Debug lancée avec `-demoWelcome YES` : aucune source démarrée avant la fermeture ; avec `-demoWhatsNew YES` : tout démarre normalement.
+**Échecs :** premier rendu bloqué, à cause du code de test (attente dans un bloc de la file principale), pas de l'app.
+**Pas testé :** clics réels, vrai premier lancement (réglages vides), iPhone branché non autorisé, accessoire connecté sans niveau, bouton « ? » dans le menu, macOS 12.
+**Pour tester sans effacer les réglages (Debug seulement) :** arguments `-demoWelcome YES` et `-demoWhatsNew YES`.
+**Prochaine étape :** test par Côme, fusion avec `feat/device-registry` (AirBatteryApp, ContentView), puis PR.
+
+### Suite : page « Appareils » reprise dans la branche (2026-12-28)
+
+- Fusion de `feat/devices-page` (`f8dee96`, puis `fcb55bb`, PR #98, avec #92 à #97). Conflits : `AirBatteryApp.swift` (`pairedAddresses` réglé avant `FirstLaunch.whenReady`), CHANGELOG, DECISIONS, JOURNAL. Tout est gardé des deux côtés.
+- `DeviceVisibility` suit les règles et les identifiants. Textes de `c5da539` (`feat/unified-ui`) repris tels quels ; le code va plus loin : un appareil bloqué n'est plus lu, donc son type vient de `deviceChoices()`, et deux appareils de même nom sont distingués (`DeviceRules.blockedTargets`, testé). **Au rebase de `feat/unified-ui`, garder cette version de `HelpFacts.swift`.**
+- Rapport de bogue : masque aussi les noms du registre (anciens noms compris) et les appareils bloqués vus à proximité ; la ligne des réglages dit « blocked » et « new devices blocked ».
+- Rapport de crash `AirBattery Plus-2026-12-28-111950.ips` (1.14.4, lancée depuis `/private/tmp`) : exception dans `Harness.swift`, un code de rendu temporaire absent du dépôt, pas dans l'app.
+- **Testé :** 118 tests unitaires, `ci-checks.sh`, builds Debug (signé) et Release (non signé). **Pas testé :** l'app n'a pas été lancée depuis la fusion, pour ne pas gêner l'essai de la beta4 ; le bouton « Afficher » sur un appareil bloqué est à cliquer.
+- **Prochaine étape :** PR une fois la #98 fusionnée.
+
+### Suite : retours de relecture de la PR #99 (2026-12-28)
+
+- **Conclusion trop hâtive après une correction :** « Afficher » ou « Activer » relançait les vérifications avant toute lecture, d'où « Cette souris ne donne pas sa batterie ». `DeviceReading.refresh()` relit les appareils Bluetooth (dont 2 h de journaux) après un déblocage, dans l'aide comme dans Réglages › Appareils. Pendant 60 s, un niveau manquant est gris (« pas encore reçu »), sans rapport proposé ; de même pour « Aucun autre Mac connecté » juste après l'activation de Nearcast.
+- **Premier lancement :** `LogReader.run(.bootstrap)` et `IOBluetoothDevice.register` partaient sans attendre la fermeture de l'accueil ; ils passent par `whenReady`. La lecture au réveil de l'écran attend aussi. `startTime` est remis à zéro à ce moment-là, car macOS signale alors les appareils déjà connectés.
+- Un appareil bloqué n'affiche plus « Aucun niveau reçu ».
+- **Testé :** 120 tests unitaires, `ci-checks.sh`, builds Debug et Release. **Pas testé :** l'app n'a pas été lancée (beta4 en cours d'essai).
+- **Deuxième retour :** `DeviceReading` ne fait qu'une relecture à la fois, et une seule autre ensuite si on l'a demandée entre-temps (comme `LogReader`). `BTDBattery.allDevices`, modifié sans verrou depuis plusieurs threads, est protégé par un `NSLock`. Mêmes vérifications, app toujours pas lancée.

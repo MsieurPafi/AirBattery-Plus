@@ -361,6 +361,20 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Précision (2026-12-28, relecture de la #96) :** seules les formes `X.Y.Z` (pour tous) et `X.Y.Z-suffixe` (canal bêta) sont acceptées, par le même contrôle dans les deux scripts (`scripts/check-appcast.py`). Le bouton du site ne propose que les étiquettes `vX.Y.Z`.
 **Validée par Côme :** oui pour la fonction (2026-12-27) ; choix technique de Claude
 
+## D-036 — Aide, rapport de bogue, accueil et nouveautés (lot 1 de la 2.0)   (2026-12-27, statut : acceptée pour le lot et la maquette de H1 ; détails à valider au test)
+**Contexte :** plan de la 2.0, lot « aide et accueil » (H1, H4, H5, H6). Côme a validé le lancement du lot et la maquette de H1.
+**Décision :**
+- **Vérifications en logique pure** (`Shared/Core/MissingDevice.swift`) : des faits en entrée, une liste de points en sortie, sans texte. Un point que l'app ne sait pas vérifier est gris (« Accès au réseau local », nom masqué de type inconnu), jamais vert.
+- **iPhone pas autorisé :** `ideviceinfo` répond en mode simple (`-s`) mais pas en mode jumelé.
+- **Rapport de bogue :** jamais envoyé, ni placé dans l'adresse GitHub ouverte. Les sections n'écrivent que « Device N » ; tout le texte passe ensuite par `Redactor` (noms connus, nom de l'utilisateur, adresses, UDID, IP, code de groupe). Les noms génériques (« iPhone ») restent.
+- **Premier lancement :** reconnu à l'absence de `deviceName`, que l'app écrit à chaque lancement. Les sources et les demandes d'autorisation attendent la fermeture de la fenêtre. L'astuce « BT menu » ne s'affiche pas ce jour-là.
+- **Nouveautés :** une entrée par grosse version dans `Highlights.all` ; dernière version lancée dans `lastVersion`. Un testeur de la bêta 2.0 ne verra donc la fenêtre qu'à sa première bêta.
+- **Catalogue de textes à part** (`Help.xcstrings`), pour ne pas entrer en conflit avec les autres branches. Anglais et français ; le chinois retombe sur l'anglais.
+
+**Mise à jour (2026-12-28) :** `DeviceVisibility` suit les règles de la page « Appareils » (D-037) et les identifiants (D-034). Un appareil bloqué n'est plus lu : son type vient de `deviceChoices()`. Le rapport masque aussi les noms du registre, anciens noms compris.
+**Conséquences :** les valeurs de `HelpStyle` suivent des règles d'interface encore provisoires.
+**Validée par Côme :** lot et maquette de H1, oui (2026-12-27) ; le reste, à voir au test.
+
 ## D-037 — Blocage : un interrupteur par appareil   (2026-12-27, statut : acceptée ; complète D-034)
 **Contexte :** la liste de blocage demandait de taper des noms exacts, et son « mode liste d'autorisation » inversait le sens de la même liste. Maquette validée par Côme pour les fonctions.
 **Décision :** la page « Appareils » remplace « Liste de blocage » : un interrupteur par appareil, « Nouveaux appareils : les afficher / les bloquer », ajout par nom en complément. L'œil du menu propose Masquer (rangé en bas) ou Bloquer (ignoré partout).

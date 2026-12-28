@@ -43,3 +43,31 @@ Pistes **non engagées**. Rien ici ne s'implémente sans le feu vert de Côme.
 | **Écrit le 2026-12-25, pas en ligne** (`site/`, D-033) : site GitHub Pages (page d'accueil EN/FR, captures, bouton de téléchargement), puis lien du dépôt vers ce site (aujourd'hui : page des versions) | Côme, 2026-10-30 | Gain de référencement modéré (page indexée avec son titre, une page par langue) ; à tenir à jour comme le guide ; activer Pages demande l'accord de Côme. Reste : vraie capture de l'app après la 1.15.0, workflow de déploiement, lien du dépôt |
 | Lecture des logs `bluetoothd` (périphériques tiers) : nom de secours `PrNm` quand le nom est `Nm <private>` (vu sur macOS 27.2 le 2026-10-30, sur des lignes « Device found » ; non vérifié sur les lignes « Battery », faute de périphérique tiers lu par les logs) | Claude, 2026-10-30 (PR upstream #191) | Petit changement dans `logReader.sh`, à tester avec un casque ou une enceinte Bluetooth classique |
 | Commande `abt supported` : liste des catégories d'appareils et des modèles d'écouteurs pris en charge (`--json`) | PR upstream #164 (barkleesanders) | À réécrire sur notre code ; liste du guide (`devices.md`) à garder cohérente |
+
+## Contenu de la 2.0 (tri de Côme, 2026-12-27)
+
+Tri fait par Côme sur une liste de 90 idées. Il fixe le contenu de la 2.0, pas le début du développement (D-031, D-032).
+
+| Code | Idée | Dépend de |
+| --- | --- | --- |
+| A1 | Envoi des batteries à Home Assistant par MQTT, avec découverte automatique | #56 |
+| A2 | Sources externes : dossier où d'autres outils déposent un fichier JSON | #56 |
+| A3 | Batteries venues de Home Assistant, par son API ; consommation quasi nulle sur le Mac exigée par Côme | A2 (même modèle d'appareil externe) |
+| C1 | Règle d'alerte pour tous les appareils, avec exceptions (écartée le 2026-10-22, reprise par Côme) | #56 |
+| D1 | Actions Raccourcis, Siri et Spotlight | #56 |
+| E1 | Appareil du widget choisi dans une liste | #56 |
+| E2 | Renommer un appareil et choisir son icône | #56 |
+| E3 | Ordre libre par glisser-déposer | #56 |
+| E12 | Accessibilité (VoiceOver, clavier, contraste) | |
+| F7 | Succès à débloquer | |
+| H1 | Assistant « Pourquoi mon appareil n'apparaît pas ? » (maquette validée) | |
+| H2 | Notarisation, puis Homebrew | compte Apple Developer payant |
+| H4 | Premier lancement guidé | |
+| H5 | Rapport de bogue préparé par l'app, noms et adresses masqués | |
+| H6 | Fenêtre « Nouveautés », une seule fois après une version importante (la fenêtre de mise à jour montre déjà les notes avant) | |
+| H7 | Canal bêta, **dès la 1.16** | |
+| | Unification de l'interface, dernier chantier de la 2.0 | |
+
+Plan (lots, ordre) validé par Côme le 2026-12-27 : identifiants stables et H7 (1.16) ; H1, H4, H5, H6 en parallèle ; E1, E2, E3, C1 ; D1, A2, A1, A3 ; F7, E12 et interface. H2 dès que le compte Apple est ouvert.
+
+**Plus tard, sans engagement :** onglet Apparence, dont le style de la maquette du blocage, qui plaît à Côme en option à côté de l'apparence actuelle.
