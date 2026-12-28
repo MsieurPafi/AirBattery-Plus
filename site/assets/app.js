@@ -11,7 +11,12 @@ en:{pc:'%',date:'en-GB',page:'This page',case:'AirPods Pro (Case)',caseS:'AirPod
  off:n=>n+': unplugged.',low:'Low Battery',lowT:'This page is down to 10%.',plug:'Plug in',full:'Fully Charged',fullT:'This page is full. Scroll back up, it is all green.',
  h:'Quick, plug it in',p:'This page is at 1%. Download the app and everyone gets going again.',h1:'Thanks, much better',p1:"The page is charging. Your Mac's turn.",
  dl:'Download',all:'See all versions on GitHub',free:'Free, for macOS 12 or later',finding:'Looking for the latest version…',started:'Your download is starting. If not, get the DMG from the releases page.',fallback:'Opening the releases page: get the newest DMG there.',copy:'Copy',copied:'Copied',sel:'Selected',
- ok:['The iPhone is charging. It is grateful.',"The Watch is charging. Your steps don't count anymore.",'The case is charging.','The earbuds are back in their case.','The controller is charging. Mandatory break.','The Magic Mouse is charging. On its back, of course.','The iPad is charging.','The Vision Pro is charging. About time.']}
+ ok:['The iPhone is charging. It is grateful.',"The Watch is charging. Your steps don't count anymore.",'The case is charging.','The earbuds are back in their case.','The controller is charging. Mandatory break.','The Magic Mouse is charging. On its back, of course.','The iPad is charging.','The Vision Pro is charging. About time.']},
+'zh-Hans':{pc:'%',date:'zh-CN',page:'此网页',case:'AirPods Pro（充电盒）',caseS:'AirPods（充电盒）',me:'你的真实设备',office:'书房',living:'客厅',
+ off:n=>n+'：已断开电源。',low:'电量不足',lowT:'这个网页的电量已降至 10%。',plug:'充电',full:'充电完成',fullT:'这个网页已充满电。向上滚动看看，一片绿色。',
+ h:'快，给它充电',p:'这个网页只剩 1% 的电量了。下载 App，让大家都恢复活力。',h1:'谢谢，好多了',p1:'网页正在充电。接下来轮到你的 Mac 了。',
+ dl:'下载',all:'在 GitHub 上查看所有版本',free:'免费，适用于 macOS 12 或更高版本',finding:'正在查找最新版本…',started:'下载即将开始。如果没有开始，请前往版本发布页面下载 DMG。',fallback:'正在打开版本发布页面：请在其中下载最新的 DMG。',copy:'拷贝',copied:'已拷贝',sel:'已选中',
+ ok:['iPhone 正在充电。它对你心怀感激。','Apple Watch 正在充电。现在走路可不计步了。','充电盒正在充电。','耳机已放回充电盒。','游戏控制器正在充电。强制休息时间到。','Magic Mouse 正在充电。当然，是肚皮朝天的姿势。','iPad 正在充电。','Vision Pro 正在充电。也该充了。']}
 }[root.lang];
 const pct=n=>Math.round(n)+T.pc,col=n=>n<=10?'#ea4e3d':n<=20?'#fcc70f':'#4ece51';
 const I={
@@ -68,7 +73,7 @@ const notify=(k,t,s,b,f)=>{if(told==k||!$('#pop').hidden)return;told=k;const a=$
 const paint=()=>{const n=Math.round(lvl);root.style.setProperty('--page',mix(lvl));root.style.setProperty('--lvl',col(n));root.style.setProperty('--n',lvl);
  $$('[data-n]').forEach(e=>e.textContent=pct(n));$('.pile .n').textContent=n;
  $$('[data-b]').forEach(e=>{e.style.setProperty('--p',n);e.style.setProperty('--c',col(n));e.classList.toggle('on',plug)});
- const row=(d,l,t)=>d.padEnd(13)+l+'  '+t+'\n',lv=String(n).padStart(3)+'%';
+ const row=(d,l,t)=>`<span class="col">${d}</span>`+l+'  '+t+'\n',lv=String(n).padStart(3)+'%';
  $('pre').innerHTML='<b>$</b> abtp\n'+row('Device','Level ','Status')+row('-------','------','-------')+row(T.page,(n<=10?`<em>${lv}</em>`:lv)+'  ',plug?'+':'-')+row('iPhone',' 82%  ','-')+row('Magic Mouse',' 18%  ','-');
  if(!plug){if(n<=10&&n>1)notify('low',T.low,T.lowT,T.plug,()=>{$('#install').scrollIntoView();setPlug(true)});
   else if(n>12||n<=1){$('#al').hidden=true;if(n>12)told=''}}

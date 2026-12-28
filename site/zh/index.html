@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>AirBattery Plus：在 Mac 上查看所有设备的电量</title>
+<meta name="description" content="免费开源的 Mac App：在菜单栏、程序坞和小组件中查看 AirPods、iPhone、Apple Watch、鼠标和游戏控制器的电量。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://msieurpafi.github.io/AirBattery-Plus/zh/">
+<link rel="alternate" hreflang="en" href="https://msieurpafi.github.io/AirBattery-Plus/"><link rel="alternate" hreflang="fr" href="https://msieurpafi.github.io/AirBattery-Plus/fr/"><link rel="alternate" hreflang="zh-Hans" href="https://msieurpafi.github.io/AirBattery-Plus/zh/"><link rel="alternate" hreflang="x-default" href="https://msieurpafi.github.io/AirBattery-Plus/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://msieurpafi.github.io/AirBattery-Plus/zh/"><meta property="og:title" content="AirBattery Plus：在 Mac 上查看所有设备的电量"><meta property="og:description" content="免费开源的 Mac App：在菜单栏、程序坞和小组件中查看 AirPods、iPhone、Apple Watch、鼠标和游戏控制器的电量。">
+<meta property="og:image" content="https://msieurpafi.github.io/AirBattery-Plus/assets/share-zh.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="bolt" viewBox="0 0 16 22"><path d="M10.6.8 1.3 12.1c-.4.5-.1 1.1.5 1.1h4.6L4.600 20.600c-.2.800.7 1.200 1.200.6L14.900 9.900c.4-.5.1-1.100-.5-1.100H9.700l2.100-7.400c.2-.8-.7-1.200-1.200-.6z"/></symbol></defs></svg>
+
+<header>
+ <a href="#top"><img src="../assets/icon.png" alt=""><b>AirBattery Plus</b></a>
+ <a class="nav" href="#devices">设备</a><a class="nav" href="#mac">在 Mac 上</a><a class="nav" href="#nearcast">Nearcast</a><a class="nav" href="#install">安装</a>
+ <span class="sp"></span>
+ <a href="../" hreflang="en" lang="en">English</a><a href="../fr/" hreflang="fr" lang="fr">Français</a>
+ <button id="mbtn" aria-expanded="false" aria-controls="pop" aria-label="打开电量列表"><span class="num" data-n></span><span class="b" data-b></span></button>
+ <time id="clk"></time>
+</header>
+<div id="pop" hidden role="region" aria-label="电量列表"><button class="x" aria-label="关闭列表"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10" cy="10" r="8.500"/><path d="m7 7 6 6m0-6-6 6"/></svg></button><ul></ul><p>点按设备即可为它充电。</p></div>
+<div id="al" hidden role="status"><img src="../assets/icon.png" alt=""><div><strong></strong><span></span></div><button></button></div>
+
+<main>
+<section id="top">
+ <div class="hero"><h1>所有设备的电量，尽在菜单栏</h1>
+ <div><p class="lead">AirPods、iPhone、Apple Watch、鼠标、游戏控制器……还有这个网页。你一边看，它一边掉电。</p>
+ <div class="cta"><a class="btn" href="#install"><svg><use href="#bolt"/></svg>下载</a><small>免费开源<br>macOS 12 或更高版本</small></div></div></div>
+ <div class="pile" role="img" aria-label="此网页的电量"><i></i><b><span class="n" style="font-size:1em;letter-spacing:inherit">100</span><span>%</span></b><svg viewBox="0 0 16 22"><use href="#bolt"/></svg></div>
+</section>
+
+<section id="devices"><h2>它们都有电池，却都不会及时提醒你。</h2>
+ <p class="lead">AirBattery Plus 可以读取 Apple 设备和许多蓝牙配件的电量，并在电量耗尽前提醒你。点一个设备，给它充电试试。</p>
+ <div class="g"></div><p class="say" role="status"></p></section>
+
+<section id="mac"><h2>就在你平时会看的地方</h2>
+ <figure class="mac" role="img" aria-label="Mac 屏幕演示：指针点按菜单栏中的电池图标，打开设备列表，然后将 iPhone 固定在 AirPods 旁边；屏幕上还有小组件和程序坞图标"><div class="scr">
+  <div class="mb"><b>访达</b></div><div class="ml"><ul></ul></div><i class="rg"></i><svg class="cur" viewBox="0 0 22 30"><path d="M2 2v21l5.200-4.700 3.400 8.200 4.200-1.800-3.400-8H19z" fill="#0b0f0f" stroke="#fff" stroke-width="1.800" stroke-linejoin="round"/></svg><div class="wg"></div><div class="dk"><span></span><span></span><span></span><span></span></div></div></figure>
+ <div class="c3"><div><h3>菜单栏</h3><p>点按一下即可打开列表。固定某个设备后，它会在屏幕顶部拥有自己的图标。</p></div>
+ <div><h3>小组件</h3><p>用小号、中号或大号小组件显示所有设备，也可以用小号小组件只显示你选择的一个设备。</p></div>
+ <div><h3>程序坞</h3><p>App 图标本身就是电量表。</p></div></div>
+ <div class="real"><div><h2>真实界面是这样的</h2><p class="lead">不再是示意图：这就是 App 在浅色和深色模式下的样子。Apple Watch 排在与其配对的 iPhone 下方，耳机排在充电盒下方，你的 Mac 始终位于顶部。</p></div>
+ <div class="caps"><img src="../assets/app-en-light.png" width="352" height="364" loading="lazy" alt="浅色模式下的 AirBattery Plus：设备及其电量列表"><img src="../assets/app-en-dark.png" width="352" height="364" loading="lazy" alt="深色模式下的同一列表"></div></div></section>
+
+<section id="nearcast"><div class="duo"><div><h2>多台 Mac，电量互通</h2><p class="lead">有了 Nearcast，每台 Mac 还能显示其他 Mac 及其设备的电量。iPad 落在客厅，在书房也能看到它的电量。</p><p class="lead">所有数据均经过加密，且只在本地网络中传输。只需一个代码，就能将你的多台 Mac 连接起来。</p></div>
+ <div class="net" role="img" aria-label="两台 Mac 共享电量信息"><div class="lap"><div><ul id="m1"></ul></div><p>书房</p></div><svg class="wv" viewBox="0 0 64 60"><path d="M14 20q8 10 0 20"/><path d="M29 13q13 17 0 34"/><path d="M44 6q18 24 0 48"/></svg><div class="lap"><div><ul id="m2"></ul></div><p>客厅</p></div></div></div></section>
+
+<section id="eco"><div class="eco"><div><h2>快没电了，长话短说</h2><p class="lead">App 也很简单：读取电量，结果只保存在你的 Mac 上。</p>
+ <pre aria-label="abtp 命令示例"></pre><p style="margin-top:12px">在“终端”中使用 <strong>abtp</strong> 命令，也能以表格、JSON 或 CSV 格式查看这些电量。</p></div>
+ <dl><div><dt>0</dt><dd>项使用统计数据被发送</dd></div><div><dt>1</dt><dd>个联网理由：在 GitHub 上检查更新</dd></div><div><dt>¥0</dt><dd>完全免费，并以 AGPL‑3.0 许可证开源</dd></div><div><dt>3</dt><dd>种语言：英文、法文和中文</dd></div></dl></div></section>
+
+<section id="install"><h2 id="it">快，给它充电</h2><p class="lead" id="ip">这个网页只剩 1% 的电量了。下载 App，让大家都恢复活力。</p>
+ <button class="pr" aria-label="为网页接上或断开电源"><svg viewBox="0 0 900 220" fill="none">
+  <g id="fiche"><path d="M-900 150H60c120 0 90-40 200-40h180" stroke="#8b9693" stroke-width="16" stroke-linecap="round"/><path d="M-900 146H60c120 0 90-40 200-40h180" stroke="#c9d3d0" stroke-width="4" stroke-linecap="round"/>
+   <rect x="415" y="92" width="52" height="36" rx="10" fill="#b9c4c1"/><rect x="452" y="54" width="104" height="112" rx="26" fill="#f4f7f6"/><path d="M456 124h100v16c0 14-12 26-26 26h-52c-14 0-22-12-22-26z" fill="#cbd5d2"/><path d="M556 84h50M556 136h50" stroke="#aab5b2" stroke-width="13" stroke-linecap="round"/></g>
+  <rect x="664" y="20" width="136" height="180" rx="34" fill="#f4f7f6"/><path d="M664 150h136v16c0 19-15 34-34 34h-68c-19 0-34-15-34-34z" fill="#d5dedb"/><rect x="684" y="40" width="96" height="140" rx="24" fill="#e3eae8"/>
+  <g id="trous" fill="#0b1716"><circle cx="732" cy="84" r="9"/><circle cx="732" cy="136" r="9"/></g>
+  <g id="eclair"><circle cx="732" cy="110" r="42" fill="#062e2c"/><svg x="714" y="85" width="36" height="50" viewBox="0 0 16 22"><use href="#bolt" fill="#8defb2"/></svg></g></svg></button>
+ <div class="dl"><a class="btn" id="go" href="https://github.com/MsieurPafi/AirBattery-Plus/releases"><svg><use href="#bolt"/></svg><span>下载</span></a><span id="note">免费，适用于 macOS 12 或更高版本</span><button class="l" id="off" hidden>断开网页电源</button></div>
+ <ol class="st"><li><h3>拖移</h3><p>打开 DMG，将 AirBattery Plus 拖到“应用程序”文件夹。</p></li><li><h3>允许</h3><p>此 App 尚未经过 Apple 公证。首次打开时，请前往“系统设置 › 隐私与安全 › 仍要打开”。</p></li><li><h3>查看</h3><p>大多数设备会自动显示。对于 iPhone、iPad 和 Apple Watch，请先用 USB 连接一次 iPhone 或 iPad，轻点“信任”，然后在“访达”中开启 Wi-Fi 显示。<a href="https://github.com/MsieurPafi/AirBattery-Plus/blob/main/docs/guide/en/devices.md#iphone-ipad-and-apple-watch">查看步骤（英文）</a></p></li></ol>
+ <div class="cmd"><div>在“终端”中运行一次以下命令，然后重新启动 App，它便可以自动更新：<code id="cmd">xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"</code></div><button id="cp">拷贝</button></div>
+</section></main>
+<footer><div><p>AirBattery Plus 是 lihaoyun6 所开发的 <a href="https://github.com/lihaoyun6/AirBattery">AirBattery</a> 的一个持续维护的分支。本项目为独立项目，与 Apple 无关。本页显示的电量仅为示例。</p>
+<p>本项目的维护者不懂中文，中文翻译由 AI 完成。如果你发现错误或不自然的表达，欢迎在 <a href="https://github.com/MsieurPafi/AirBattery-Plus/issues">GitHub</a> 上告诉我们，中文或英文均可。</p>
+<nav><a href="https://github.com/MsieurPafi/AirBattery-Plus">GitHub</a><a href="https://github.com/MsieurPafi/AirBattery-Plus/blob/main/docs/guide/en/README.md">使用指南（英文）</a><a href="https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md">更新日志（英文）</a></nav></div></footer>
+<script src="../assets/app.js"></script>
+</body></html>
