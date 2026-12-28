@@ -453,13 +453,12 @@ class AirBatteryModel {
         let revList = ud.object(forKey: "revListOnWidget") as? Bool ?? false
         
         let sorted = (ud.string(forKey: "sortDevices") ?? "default") != "default"
-        var devices = getAll(reverse: revList && !sorted)
+        let listed = getAll(reverse: revList && !sorted)
         let ibStatus = InternalBattery.status
-        if ibStatus.hasBattery { devices.insert(ib2ab(ibStatus), at: 0) }
-        let read = devices
-        let kept = remainingLevels()
-        if !kept.isEmpty { devices = DeviceOrder.nested(devices + kept, thisMac: ud.string(forKey: "deviceName")) }
-        devices = withLooks(sortForDisplay(devices, reversed: revList))
+        let mac = ibStatus.hasBattery ? ib2ab(ibStatus) : nil
+        let read = (mac.map { [$0] } ?? []) + listed
+        let all = KeptLevels.list(mac: mac, read: listed, kept: remainingLevels(), thisMac: ud.string(forKey: "deviceName"))
+        let devices = withLooks(sortForDisplay(all, reversed: revList))
 
         let signature = devices.map { "\($0.deviceID)|\($0.deviceName)|\($0.displayName)|\($0.chosenIcon ?? "")|\($0.deviceType)|\($0.deviceModel ?? "")|\($0.batteryLevel)|\($0.isCharging)|\($0.isCharged)|\($0.isPaused)|\($0.acPowered)|\($0.lowPower)|\($0.parentName)" }.joined(separator: "\n")
         let now = Date().timeIntervalSince1970

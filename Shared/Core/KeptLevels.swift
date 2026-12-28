@@ -37,6 +37,12 @@ enum KeptLevels {
         }
     }
 
+    /// The widgets' list: this Mac first, then the devices read and the kept ones, each with its
+    /// parent. The Mac is added last, or its Magic peripherals would go above it (`nested`).
+    static func list<D: DatedDevice>(mac: D?, read: [D], kept: [D], thisMac: String?) -> [D] {
+        return (mac.map { [$0] } ?? []) + (kept.isEmpty ? read : DeviceOrder.nested(read + kept, thisMac: thisMac))
+    }
+
     /// Whether the row of a device just read takes the place of a kept one: the same device, or
     /// for AirPods the same part, which is a pair or two earbuds.
     private static func replaces<D: DatedDevice>(_ new: D, _ old: D) -> Bool {

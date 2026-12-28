@@ -53,4 +53,18 @@ final class KeptLevelsTests: XCTestCase {
         XCTAssertEqual(names(split, read: [row("a:left")]), ["a:case", "a:right"])
         XCTAssertEqual(names(split, read: [row("a")]), [])
     }
+
+    func testThisMacStaysAboveItsPeripherals() {
+        let mac = row(nil, "MacBook", deviceID: DeviceOrder.macID)
+        var mouse = row("m", "Magic Mouse"), watch = row("w", "Watch")
+        mouse.parentName = "MacBook"
+        watch.parentName = "iPhone"
+        func ids(_ mac: Row?, _ read: [Row], _ kept: [Row]) -> [String] {
+            return KeptLevels.list(mac: mac, read: read, kept: kept, thisMac: "MacBook").map { $0.deviceID }
+        }
+        XCTAssertEqual(ids(mac, [mouse, row("h")], [watch, row("p", "iPhone")]), [DeviceOrder.macID, "m", "h", "p", "w"])
+        XCTAssertEqual(ids(mac, [row("h")], [mouse]), [DeviceOrder.macID, "m", "h"])
+        XCTAssertEqual(ids(mac, [mouse], []), [DeviceOrder.macID, "m"])
+        XCTAssertEqual(ids(nil, [row("h")], [mouse]), ["m", "h"]) // a Mac without a battery
+    }
 }
