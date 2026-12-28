@@ -1735,3 +1735,17 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Non testé sur appareil réel :** ces corrections, y compris le changement de nom d'un appareil lu seulement en Bluetooth LE.
 - **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») ne doit **pas** passer `successor` à `bound` : comme pour les masqués, un iPhone bloqué ferait disparaître celui de même nom dont on se sert.
 - **Seconde relecture :** la reprise des réglages est limitée aux appareils à UDID, et ne vaut plus pour les masqués.
+
+## 2026-12-28 — Site : vraies captures et déploiement automatique
+
+**Contexte :** PR #92 fusionnée (`main` @ `552f624`). Côme choisit la mise en ligne « avec une vraie capture ». Branche `feature/project-thread-5ct4l0`.
+
+**Fait :**
+- **Captures** prises sur le Mac de Côme, code de la 1.15.0 (`552f624`), mode démo : `site/assets/app-{fr,en}-{light,dark}.png`, 704 × 728 px. L'app installée (1.16.0-beta3, 1153) n'a pas été quittée : copie temporaire avec un identifiant à part, sans scan réel, ni Nearcast, ni widget, supprimée ensuite. Son icône n'apparaissait pas dans la barre des menus (Thaw probable, non vérifié) : la copie a ouvert la liste elle-même, sur un fond uni.
+- Nouveau bloc « Et en vrai, ça donne ça » dans les deux langues. Lien vers le site dans les README.
+- `.github/workflows/pages.yml` : publie `site/` quand il change sur `main` (machine Linux, sans build), actions épinglées par commit.
+
+**Échecs :** l'API GitHub Pages n'est pas accessible depuis le conteneur : Côme choisit la source « GitHub Actions » lui-même dans les réglages du dépôt, **avant** la fusion, sinon le premier déploiement échoue.
+**Testé :** Chromium en 1280, 720 et 390 px : images chargées, aucune erreur JavaScript, pas de défilement horizontal. Le workflow ne peut être essayé qu'après la fusion.
+**Crashs :** aucun rapport de l'app installée.
+**Prochaine étape :** `mac-check`, activation de Pages, fusion, contrôle du site en ligne, puis lien du dépôt vers le site.
