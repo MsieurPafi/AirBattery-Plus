@@ -21,4 +21,10 @@ final class WidgetChoiceTests: XCTestCase {
         XCTAssertNil(index("b", paired))
         XCTAssertNil(index("nearcast:MacBook", paired))
     }
+
+    func testOfferedDevices() {
+        let known = [WidgetChoice.Known(id: "a"), .init(id: "b", isBlocked: true), .init(id: "c", isHiddenInMenu: true), .init(id: "d"), .init(id: "e")]
+        XCTAssertEqual(WidgetChoice.offered(known, listed: []), [0, 3, 4])
+        XCTAssertEqual(WidgetChoice.offered(known, listed: ["d", "e:case", "e:pods"]), [0])
+    }
 }

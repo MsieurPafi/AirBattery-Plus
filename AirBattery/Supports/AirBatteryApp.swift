@@ -250,8 +250,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 Log.nearcast.error("Failed to create the Nearcast folder: \(String(describing: error), privacy: .public)")
             }
         } else {
-            let oldFiles = getFiles(withExtension: "json", in: ncFolder)
-            for url in oldFiles { try? fd.removeItem(at: url) }
+            AirBatteryModel.keepNearcastFiles(nearCast)
         }
         
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
@@ -302,6 +301,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             AirBatteryModel.writeData(force: true)
             _ = AirBatteryModel.singleDeviceName()
+            _ = AirBatteryModel.takeWidgetReloadNeeded()
             WidgetCenter.shared.reloadAllTimelines()
         }
         
@@ -617,6 +617,7 @@ final class Scheduler {
 
     func start() {
         let interval = TimeInterval(60 * max(updateInterval, 1))
+        AirBatteryModel.deviceReturned = { [weak self] in self?.reloadWidgetsSoon() }
         every(300) { batteryAlert() }
         every(60) { bindDeviceSettings() }
         every(interval) {
@@ -633,6 +634,27 @@ final class Scheduler {
         // fresh before each widget reload.
         every(interval * 0.4) { self.dataQueue.async { AirBatteryModel.writeData() } }
         every(interval + Double(Int(arc4random_uniform(19)) - 9)) { self.broadcastNearcast() }
+    }
+
+    private var reloadPlanned = false
+    private var lastSoonReload = Date.distantPast
+
+    /// A device is back: its widgets don't wait for the next interval. Devices often come back
+    /// together (launch, wake): one reload for all, and at most four a minute.
+    func reloadWidgetsSoon() {
+        DispatchQueue.main.async {
+            if self.reloadPlanned { return }
+            self.reloadPlanned = true
+            let delay = max(3, 15 + self.lastSoonReload.timeIntervalSinceNow)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                self.reloadPlanned = false
+                self.lastSoonReload = Date()
+                self.dataQueue.async {
+                    AirBatteryModel.writeData()
+                    if widgetInterval != -1 && AirBatteryModel.takeWidgetReloadNeeded() { WidgetCenter.shared.reloadAllTimelines() }
+                }
+            }
+        }
     }
 
     private func every(_ seconds: TimeInterval, _ work: @escaping () -> Void) {

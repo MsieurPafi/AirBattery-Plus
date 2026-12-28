@@ -353,11 +353,10 @@ struct batteryWidgetEntryView2: View {
             switch entry.family {
             case .systemSmall:
                 if #available(macOS 14, *) {
-                    let item = entry.chosen ?? entry.data.device(named: entry.deviceName)
-                    singleBatteryWidgetEntryView(entry: entry, item: item, deviceName: entry.deviceName, warringText: "Right click to configure".local)
+                    singleBatteryWidgetEntryView(entry: entry, item: entry.chosen, deviceName: entry.deviceName, warringText: "Right click to configure".local)
                 } else {
                     let deviceName = AirBatteryModel.singleDeviceName()
-                    let item = entry.data.device(named: deviceName)
+                    let item = WidgetDevices().named(deviceName)
                     singleBatteryWidgetEntryView(entry: entry, item: item, deviceName: deviceName, warringText: "Select a Device in Preferences".local)
                 }
             case .systemMedium:

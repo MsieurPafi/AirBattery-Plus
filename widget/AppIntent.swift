@@ -24,6 +24,16 @@ struct ConfigurationAppIntent: WidgetConfigurationIntent {
 
     static var parameterSummary: some ParameterSummary { Summary { \.$device } }
 
+    /// The device chosen in the list, else the one with the name typed before 1.16. Nil if it is
+    /// blocked, or unknown.
+    var shownDevice: Device? {
+        let devices = WidgetDevices()
+        return device.map { devices.shown($0.id) } ?? devices.named(deviceName)
+    }
+
+    /// Without effect once a device is chosen in the list.
+    var typedName: String { return device == nil ? deviceName : "" }
+
     init(deviceName: String) {
         self.deviceName = deviceName
     }
@@ -92,7 +102,7 @@ struct WidgetDevices {
     private let remote: [(mac: String, devices: [Device])]
 
     init() {
-        remote = getFiles(withExtension: "json", in: ncFolder).map { url in
+        remote = (getFiles(withExtension: "json", in: ncFolder) + AirBatteryModel.keptNearcastFiles()).map { url in
             let devices = AirBatteryModel.readData(url: url).map { device in
                 var device = device
                 device.isRemote = true
@@ -100,10 +110,12 @@ struct WidgetDevices {
             }
             return (devices.first { $0.deviceID == DeviceOrder.macID }?.deviceName ?? "", devices)
         }
-        listed = AirBatteryModel.readData() + getFiles(withExtension: "json", in: ncFolder).flatMap { AirBatteryModel.ncGetAll(url: $0, fromWidget: true) }
-        known = AirBatteryModel.knownDevices()
-        let ids = Set(listed.compactMap { $0.target.whole.id })
-        all = listed.filter { $0.hasBattery } + known.filter { !$0.isHidden && !ids.contains($0.stableID ?? "") }
+        listed = AirBatteryModel.readData() + AirBatteryModel.nearcastForWidgets()
+        let known = AirBatteryModel.knownDevices()
+        self.known = known
+        let offered = WidgetChoice.offered(known.map { WidgetChoice.Known(id: $0.stableID ?? "", isBlocked: $0.isHidden, isHiddenInMenu: $0.isHiddenInMenu == true) },
+                                           listed: listed.compactMap { $0.stableID })
+        all = listed.filter { $0.hasBattery } + offered.map { known[$0] }
     }
 
     /// The chosen device to show: not a blocked one.
@@ -124,10 +136,27 @@ struct WidgetDevices {
             }
             return device
         }
-        var device = remote.flatMap { $0.devices }.first { $0.choiceID == id }
-        device?.hasBattery = false
-        device?.batteryLevel = 0
-        device?.isCharging = 0
+        return remote.flatMap { $0.devices }.first { $0.choiceID == id }.map(withoutLevel)
+    }
+
+    /// For a widget set by name: the device, without a level when it isn't listed. Nil if no known
+    /// device has this name, or if it is blocked.
+    func named(_ name: String) -> Device? {
+        if let device = listed.device(named: name) { return device }
+        let whole = DevicePart.wholeName(name)
+        if let device = known.device(named: whole), let id = device.stableID {
+            let part = DevicePart.allCases.first { DeviceIdentity.sameName($0.name(of: whole), name) } ?? .main
+            return shown(DeviceRegistry.stableID(record: id, part: part))
+        }
+        return remote.flatMap { $0.devices }.device(named: name).map(withoutLevel)
+    }
+
+    private func withoutLevel(_ device: Device) -> Device {
+        var device = device
+        device.hasBattery = false
+        device.batteryLevel = 0
+        device.isCharging = 0
+        device.acPowered = false
         return device
     }
 

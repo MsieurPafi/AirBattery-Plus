@@ -14,6 +14,20 @@ enum WidgetChoice {
         return stableID ?? (isRemote ? "nearcast:" + name : deviceID)
     }
 
+    /// A device the app knows, seen or not.
+    struct Known {
+        var id: String
+        var isBlocked = false
+        var isHiddenInMenu = false
+    }
+
+    /// The known devices to offer after the listed ones: not the blocked ones, nor those hidden
+    /// in the menu, whose level the widgets don't get.
+    static func offered(_ known: [Known], listed: [String]) -> [Int] {
+        let ids = Set(listed.compactMap { EntryTarget(name: "", id: $0).whole.id })
+        return known.indices.filter { !known[$0].isBlocked && !known[$0].isHiddenInMenu && !ids.contains(known[$0].id) }
+    }
+
     /// The chosen device in the list. AirPods come and go as a case, a pair or two earbuds: when
     /// the chosen part isn't listed, the one that stands for it.
     static func index(of id: String, in list: [(id: String, level: Int)]) -> Int? {
