@@ -98,6 +98,7 @@ struct WidgetDevices {
     /// Also the ones this Mac knows but doesn't see at the moment, without a level.
     let all: [Device]
     private let known: [Device]
+    private let rules = AirBatteryModel.nearcastFilter().deviceRules
     /// The other Macs' files, even when they no longer send anything, with the Mac's name.
     private let remote: [(mac: String, devices: [Device])]
 
@@ -115,13 +116,23 @@ struct WidgetDevices {
         self.known = known
         let offered = WidgetChoice.offered(known.map { WidgetChoice.Known(id: $0.stableID ?? "", isBlocked: $0.isHidden, isHiddenInMenu: $0.isHiddenInMenu == true) },
                                            listed: listed.compactMap { $0.stableID })
-        all = listed.filter { $0.hasBattery } + offered.map { known[$0] }
+        let rules = self.rules
+        all = listed.filter { $0.hasBattery && !Self.isBlocked($0, rules) } + offered.map { known[$0] }
+    }
+
+    private static func isBlocked(_ device: Device, _ rules: DeviceRules) -> Bool {
+        return WidgetChoice.isBlocked(name: device.deviceName, isRemote: device.isRemote == true, isHidden: device.isHidden, rules: rules)
+    }
+
+    private func unlessBlocked(_ device: Device?) -> Device? {
+        return device.flatMap { Self.isBlocked($0, rules) ? nil : $0 }
     }
 
     /// The chosen device to show: not a blocked one.
-    func shown(_ id: String) -> Device? { return device(id).flatMap { $0.isHidden ? nil : $0 } }
+    func shown(_ id: String) -> Device? { return unlessBlocked(device(id)) }
 
-    /// The chosen device, without a level when it isn't listed. Nil if nothing is known of it.
+    /// The chosen device, even blocked, without a level when it isn't listed. Nil if nothing is
+    /// known of it.
     func device(_ id: String) -> Device? {
         if let index = WidgetChoice.index(of: id, in: listed.map { ($0.choiceID, $0.batteryLevel) }) { return listed[index] }
         if var device = known.first(where: { $0.stableID == EntryTarget(name: "", id: id).whole.id }) {
@@ -142,13 +153,13 @@ struct WidgetDevices {
     /// For a widget set by name: the device, without a level when it isn't listed. Nil if no known
     /// device has this name, or if it is blocked.
     func named(_ name: String) -> Device? {
-        if let device = listed.device(named: name) { return device }
+        if let device = listed.device(named: name) { return unlessBlocked(device) }
         let whole = DevicePart.wholeName(name)
         if let device = known.device(named: whole), let id = device.stableID {
             let part = DevicePart.allCases.first { DeviceIdentity.sameName($0.name(of: whole), name) } ?? .main
             return shown(DeviceRegistry.stableID(record: id, part: part))
         }
-        return remote.flatMap { $0.devices }.device(named: name).map(withoutLevel)
+        return unlessBlocked(remote.flatMap { $0.devices }.device(named: name).map(withoutLevel))
     }
 
     private func withoutLevel(_ device: Device) -> Device {

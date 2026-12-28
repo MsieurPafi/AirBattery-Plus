@@ -27,4 +27,19 @@ final class WidgetChoiceTests: XCTestCase {
         XCTAssertEqual(WidgetChoice.offered(known, listed: []), [0, 3, 4])
         XCTAssertEqual(WidgetChoice.offered(known, listed: ["d", "e:case", "e:pods"]), [0])
     }
+
+    func testBlockedDevices() {
+        func isBlocked(_ name: String, isRemote: Bool = true, isHidden: Bool = false, _ rules: DeviceRules) -> Bool {
+            return WidgetChoice.isBlocked(name: name, isRemote: isRemote, isHidden: isHidden, rules: rules)
+        }
+        let rules = DeviceRules(rules: [DeviceRule(name: "Kitchen iPad", isBlocked: true), DeviceRule(name: "AirPods", isBlocked: true)])
+        XCTAssertTrue(isBlocked("Kitchen iPad", rules))
+        XCTAssertTrue(isBlocked("AirPods (Case)", rules))
+        XCTAssertFalse(isBlocked("Other iPad", rules))
+        XCTAssertFalse(isBlocked("Other iPad", isHidden: true, rules)) // the other Mac's own flag
+        XCTAssertTrue(isBlocked("Other iPad", DeviceRules(blocksNew: true)))
+        // This Mac's devices: what the app wrote
+        XCTAssertFalse(isBlocked("Kitchen iPad", isRemote: false, rules))
+        XCTAssertTrue(isBlocked("Mouse", isRemote: false, isHidden: true, rules))
+    }
 }

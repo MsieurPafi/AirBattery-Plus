@@ -28,6 +28,12 @@ enum WidgetChoice {
         return known.indices.filter { !known[$0].isBlocked && !known[$0].isHiddenInMenu && !ids.contains(known[$0].id) }
     }
 
+    /// Whether a widget leaves out a chosen device. For this Mac's devices, the app writes it
+    /// (`isHidden`). Another Mac's file doesn't know this Mac's rules, which go by name.
+    static func isBlocked(name: String, isRemote: Bool, isHidden: Bool, rules: DeviceRules) -> Bool {
+        return isRemote ? rules.isBlocked(EntryTarget(name: name, isRemote: true)) : isHidden
+    }
+
     /// The chosen device in the list. AirPods come and go as a case, a pair or two earbuds: when
     /// the chosen part isn't listed, the one that stands for it.
     static func index(of id: String, in list: [(id: String, level: Int)]) -> Int? {
