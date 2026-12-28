@@ -2032,3 +2032,11 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **Version 1.16.0 (1160)** préparée sur la branche `release/1.16.0`, **pas poussée** : commit de version `caba124` (c'est lui que le tag `v1.16.0` doit viser), changelog daté, notes de version dans `build/release-notes-1.16.0.md`.
 - **DMG final `build/AirBattery-Plus-1.16.0.dmg`**, SHA-256 `32e7b00ba3d6c7e1eda944ac54f82530de250e43509a9cb506c6f571e2446a40`, 14 340 229 octets. Build Release refait à neuf depuis `caba124`. Contrôlé : signature, exigence de signature de l'app installée, widget 1160, flux et clé du fork, deux architectures, pas de mode démo, « min » en chinois. 141 tests et `ci-checks.sh` passent.
 - **Reste :** essai de Côme, puis, chaque fois avec son accord : pousser la branche, release et tag avec ce DMG exact, `scripts/update-appcast.sh` et PR de version, puis le site chinois (`feat/chinese-website`, à poser d'abord sur `main`).
+
+### Suite : 1.16.0 publiée (2026-12-28)
+
+- **Essayée par Côme**, puis installation contrôlée : 1.16.0 (1160) dans `/Applications`, même contenu et même empreinte de code que l'app du DMG final.
+- **Release [v1.16.0](https://github.com/MsieurPafi/AirBattery-Plus/releases/tag/v1.16.0)** (pre-release, tag sur `caba124`), avec l'accord de Côme. DMG retéléchargé : somme SHA-256 identique.
+- **Flux :** `appcast.xml` reçoit la 1.16.0, canal normal, signature EdDSA vérifiée sur le DMG retéléchargé. La mise à jour n'est proposée qu'une fois la PR de version fusionnée.
+- **Non testé :** la mise à jour depuis la 1.15.0 par Sparkle.
+- **Prochaine étape :** fusion de la PR de version (accord de Côme), contrôle du flux en ligne, puis site chinois (`feat/chinese-website`).
