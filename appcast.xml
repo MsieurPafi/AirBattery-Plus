@@ -3,6 +3,48 @@
     <channel>
         <title>AirBattery Plus</title>
         <item>
+            <title>1.16.0</title>
+            <pubDate>Mon, 28 Dec 2026 15:06:26 +0100</pubDate>
+            <link>https://github.com/MsieurPafi/AirBattery-Plus</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>1160</sparkle:version>
+            <sparkle:shortVersionString>1.16.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>New</h3>
+<ul>
+<li><strong>Choose a device's name and icon</strong>: the pencil in <strong>Settings › Devices</strong>, or a right-click on a device in the menu. The name shows everywhere in the app and stays on this Mac; <code>abtp --json</code> adds the device's own as <code>realName</code>.</li>
+<li><strong>Put the devices in your own order</strong>: drag them in <strong>Settings › Devices</strong>, or use the arrow keys. The menu, the Dock and the widgets follow. The sort setting is now there too, as <strong>Order</strong>.</li>
+<li><strong>A widget with the devices you choose, in the order you choose</strong> (macOS 14 and later): medium, up to 4, or large, up to 8. The single device widget now offers a list instead of a name to type; one already set up keeps its device.</li>
+<li><strong>Beta versions, if you want them</strong>: Settings › General › <strong>Receive beta versions</strong> (off by default).</li>
+<li><strong>"Why isn't my device showing?"</strong> (the <strong>?</strong> in the menu, or <strong>Settings › General › Help</strong>): choose a kind of device, and the app checks the usual causes and offers a fix for each.</li>
+<li><strong>Bug reports prepared by the app</strong>, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.</li>
+<li><strong>Welcome window on a first launch</strong>: what to look for, what macOS will ask and why, and how to add an iPhone, an Apple Watch or an Apple Pencil. macOS's permission requests now come after it.</li>
+<li><strong>"What's New" window</strong>, once, after a big update.</li>
+<li><strong>The whole app in Chinese</strong>, simplified and traditional, help and welcome windows included. The maintainer doesn't read Chinese: if something reads wrong, please <a href="https://github.com/MsieurPafi/AirBattery-Plus/issues">open an issue</a>. 如果发现翻译错误，欢迎提交 issue，中文或英文均可。</li>
+</ul>
+<h3>Changes</h3>
+<ul>
+<li><strong>One button for a device's actions</strong>: on hover, the menu keeps the level, shows the last reading beside it, and replaces the row of buttons with a single <strong>…</strong>. It opens the same menu as a right-click, which now has every action, <strong>Block</strong> included.</li>
+<li><strong>The app is in the Dock and in ⌘-Tab while one of its windows is open</strong>, even when it only shows in the menu bar, so that you can get back to it.</li>
+<li><strong>The settings can be minimized</strong> to the Dock, with the yellow button or ⌘M; a click on the app's icon brings them back. Not when the app is set to show nowhere.</li>
+<li><strong>One look for every window</strong>: the settings, the battery alerts and the help windows share the same rows, switches and buttons. The settings scroll when a page is long, their options have shorter names and explain themselves without a tooltip, and a <strong>Learn more</strong> link opens the guide where needed. Every option and its value are kept.</li>
+<li><strong>Battery alerts have a new window</strong>: a slider for each level, <strong>Esc</strong> to cancel and <strong>Return</strong> to save.</li>
+<li><strong>Copying a device's name shows "Copied" in its row</strong> for two seconds, instead of a message to close.</li>
+<li><strong>No more tips at launch</strong>: the welcome window and the settings now say the same things.</li>
+<li><strong>The Blocklist page is now "Devices"</strong>: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces <strong>Allowlist Mode</strong>. A device's actions in the menu now offer <strong>Hide</strong> or <strong>Block</strong>. Existing lists are kept.</li>
+<li><strong>Renaming a device no longer loses its settings</strong>: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.</li>
+<li><strong>Two devices with the same name each have their own row</strong>, and an Apple Watch stays under its own iPhone.</li>
+<li><strong><code>abtp --json</code> gives each device a permanent <code>id</code></strong>, which stays the same when the device is renamed.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li><strong>Widgets no longer lose a device when the app opens</strong>: they keep its last level until it is read again, for 20 minutes at most, the devices of other Macs too, and update as soon as it is back. A device they know but don't see shows its name and "–" instead of "Searching".</li>
+<li><strong>The Settings window can no longer open blank or with its top cut off</strong> when a page is taller than the window.</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/MsieurPafi/AirBattery-Plus/releases/download/v1.16.0/AirBattery-Plus-1.16.0.dmg" length="14340229" type="application/octet-stream" sparkle:edSignature="Z7vaBci1JSjuwDVcmezuiz/nfKEOdkqSNEY8+ObIJQGCqndhWwQBfJw3IMS2SRqoyg2ngMk8cg9Z7tpT/SzYCQ=="/>
+        </item>
+        <item>
             <title>1.15.0</title>
             <pubDate>Sun, 27 Dec 2026 12:57:42 +0100</pubDate>
             <link>https://github.com/MsieurPafi/AirBattery-Plus</link>
