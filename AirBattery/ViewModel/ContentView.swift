@@ -568,6 +568,7 @@ struct popover: View {
                                         hidden2.append(index)
                                         AirBatteryModel.DeviceList.hidden.remove(hiddenDevices[index])
                                         refreshPinnedBar()
+                                        Scheduler.shared.updateWidgetsNow()
                                     }, label: {
                                         Image(getDeviceIcon(hiddenDevices[index]))
                                             .resizable()
