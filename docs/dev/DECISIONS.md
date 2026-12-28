@@ -381,3 +381,17 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Pourquoi :** des règles explicites, bloqué ou affiché, gardent leur sens quand on change le choix des nouveaux appareils.
 **Conséquences :** en passant à « Les bloquer », les appareils connus restent affichés. En revenant à « Les afficher », seuls ceux bloqués volontairement le restent. Un appareil pas vu depuis 60 jours, sans règle, quitte la page. Revenir à une ancienne version garde la liste. La page prendra le style commun avec les autres (fil « Unifier l'interface de l'app »).
 **Validée par Côme :** oui pour les fonctions (2026-12-27)
+
+## D-038 — Une seule interface pour toutes les fenêtres   (2026-12-27, statut : acceptée)
+**Contexte :** la maquette de la page « Appareils » a montré les défauts du reste : cases à cocher et interrupteurs mélangés, bulles ⓘ, marges différentes, pages coupées. Demande de Côme pour la 2.0.
+**Options envisagées :** A. tout refaire, menu compris / B. garder le menu, unifier les fenêtres / C. corriger page par page.
+**Décision :** B, choix de Côme : « Le menu garde son look, détails corrigés. Réglages, alertes et petites fenêtres passent au style de la maquette. »
+- **Un seul jeu de composants**, `AirBattery/Supports/Interface.swift` : cartes, lignes (titre, détail, commande à droite), interrupteurs, barre de boutons, symboles d'état. Aucune taille en dur dans les écrans.
+- **Une page prend la taille qu'on lui donne et défile.** Elle ne doit jamais imposer sa hauteur à la fenêtre (COMPAT note 18).
+- Plus de bulle ⓘ : un détail de deux lignes au plus en français, et un lien « En savoir plus » vers le guide si besoin.
+- Fenêtre des Réglages : 670 × 500 (640 prévus), pour lire « Barre des menus et Dock » en entier dans la barre latérale.
+- L'option des versions bêta reste visible quand les mises à jour sont bloquées : la page défile, la contrainte notée dans D-035 n'existe plus.
+- Les astuces affichées au lancement sont retirées : l'accueil et les Réglages disent la même chose.
+
+**Conséquences :** les clés et les valeurs des réglages ne changent pas ; des noms d'options changent, donc le guide aussi. Tout nouvel écran passe par ces composants. Menu, Dock et widgets gardent leur propre style.
+**Validée par Côme :** oui (2026-12-27), direction puis rendu, essayé dans la 1.16.0-beta2.

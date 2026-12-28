@@ -14,10 +14,18 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Changes
 
+- **One look for every window**: the settings, the battery alerts and the help windows share the same rows, switches and buttons. The settings scroll when a page is long, their options have shorter names and explain themselves without a tooltip, and a **Learn more** link opens the guide where needed. Every option and its value are kept.
+- **Battery alerts have a new window**: a slider for each level, **Esc** to cancel and **Return** to save.
+- **Copying a device's name shows "Copied" in its row** for two seconds, instead of a message to close.
+- **No more tips at launch**: the welcome window and the settings now say the same things.
 - **The Blocklist page is now "Devices"**: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces **Allowlist Mode**. The eye button in the menu now offers **Hide** or **Block**. Existing lists are kept.
 - **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
 - **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
 - **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
+
+### Fixes
+
+- **The Settings window can no longer open blank or with its top cut off** when a page is taller than the window.
 
 ## 1.15.0 — 2026-12-27 (pre-release)
 

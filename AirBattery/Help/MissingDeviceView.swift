@@ -23,33 +23,36 @@ struct MissingDeviceView: View {
         if let kind = kind {
             result(kind)
         } else {
-            HelpPage(title: "Why isn’t my device showing?".help, subtitle: "Choose the device you’re looking for.".help) {
-                HelpCard(items: MissingDeviceKind.allCases) { kind in
-                    Button(action: { check(kind) }) {
-                        HStack {
-                            Text(kind.title).font(.system(size: HelpStyle.textSize))
-                            Spacer()
-                            Image(systemName: "chevron.right")
-                                .font(.system(size: 11, weight: .semibold))
-                                .foregroundColor(.secondary)
-                                .accessibilityHidden(true)
+            Page(title: "Why isn’t my device showing?".help, subtitle: "Choose the device you’re looking for.".help) {
+                Card {
+                    ForEach(MissingDeviceKind.allCases, id: \.self) { kind in
+                        Button(action: { check(kind) }) {
+                            Row(title: kind.title) {
+                                Image(systemName: "chevron.right")
+                                    .font(.system(size: Style.detailSize, weight: .semibold))
+                                    .foregroundColor(.secondary)
+                                    .accessibilityHidden(true)
+                            }
+                            .contentShape(Rectangle())
                         }
-                        .contentShape(Rectangle())
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
-            } buttons: { EmptyView() }
+            }
         }
     }
 
     @ViewBuilder private func result(_ kind: MissingDeviceKind) -> some View {
         let done = checking ? nil : diagnosis
-        HelpPage(title: done?.title ?? kind.title, subtitle: done?.subtitle ?? "Checking…".help) {
+        Page(title: done?.title ?? kind.title, subtitle: done?.subtitle ?? "Checking…".help) {
             if let done = done {
-                HelpCard(items: done.items) { item in
-                    HelpRow(symbol: item.status.symbol, color: item.status.color, symbolLabel: item.status.label,
-                            title: item.title(kind, done.facts), detail: item.detail(kind, done.facts)) {
-                        if let action = item.action { button(action, item, kind) }
+                // One blue button at most: the first thing to fix, unless the report is the way out
+                let main = done.needsReport ? nil : done.items.firstIndex { $0.status == .problem && $0.action != nil }
+                Card {
+                    ForEach(done.items.indices, id: \.self) { index in
+                        let item = done.items[index]
+                        Row(symbol: item.status.symbol.name, color: item.status.symbol.color, symbolLabel: item.status.label,
+                            title: item.title(kind, done.facts), detail: item.detail(kind, done.facts), below: button(item.action, isMain: index == main, kind))
                     }
                 }
             } else {
@@ -67,14 +70,15 @@ struct MissingDeviceView: View {
         }
     }
 
-    @ViewBuilder private func button(_ action: DiagnosticItem.Action, _ item: DiagnosticItem, _ kind: MissingDeviceKind) -> some View {
-        let label = Button(action.title) {
-            if action.perform() { check(kind) }
+    @ViewBuilder private func button(_ action: DiagnosticItem.Action?, isMain: Bool, _ kind: MissingDeviceKind) -> some View {
+        if let action = action {
+            let label = Button(action.title) {
+                if action.perform() { check(kind) }
+            }
+            .controlSize(.small)
+            .padding(.top, Style.detailSpacing)
+            if isMain { label.buttonStyle(.borderedProminent) } else { label.buttonStyle(.bordered) }
         }
-        .controlSize(.small)
-        .padding(.top, 3)
-        // Blue for a point to fix, plain for a suggestion
-        if item.status == .problem { label.buttonStyle(.borderedProminent) } else { label.buttonStyle(.bordered) }
     }
 
     private func check(_ kind: MissingDeviceKind) {

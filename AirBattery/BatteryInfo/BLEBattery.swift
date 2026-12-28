@@ -202,7 +202,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
     var iosModels: [String:String] = [:]
     var scanTimer: Timer?
     private var discoveredIOSPeripherals: [UUID: CBPeripheral] = [:]
-    /// Generic BLE peripherals ("Discover more BLE devices") that turned out to have no
+    /// Generic BLE peripherals ("All devices in range") that turned out to have no
     /// battery level: not reconnected again during this launch. Reconnecting to them every
     /// cycle kept the Mac from sleeping (upstream #132).
     private var knownNonBatteryPeripherals: Set<UUID> = []

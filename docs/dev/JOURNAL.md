@@ -1817,3 +1817,50 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Un appareil bloqué n'affiche plus « Aucun niveau reçu ».
 - **Testé :** 120 tests unitaires, `ci-checks.sh`, builds Debug et Release. **Pas testé :** l'app n'a pas été lancée (beta4 en cours d'essai).
 - **Deuxième retour :** `DeviceReading` ne fait qu'une relecture à la fois, et une seule autre ensuite si on l'a demandée entre-temps (comme `LogReader`). `BTDBattery.allDevices`, modifié sans verrou depuis plusieurs threads, est protégé par un `NSLock`. Mêmes vérifications, app toujours pas lancée.
+
+## 2026-12-27 — Interface unifiée des fenêtres (D-038)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3. Branche locale `feat/unified-ui`, worktree `worktrees/unified-ui`. Base `c5da539` : `main` (`b74d2ba`) + `feat/device-registry` + `feat/beta-channel` + `feat/help-and-welcome` + `feat/devices-page` (`1c090cb`), puis l'adaptation de l'aide aux règles de la page Appareils. Pour isoler l'interface plus tard : `git rebase --onto main c5da539 feat/unified-ui`.
+
+**Fait :**
+- Composants communs (`Interface.swift`), qui remplacent `GroupForm.swift` et `HelpStyle.swift`.
+- Réglages (toutes les pages, dont Appareils et la fiche des appareils iOS), fenêtre d'alerte, fenêtres d'aide. « Copié » s'affiche 2 s dans la ligne du menu.
+- Changelog, guides EN et FR.
+
+**Échecs :**
+- Première version des pages : dans la vraie fenêtre des Réglages, le haut passait sous la barre de titre, barre latérale comprise. `idealHeight: 0` sur le `ScrollView` n'y changeait rien. Cause : `NavigationView` suit la taille minimale ou idéale de la page (hypothèse, non vérifiée : elle est mesurée très étroite, où l'en-tête se replie et devient très haut). Corrigé en fixant un minimum et un idéal nuls sur la page entière. **Même symptôme que la fenêtre vide corrigée en 1.14.3**, reproduit avec un témoin (COMPAT note 18).
+- Premières captures avec `cacheDisplay` : barre latérale vide et interrupteurs gris, défauts de l'outil et non de l'app. Remplacé par une image de la fenêtre prise par macOS.
+
+**Contrôle visuel :** copie jetable de l'app (autre bundle ID, appareils de démo, sans Bluetooth ni Sparkle), jamais les réglages de Côme. Images dans `build/captures` (non versionné).
+**Testé sur appareil réel :** non. Aucun clic ni VoiceOver essayé.
+**Prochaine étape :** test par Côme, puis PR après celles dont cette branche dépend.
+
+### Suite : DMG d'essai 1.16.0-beta2
+
+- Branche locale jetable `test/1.16.0-beta2` (`2a546e9`, worktree `worktrees/beta2`) : `feat/unified-ui` (`c869a2b`) + `release/1.15.0`. Ni poussée, ni à publier. `worktrees/beta2/build/AirBattery-Plus-1.16.0-beta2.dmg` (build 1152), SHA-256 `cf87f0a551bf16a5fc61d22ce6092bd43e457ea22503ba5bc7a7567a3837b0f8`. Monté et contrôlé : versions de l'app et du widget, signature, `abtp` présent, mêmes fichiers que la beta1.
+- Relecture du code depuis `c5da539` : clés, valeurs par défaut, `onChange` et seuils d'alerte inchangés. Toutes les captures relues.
+- Fenêtre d'alerte ouverte 30 fois dans la copie de test, avec de vrais événements clavier : Échap annule, Entrée enregistre, 29 fermetures sans crash. « Supprimer » et VoiceOver pas essayés (l'arbre d'accessibilité est resté vide dans ce test). Libération de la mémoire après fermeture : pas observée pendant l'essai, non conclusif.
+
+**Prochaine étape :** test du DMG par Côme.
+
+### Suite : beta2 validée, branche remise à jour (2026-12-28)
+
+- **Testé par Côme (2026-12-27) :** 1.16.0-beta2, 9 étapes OK, blocage puis réactivation d'un appareil compris. VoiceOver pas testé.
+- `git rebase --onto 4f9d045 c5da539 feat/unified-ui` : la base est maintenant `feat/help-and-welcome`, avec `main` (#94, #96, #97) et la page « Appareils » (#98). `c5da539` est abandonné, l'aide le remplace. Les hachages cités plus haut sont ceux d'avant ; ancienne pointe gardée sous `backup/unified-ui-a5d4fd1`.
+- **Conflits :** traductions (fusion par clé, des deux côtés), ligne d'un appareil dans `SettingsView.swift` (notre mise en page, avec `known:` de la relecture de la #98), JOURNAL (tout gardé). `HelpFacts.swift` identique à `4f9d045`. Le correctif de la fenêtre des Réglages était tombé sous la 1.15.0 dans le CHANGELOG : remis sous « Unreleased ».
+- **Vérifié :** build Debug signé, 118 tests, `ci-checks.sh`, captures refaites avec des appareils de démo. Seule différence avec la beta2 : la barre de défilement, que macOS masque ou non.
+- **Crash du 2026-12-28 à 11:19 :** code de captures d'un autre chantier (`Harness.swift`), pas l'app.
+- **Pas testé :** ce code dans l'app avec de vrais appareils et de vrais clics, VoiceOver, macOS 12 à 26.
+
+**Pour `feat/personalization` :** elle part de l'ancienne pointe `a5d4fd1` (vérifié avec `merge-base`). Une fois cette branche figée :
+`git rebase --onto feat/unified-ui a5d4fd1 feat/personalization`
+Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.swift`, `ContentView.swift`, `SettingsView.swift`, guides `command-line.md` et `settings.md` (EN et FR). Un rebase passe commit par commit et peut en montrer d'autres (traductions, JOURNAL). Vérifier aussi que ses lignes du CHANGELOG restent sous « Unreleased ».
+
+**Prochaine étape :** PR une fois la #98 et l'aide fusionnées.
+
+### Suite : PR préparée (2026-12-28)
+
+- `git rebase --onto origin/main 4f9d045 feat/unified-ui`, avec `main` @ `99de6a9` (#98 et #99 fusionnées). Seul conflit : JOURNAL, tout gardé. `HelpFacts.swift` identique à `main`. Ancienne pointe : `backup/unified-ui-7468b56`.
+- **Vérifié :** build Debug signé, 120 tests, `ci-checks.sh`. Écrans d'aide de la #99 refaits en images avec des faits simulés (attente d'une réponse, niveau pas encore reçu, autre Mac, appareil bloqué), français et anglais, clair et sombre : rien de coupé.
+- **Pas testé dans l'app :** les clics, dont « Afficher » puis la relecture après un déblocage.
+- `feat/personalization` part toujours de `a5d4fd1` : la commande donnée plus haut ne change pas.

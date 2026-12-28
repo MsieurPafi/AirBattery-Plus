@@ -9,7 +9,7 @@ Cliquez sur **?** dans le menu d'AirBattery Plus (ou **Réglages › Général �
 Elle n'est pas notarisée : autorisez-la une fois dans **Réglages Système › Confidentialité et sécurité › Ouvrir quand même**.
 
 **Les mises à jour échouent avec « An error occurred while running the updater ».**
-L'app est encore en quarantaine (elle a été téléchargée avec un navigateur), ce qui bloque la mise à jour d'une app non notarisée. Lancez une fois `xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"` dans le Terminal, relancez l'app, puis recherchez à nouveau les mises à jour. Quand c'est nécessaire, **Réglages › Général › Mise à jour** affiche **Mises à jour bloquées**, avec un bouton **Copier la commande**. Si l'app s'exécute depuis le DMG ou le dossier Téléchargements, déplacez-la d'abord dans Applications.
+L'app est encore en quarantaine (elle a été téléchargée avec un navigateur), ce qui bloque la mise à jour d'une app non notarisée. Lancez une fois `xattr -dr com.apple.quarantine "/Applications/AirBattery Plus.app"` dans le Terminal, relancez l'app, puis recherchez à nouveau les mises à jour. Quand c'est nécessaire, **Réglages › Général › Mises à jour** affiche **Mises à jour bloquées**, avec un bouton **Copier la commande**. Si l'app s'exécute depuis le DMG ou le dossier Téléchargements, déplacez-la d'abord dans Applications.
 
 **Mon iPhone, iPad ou Apple Watch n'apparaît pas.**
 Branchez une fois l'iPhone ou l'iPad au Mac avec un câble et touchez **Se fier**, puis cochez **Afficher cet iPhone en Wi-Fi** dans le Finder. Laissez-le sur le même réseau que le Mac, et vérifiez qu'AirBattery Plus a accès au réseau local (**Réglages Système › Confidentialité et sécurité › Réseau local**). Détails dans [Appareils pris en charge](devices.md#iphone-ipad-et-apple-watch).
@@ -18,13 +18,13 @@ Branchez une fois l'iPhone ou l'iPad au Mac avec un câble et touchez **Se fier*
 La Watch est lue par l'intermédiaire de son iPhone. Branchez une fois le nouvel iPhone avec un câble, touchez **Se fier** et cochez **Afficher cet iPhone en Wi-Fi**.
 
 **Mon iPhone n'est pas en Wi-Fi.**
-Utilisez **Rechercher les appareils iOS en Bluetooth** et autorisez-le dans **Gérer** (iPhone et iPad cellulaire seulement, sans l'Apple Watch).
+Utilisez **Rechercher en Bluetooth** et autorisez-le dans **Gérer** (iPhone et iPad cellulaire seulement, sans l'Apple Watch).
 
 **Un accessoire Bluetooth manque.**
-Activez **Rechercher plus d'appareils BT**, puis déconnectez et reconnectez l'accessoire. S'il manque toujours, essayez **Rechercher plus d'appareils BLE** (bêta).
+Activez **Autres marques**, puis déconnectez et reconnectez l'accessoire. S'il manque toujours, essayez **Tous les appareils à portée** (bêta).
 
 **Un appareil qui n'est pas à moi demande un jumelage.**
-Il a été trouvé par **Rechercher plus d'appareils BLE**. Refusez, puis bloquez cet appareil dans **Réglages › Appareils**.
+Il a été trouvé par **Tous les appareils à portée**. Refusez, puis bloquez cet appareil dans **Réglages › Appareils**.
 
 **Un ⚠️ s'affiche devant un appareil.**
 Il ne s'est pas manifesté depuis plus de dix minutes : il est peut-être éteint, en veille ou hors de portée.

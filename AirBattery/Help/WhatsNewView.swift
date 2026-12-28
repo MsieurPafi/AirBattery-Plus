@@ -45,8 +45,10 @@ struct WhatsNewView: View {
     let version: String
 
     var body: some View {
-        HelpPage(title: "What’s new in AirBattery Plus %@".help(version), subtitle: "The main changes of this version.".help) {
-            HelpCard(items: Highlights.all[version] ?? []) { HelpRow(symbol: $0.symbol, title: $0.title.help, detail: $0.detail.help) }
+        Page(title: "What’s new in AirBattery Plus %@".help(version), subtitle: "The main changes of this version.".help) {
+            Card {
+                ForEach(Highlights.all[version] ?? [], id: \.title) { Row(symbol: $0.symbol, title: $0.title.help, detail: $0.detail.help) }
+            }
         } buttons: {
             Button("All Changes".help) {
                 if let url = URL(string: "https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md") { NSWorkspace.shared.open(url) }

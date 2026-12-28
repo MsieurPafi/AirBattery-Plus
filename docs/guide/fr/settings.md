@@ -9,7 +9,7 @@ Ouvrez les réglages avec ⚙︎ en haut de la liste des appareils. Les valeurs 
 - **Ouvrir à la connexion** [désactivé] : ouvrir l'app à l'ouverture de session.
 - **Afficher AirBattery Plus** : Dock, Barre des menus, Les deux ou Aucun [Barre des menus]. Voir [Utiliser l'app](using-the-app.md#affichage).
 - **Outil en ligne de commande** : installe ou supprime `abtp` ([Ligne de commande](command-line.md)).
-- **Mise à jour › Rechercher automatiquement les mises à jour** : demandé au deuxième lancement de l'app. **Télécharger automatiquement les mises à jour** les installe sans demander d'abord. **Recevoir les versions bêta** [désactivé] propose aussi les versions d'essai : les nouveautés plus tôt, mais moins testées. Si vous le désactivez, vous gardez votre version jusqu'à la prochaine version finale. **Rechercher des mises à jour…** (en bas des réglages) vérifie tout de suite. Voir [Prise en main](getting-started.md#mise-à-jour).
+- **Mises à jour › Rechercher automatiquement** : demandé au deuxième lancement de l'app. **Télécharger automatiquement** les installe sans demander d'abord. **Recevoir les versions bêta** [désactivé] propose aussi les versions d'essai : les nouveautés plus tôt, mais moins testées. Si vous le désactivez, vous gardez votre version jusqu'à la prochaine version finale. **Rechercher…**, à côté de la version, vérifie tout de suite. Voir [Prise en main](getting-started.md#mise-à-jour).
 
 ## Barre des menus et Dock
 
@@ -31,12 +31,12 @@ Dock :
 
 Les sources de lecture des batteries (détails dans [Appareils pris en charge](devices.md)) :
 
-- **Rechercher les appareils iOS sur le réseau** [activé] : iPhone, iPad, Apple Watch en USB ou en Wi-Fi.
-- **Rechercher les appareils iOS en Bluetooth** [désactivé], avec **Appareils iOS autorisés en Bluetooth › Gérer**.
-- **Rechercher les appareils BT et BLE** [activé], **Rechercher plus d'appareils BT** [activé], **Rechercher plus d'appareils BLE** [désactivé, bêta].
+- **Rechercher sur le réseau** [activé] : iPhone, iPad, Apple Watch en USB ou en Wi-Fi.
+- **Rechercher en Bluetooth** [désactivé], avec **Appareils autorisés › Gérer…**.
+- **Rechercher les accessoires** [activé], **Autres marques** [activé], **Tous les appareils à portée** [désactivé, bêta].
 - **Apple Pencil par votre iPad** [désactivé, bêta].
-- **Fréquence d'actualisation (min)** [1] : fréquence de lecture des batteries. Relancez l'app pour appliquer un changement.
-- **Seuil de regroupement des écouteurs** [5] : en dessous de cet écart, les écouteurs gauche et droit s'affichent comme un seul appareil.
+- **Actualiser toutes les** [1 min] : fréquence de lecture des batteries. Relancez l'app pour appliquer un changement.
+- **Regrouper les écouteurs** [5 %] : en dessous de cet écart, les écouteurs gauche et droit s'affichent comme un seul appareil.
 
 ## Nearcast
 
@@ -45,7 +45,7 @@ Créer ou rejoindre un groupe, partager son code, voir les Mac connectés : voi
 ## Widget
 
 - **Inverser l'ordre des appareils** : inverse l'ordre de la liste.
-- **Fréquence d'actualisation** : « Comme Proximité » [par défaut] ou « Défini par macOS ». Avec « Comme Proximité », l'app demande à macOS de recharger les widgets à chaque **Fréquence d'actualisation** de Proximité (toutes les minutes par défaut). Il n'y a pas de fréquence propre aux widgets.
+- **Fréquence d'actualisation** : « Comme Proximité » [par défaut] ou « Défini par macOS ». Avec « Comme Proximité », l'app demande à macOS de recharger les widgets aussi souvent que **Actualiser toutes les** dans Proximité (toutes les minutes par défaut). Il n'y a pas de fréquence propre aux widgets.
 - **Widget à un seul appareil** (macOS 12 et 13 seulement).
 - **Recharger tous les widgets** : si un widget semble figé.
 

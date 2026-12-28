@@ -316,6 +316,7 @@ struct popover: View {
 
     @AppStorage("nearCast") var nearCast = false
     
+    @StateObject private var copied = CopiedName()
     @State private var allDevices = [Device]()
     @State private var hiddenDevices = AirBatteryModel.getBlackList()
     @State private var overReloadButton = false
@@ -535,7 +536,11 @@ struct popover: View {
                                     if allDevices[index].hasBattery {
                                         if overStack == index {
                                             HStack(spacing: 3) {
-                                                if allDevices[index].deviceID == "@MacInternalBattery" {
+                                                if copied.key == allDevices[index].key {
+                                                    Text("Copied")
+                                                        .font(.system(size: 11, weight: .medium))
+                                                        .foregroundColor(.secondary)
+                                                } else if allDevices[index].deviceID == "@MacInternalBattery" {
                                                     Text(allDevices[index].isCharging != 0 ? "Until Full:" : "Until Empty:")
                                                         .font(.system(size: 11, weight: .medium))
                                                         .foregroundColor(.secondary)
@@ -618,12 +623,7 @@ struct popover: View {
                                                 }
                                                 if #available(macOS 14, *) {
                                                     Button(action: {
-                                                        copyToClipboard(allDevices[index].deviceName)
-                                                        DispatchQueue.main.async {
-                                                            _ = createAlert(title: "Device Name Copied".local,
-                                                                            message: String(format: "Device name \"%@\" has been copied to the clipboard.".local, allDevices[index].deviceName),
-                                                                            button1: "OK".local).runModal()
-                                                        }
+                                                        copied.copyName(of: allDevices[index])
                                                     }, label: {
                                                         Image("list.clipboard.fill.circle")
                                                             .resizable().scaledToFit()
@@ -768,10 +768,27 @@ struct popover: View {
     }
 }
 
+/// The device whose name was just copied: "Copied" replaces its last reading for 2 seconds.
+final class CopiedName: ObservableObject {
+    @Published private(set) var key: String?
+    private var count = 0
+
+    func copyName(of device: Device) {
+        copyToClipboard(device.deviceName)
+        key = device.key
+        count += 1
+        let current = count
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { if current == self.count { self.key = nil } }
+        NSAccessibility.post(element: NSApp as Any, notification: .announcementRequested,
+                             userInfo: [.announcement: "Copied".local, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+    }
+}
+
 struct nearcastView: View {
     var devices: [Device]
     var mainIndex: Int
     @Binding var overStackNC: Int
+    @StateObject private var copied = CopiedName()
     @State private var overStack = -1
     @State private var overCopyButton = false
     @State private var overAlertButton = false
@@ -815,7 +832,7 @@ struct nearcastView: View {
                         if overStackNC == mainIndex && overStack == index {
                             Spacer()
                             HStack(spacing: 3) {
-                                Text(String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60)))
+                                Text(copied.key == devices[index].key ? "Copied".local : String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60)))
                                     .font(.system(size: 11))
                                 if devices[index].hasBattery {
                                     Spacer().frame(width: 1)
@@ -881,10 +898,7 @@ struct nearcastView: View {
                                     }
                                     if #available(macOS 14, *) {
                                         Button(action: {
-                                            copyToClipboard(devices[index].deviceName)
-                                            _ = createAlert(title: "Device Name Copied".local,
-                                                            message: String(format: "Device name \"%@\" has been copied to the clipboard.".local, devices[index].deviceName),
-                                                            button1: "OK".local).runModal()
+                                            copied.copyName(of: devices[index])
                                         }, label: {
                                             Image("list.clipboard.fill.circle")
                                                 .resizable().scaledToFit()
