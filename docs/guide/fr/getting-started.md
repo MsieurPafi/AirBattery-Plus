@@ -48,4 +48,4 @@ La plupart des appareils apparaissent d'eux-mêmes. Un iPhone, un iPad ou une Ap
 
 ## Langue
 
-AirBattery Plus est en français et en anglais (et en chinois, avec une traduction plus ancienne). Elle suit les langues choisies dans **Réglages Système › Général › Langue et région**, et à défaut s'affiche en anglais. Pour lui donner une autre langue qu'au reste du système, ajoutez-la dans la section **Applications** du même panneau.
+AirBattery Plus est en français, en anglais et en chinois (simplifié et traditionnel). Elle suit les langues choisies dans **Réglages Système › Général › Langue et région**, et à défaut s'affiche en anglais. Pour lui donner une autre langue qu'au reste du système, ajoutez-la dans la section **Applications** du même panneau.

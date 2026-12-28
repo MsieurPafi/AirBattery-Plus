@@ -14,6 +14,7 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 - **Bug reports prepared by the app**, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.
 - **Welcome window on a first launch**: what to look for, what macOS will ask and why, and how to add an iPhone, an Apple Watch or an Apple Pencil. macOS's permission requests now come after it.
 - **"What's New" window**, once, after a big update.
+- **The whole app in Chinese**, simplified and traditional, help and welcome windows included. The maintainer doesn't read Chinese: if something reads wrong, please [open an issue](https://github.com/MsieurPafi/AirBattery-Plus/issues). 如果发现翻译错误，欢迎提交 issue，中文或英文均可。
 
 ### Changes
 

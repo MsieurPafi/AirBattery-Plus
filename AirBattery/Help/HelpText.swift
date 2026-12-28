@@ -70,10 +70,13 @@ extension Diagnosis {
         case 0: return facts.visible.isEmpty ? "Nothing to fix was found.".help : "Nothing to fix.".help
         case 1: return "One thing to fix.".help
         default:
+            // The app's language, which may not be the region's
+            let language = Bundle.main.preferredLocalizations.first ?? "en"
+            // Digits in Chinese: spelled out, "two" would be the wrong word before a noun
+            if language.hasPrefix("zh") { return "%@ things to fix.".help("\(problems)") }
             let formatter = NumberFormatter()
             formatter.numberStyle = .spellOut
-            // The app's language, which may not be the region's
-            formatter.locale = Locale(identifier: Bundle.main.preferredLocalizations.first ?? "en")
+            formatter.locale = Locale(identifier: language)
             let number = formatter.string(from: NSNumber(value: problems)) ?? "\(problems)"
             return "%@ things to fix.".help(number.prefix(1).uppercased() + number.dropFirst())
         }

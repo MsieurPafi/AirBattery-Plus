@@ -15,6 +15,18 @@
             "state": "translated",
             "value": "%@ points à corriger."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %@ 个问题需要解决。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 %@ 個問題需要解決。"
+          }
         }
       }
     },
@@ -31,6 +43,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@. Le modèle n’est peut-être pas encore pris en charge."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@。可能尚不支持该型号。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@。可能尚不支援該型號。"
           }
         }
       }
@@ -49,6 +73,18 @@
             "state": "translated",
             "value": "Un appareil manque ?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有设备未显示？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有裝置未顯示？"
+          }
         }
       }
     },
@@ -65,6 +101,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirBattery Plus n’a pas accès au Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus 未获准使用蓝牙"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus 未獲准使用藍牙"
           }
         }
       }
@@ -83,6 +131,18 @@
             "state": "translated",
             "value": "Les AirPods et Beats envoient leur niveau quand le boîtier s’ouvre ou quand vous les portez."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开充电盒或佩戴耳机时，AirPods 和 Beats 才会发送电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開充電盒或佩戴耳機時，AirPods 和 Beats 才會傳送電量。"
+          }
         }
       }
     },
@@ -99,6 +159,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirPods et accessoires Bluetooth"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 和蓝牙配件"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 和藍牙配件"
           }
         }
       }
@@ -117,6 +189,18 @@
             "state": "translated",
             "value": "AirPods ou Beats"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 或 Beats"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirPods 或 Beats"
+          }
         }
       }
     },
@@ -133,6 +217,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tous les changements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有更改"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有更動"
           }
         }
       }
@@ -151,6 +247,18 @@
             "state": "translated",
             "value": "Autorisez celles qui vous servent dans Réglages Système."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“系统设置”中允许您需要的项目。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「系統設定」中允許您需要的項目。"
+          }
         }
       }
     },
@@ -167,6 +275,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aussi masqué ou bloqué : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另有设备已隐藏或屏蔽：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另有裝置已隱藏或封鎖：%@"
           }
         }
       }
@@ -185,6 +305,18 @@
             "state": "translated",
             "value": "Un iPhone ou iPad répond en Wi-Fi"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 iPhone 或 iPad 通过 Wi-Fi 响应"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 iPhone 或 iPad 透過 Wi-Fi 回應"
+          }
         }
       }
     },
@@ -201,6 +333,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Un iPhone ou iPad est branché au Mac"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用连接线接入 iPhone 或 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已用連接線接上 iPhone 或 iPad"
           }
         }
       }
@@ -219,6 +363,18 @@
             "state": "translated",
             "value": "Un iPhone ou iPad a été lu récemment"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近读取过 iPhone 或 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最近讀取過 iPhone 或 iPad"
+          }
         }
       }
     },
@@ -236,6 +392,18 @@
             "state": "translated",
             "value": "Un autre Mac"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一台 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "另一部 Mac"
+          }
         }
       }
     },
@@ -249,6 +417,18 @@
           }
         },
         "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Pencil"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple Pencil"
@@ -270,6 +450,18 @@
             "state": "translated",
             "value": "Apple Watch"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch"
+          }
         }
       }
     },
@@ -286,6 +478,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retour"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
           }
         }
       }
@@ -304,6 +508,18 @@
             "state": "translated",
             "value": "Bluetooth"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙"
+          }
         }
       }
     },
@@ -320,6 +536,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "La recherche Bluetooth est désactivée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙设备搜索已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙裝置搜尋已關閉"
           }
         }
       }
@@ -338,6 +566,18 @@
             "state": "translated",
             "value": "La recherche Bluetooth est activée"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙设备搜索已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙裝置搜尋已開啟"
+          }
         }
       }
     },
@@ -354,6 +594,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bluetooth autorisé et allumé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙已获准使用并已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙已獲准使用並已開啟"
           }
         }
       }
@@ -372,6 +624,18 @@
             "state": "translated",
             "value": "Le Bluetooth est éteint"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "藍牙已關閉"
+          }
         }
       }
     },
@@ -388,6 +652,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rapport de bogue"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "问题报告"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "問題報告"
           }
         }
       }
@@ -406,6 +682,18 @@
             "state": "translated",
             "value": "Revérifier"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新检查"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新檢查"
+          }
         }
       }
     },
@@ -422,6 +710,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vérification…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在检查…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在檢查…"
           }
         }
       }
@@ -440,6 +740,18 @@
             "state": "translated",
             "value": "Choisissez l’appareil que vous cherchez."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请选择您要查找的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請選擇您要尋找的裝置。"
+          }
         }
       }
     },
@@ -456,6 +768,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cliquez sur le point d’interrogation dans le menu d’AirBattery Plus : l’app cherche la cause."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按 AirBattery Plus 菜单中的问号，App 会查找原因。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按一下 AirBattery Plus 選單中的問號，App 會找出原因。"
           }
         }
       }
@@ -474,6 +798,18 @@
             "state": "translated",
             "value": "Connectez-le dans les réglages Bluetooth, puis revérifiez."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“蓝牙”设置中连接该设备，然后重新检查。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「藍牙」設定中連接該裝置，然後重新檢查。"
+          }
         }
       }
     },
@@ -490,6 +826,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connectez la manette en Bluetooth ou avec un câble."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请通过蓝牙或连接线连接游戏控制器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請透過藍牙或連接線連接遊戲控制器。"
           }
         }
       }
@@ -508,6 +856,18 @@
             "state": "translated",
             "value": "Mac connectés : %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接的 Mac：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已連接的 Mac：%@"
+          }
         }
       }
     },
@@ -524,6 +884,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecté au Mac : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接到这台 Mac：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已連接到這部 Mac：%@"
           }
         }
       }
@@ -542,6 +914,18 @@
             "state": "translated",
             "value": "Continuer"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續"
+          }
         }
       }
     },
@@ -558,6 +942,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copié"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷贝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已拷貝"
           }
         }
       }
@@ -576,6 +972,18 @@
             "state": "translated",
             "value": "Copier"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝"
+          }
         }
       }
     },
@@ -592,6 +1000,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Copier et ouvrir GitHub"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷贝并打开 GitHub"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拷貝並打開 GitHub"
           }
         }
       }
@@ -610,6 +1030,18 @@
             "state": "translated",
             "value": "Créez un groupe dans Réglages › Nearcast, puis rejoignez-le depuis l’autre Mac."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“设置 › Nearcast”中创建群组，然后在另一台 Mac 上加入。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「設定 › Nearcast」中建立群組，然後在另一部 Mac 上加入。"
+          }
         }
       }
     },
@@ -626,6 +1058,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Terminé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -644,6 +1088,18 @@
             "state": "translated",
             "value": "Rapports de bogue simplifiés"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "报告问题更简单"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "報告問題更簡單"
+          }
         }
       }
     },
@@ -660,6 +1116,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour les alertes de batterie que vous réglez."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于您设置的电量提醒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於您設定的電量提醒。"
           }
         }
       }
@@ -678,6 +1146,18 @@
             "state": "translated",
             "value": "Manette de jeu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏控制器"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲控制器"
+          }
         }
       }
     },
@@ -694,6 +1174,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Faire apparaître vos appareils"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让您的设备显示在列表中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓您的裝置顯示在列表中"
           }
         }
       }
@@ -712,6 +1204,18 @@
             "state": "translated",
             "value": "Premiers pas"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入门"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "入門"
+          }
         }
       }
     },
@@ -728,6 +1232,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aide"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帮助"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "輔助說明"
           }
         }
       }
@@ -746,6 +1262,18 @@
             "state": "translated",
             "value": "Masqué ou bloqué : %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隐藏或屏蔽：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已隱藏或封鎖：%@"
+          }
         }
       }
     },
@@ -762,6 +1290,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dans la liste : %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在列表中：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在列表中：%@"
           }
         }
       }
@@ -780,6 +1320,18 @@
             "state": "translated",
             "value": "Il n’a pas encore autorisé ce Mac"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设备尚未信任这台 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "裝置尚未信任這部 Mac"
+          }
         }
       }
     },
@@ -796,6 +1348,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elle lit plus de marques. Le niveau arrive après avoir déconnecté et reconnecté l’appareil."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可读取更多品牌的设备。断开并重新连接设备后，才会获取其电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可讀取更多品牌的裝置。中斷並重新連接裝置後，才會取得其電量。"
           }
         }
       }
@@ -814,6 +1378,18 @@
             "state": "translated",
             "value": "Il partage les batteries entre vos Mac."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于在您的多台 Mac 之间共享电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於在您的多部 Mac 之間分享電量。"
+          }
         }
       }
     },
@@ -830,6 +1406,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elle apparaît avec son iPhone, sans rien à régler."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "与其配对的 iPhone 显示后，Apple Watch 也会随之显示，无需任何设置。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "與其配對的 iPhone 顯示後，Apple Watch 也會隨之顯示，無須任何設定。"
           }
         }
       }
@@ -848,6 +1436,18 @@
             "state": "translated",
             "value": "Elle essaie tous les appareils Bluetooth à proximité. Refusez toute demande de jumelage d’un appareil qui n’est pas à vous."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "会尝试附近的所有蓝牙设备。如有不属于您的设备请求配对，请拒绝。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "會嘗試附近的所有藍牙裝置。如有不屬於您的裝置要求配對，請拒絕。"
+          }
         }
       }
     },
@@ -864,6 +1464,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’iPhone répond, mais pas la Watch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 有响应，但 Apple Watch 没有"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 有回應，但 Apple Watch 沒有"
           }
         }
       }
@@ -882,6 +1494,18 @@
             "state": "translated",
             "value": "Gardez la Watch déverrouillée près de son iPhone, puis revérifiez dans quelques minutes."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请让 Apple Watch 保持解锁并靠近其 iPhone，几分钟后重新检查。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請讓 Apple Watch 保持解鎖並靠近其 iPhone，幾分鐘後重新檢查。"
+          }
         }
       }
     },
@@ -898,6 +1522,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réseau local"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地网络"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "區域網路"
           }
         }
       }
@@ -916,6 +1552,18 @@
             "state": "translated",
             "value": "Accès au réseau local"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地网络访问权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "區域網路取用權限"
+          }
         }
       }
     },
@@ -932,6 +1580,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Souris, claviers, casques, manettes de jeu."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标、键盘、耳机、游戏控制器。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑鼠、鍵盤、耳機、遊戲控制器。"
           }
         }
       }
@@ -950,6 +1610,18 @@
             "state": "translated",
             "value": "La plupart des accessoires apparaissent tout seuls."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大多数配件会自动显示。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "大多數配件會自動顯示。"
+          }
         }
       }
     },
@@ -966,6 +1638,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Souris, clavier ou casque"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鼠标、键盘或耳机"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑鼠、鍵盤或耳機"
           }
         }
       }
@@ -984,6 +1668,18 @@
             "state": "translated",
             "value": "Les noms, adresses et identifiants sont masqués. Rien n’est envoyé : relisez-le, puis collez-le dans un ticket GitHub."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名称、地址和标识符均已隐藏。App 不会发送任何内容：请先查看报告，再将其粘贴到 GitHub issue 中。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "名稱、位址和識別碼均已隱藏。App 不會傳送任何內容：請先查看報告，再將其貼到 GitHub issue 中。"
+          }
         }
       }
     },
@@ -1000,6 +1696,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nearcast est désactivé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已關閉"
           }
         }
       }
@@ -1018,6 +1726,18 @@
             "state": "translated",
             "value": "Nearcast est activé"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nearcast 已開啟"
+          }
         }
       }
     },
@@ -1034,6 +1754,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ni masqué, ni bloqué"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未被隐藏或屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未遭隱藏或封鎖"
           }
         }
       }
@@ -1052,6 +1784,18 @@
             "state": "translated",
             "value": "Aucun niveau de batterie reçu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未收到电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未收到電量資訊"
+          }
         }
       }
     },
@@ -1068,6 +1812,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun iPhone ou iPad trouvé"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未找到 iPhone 或 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到 iPhone 或 iPad"
           }
         }
       }
@@ -1086,6 +1842,18 @@
             "state": "translated",
             "value": "Aucun autre Mac connecté"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接其他 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未連接其他 Mac"
+          }
         }
       }
     },
@@ -1102,6 +1870,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Non vérifié"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未检查"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未檢查"
           }
         }
       }
@@ -1120,6 +1900,18 @@
             "state": "translated",
             "value": "Pas connecté au Mac"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未连接到这台 Mac"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未連接到這部 Mac"
+          }
         }
       }
     },
@@ -1136,6 +1928,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rien à corriger n’a été trouvé."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未发现需要解决的问题。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未發現需要解決的問題。"
           }
         }
       }
@@ -1154,6 +1958,18 @@
             "state": "translated",
             "value": "Rien à corriger."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "没有需要解决的问题。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "沒有需要解決的問題。"
+          }
         }
       }
     },
@@ -1170,6 +1986,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Notifications"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知"
           }
         }
       }
@@ -1188,6 +2016,18 @@
             "state": "translated",
             "value": "OK"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正常"
+          }
         }
       }
     },
@@ -1204,6 +2044,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Une autre recherche à essayer (bêta)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以再尝试一种搜索方式（测试版）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可以再嘗試一種搜尋方式（測試版）"
           }
         }
       }
@@ -1222,6 +2074,18 @@
             "state": "translated",
             "value": "Un point à corriger."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 1 个问题需要解决。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有 1 個問題需要解決。"
+          }
         }
       }
     },
@@ -1238,6 +2102,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrez AirBattery Plus sur l’autre Mac, avec le même code de groupe et sur le même réseau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在另一台 Mac 上打开 AirBattery Plus，并确保使用相同的群组代码且处于同一网络。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在另一部 Mac 上打開 AirBattery Plus，並確保使用相同的群組代碼且處於同一網路。"
           }
         }
       }
@@ -1256,6 +2132,18 @@
             "state": "translated",
             "value": "Ouvrir les réglages"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開設定"
+          }
         }
       }
     },
@@ -1272,6 +2160,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir Réglages Système"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开系统设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打開系統設定"
           }
         }
       }
@@ -1290,6 +2190,18 @@
             "state": "translated",
             "value": "Ouvrez le boîtier près du Mac"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Mac 旁打开充电盒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在 Mac 旁打開充電盒"
+          }
         }
       }
     },
@@ -1306,6 +2218,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Branchez-le une fois avec un câble, déverrouillez-le et touchez « Se fier ». Pour le Wi-Fi, cochez ensuite « Afficher cet iPhone en Wi-Fi » dans le Finder."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请用连接线连接一次，解锁设备并轻点“信任”。如需通过 Wi-Fi 读取，再到“访达”中勾选“接入Wi-Fi时显示此iPhone”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請用連接線連接一次，解鎖裝置並點一下「信任」。如需透過 Wi-Fi 讀取，再到 Finder 中勾選「連接Wi-Fi時顯示此iPhone」。"
           }
         }
       }
@@ -1324,6 +2248,18 @@
             "state": "translated",
             "value": "Préparer un rapport de bogue…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备问题报告…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備問題報告…"
+          }
         }
       }
     },
@@ -1340,6 +2276,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Préparer un rapport…"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备报告…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備報告…"
           }
         }
       }
@@ -1358,6 +2306,18 @@
             "state": "translated",
             "value": "Préparation du rapport…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在准备报告…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在準備報告…"
+          }
         }
       }
     },
@@ -1374,6 +2334,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lu par votre iPad, dont la batterie peut se vider plus vite."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过 iPad 读取，iPad 的耗电可能会加快。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過 iPad 讀取，iPad 的耗電可能會加快。"
           }
         }
       }
@@ -1392,6 +2364,18 @@
             "state": "translated",
             "value": "Enregistrer…"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "保存…"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "儲存…"
+          }
         }
       }
     },
@@ -1408,6 +2392,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Afficher"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示"
           }
         }
       }
@@ -1426,6 +2422,18 @@
             "state": "translated",
             "value": "Des appareils ne donnent pas leur batterie"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分设备不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "部分裝置不提供電量資訊"
+          }
         }
       }
     },
@@ -1442,6 +2450,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il manque quelque chose ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少设备？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缺少裝置？"
           }
         }
       }
@@ -1460,6 +2480,18 @@
             "state": "translated",
             "value": "La Watch est lue par son iPhone"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 的电量通过其 iPhone 读取"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Watch 的電量透過其 iPhone 讀取"
+          }
         }
       }
     },
@@ -1476,6 +2508,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’app ne sait pas de quel type d’appareil il s’agit."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 无法识别此设备的类型。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 無法識別此裝置的類型。"
           }
         }
       }
@@ -1494,6 +2538,18 @@
             "state": "translated",
             "value": "L’app cherche la cause et propose une solution."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 会查找原因并提供解决方法。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 會找出原因並提供解決方法。"
+          }
         }
       }
     },
@@ -1510,6 +2566,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "L’app prépare le rapport, avec les noms et adresses masqués."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 会准备好报告，并隐藏其中的名称和地址。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App 會準備好報告，並隱藏其中的名稱和位址。"
           }
         }
       }
@@ -1528,6 +2596,18 @@
             "state": "translated",
             "value": "Les principaux changements de cette version."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本的主要更改。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本的主要更動。"
+          }
         }
       }
     },
@@ -1544,6 +2624,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le modèle n’est peut-être pas encore pris en charge."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能尚不支持该型号。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "可能尚不支援該型號。"
           }
         }
       }
@@ -1562,6 +2654,18 @@
             "state": "translated",
             "value": "L’appareil branché ne répond pas"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用连接线接入的设备没有响应"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用連接線接上的裝置沒有回應"
+          }
         }
       }
     },
@@ -1578,6 +2682,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "La recherche Bluetooth étendue est désactivée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扩展蓝牙搜索已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "擴充藍牙搜尋已關閉"
           }
         }
       }
@@ -1596,6 +2712,18 @@
             "state": "translated",
             "value": "Ce casque ne donne pas sa batterie"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此耳机不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此耳機不提供電量資訊"
+          }
         }
       }
     },
@@ -1612,6 +2740,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ces demandes arrivent à la fin. Acceptez celles qui vous servent."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成后会出现这些请求。请允许您需要的项目。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成後會出現這些要求。請允許您需要的項目。"
           }
         }
       }
@@ -1630,6 +2770,18 @@
             "state": "translated",
             "value": "Ce Mac n’est dans aucun groupe Nearcast"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac 未加入 Nearcast 群组"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "這部 Mac 未加入 Nearcast 群組"
+          }
         }
       }
     },
@@ -1646,6 +2798,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Cette manette ne donne pas sa batterie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此游戏控制器不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此遊戲控制器不提供電量資訊"
           }
         }
       }
@@ -1664,6 +2828,18 @@
             "state": "translated",
             "value": "Cet appareil ne donne pas sa batterie"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此设备不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此裝置不提供電量資訊"
+          }
         }
       }
     },
@@ -1680,6 +2856,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce clavier ne donne pas sa batterie"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此键盘不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此鍵盤不提供電量資訊"
           }
         }
       }
@@ -1698,6 +2886,18 @@
             "state": "translated",
             "value": "Cette souris ne donne pas sa batterie"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此鼠标不提供电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此滑鼠不提供電量資訊"
+          }
         }
       }
     },
@@ -1714,6 +2914,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "À corriger"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待解决"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待解決"
           }
         }
       }
@@ -1732,6 +2944,18 @@
             "state": "translated",
             "value": "Pour lire les AirPods, Beats et accessoires."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于读取 AirPods、Beats 和配件的电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於讀取 AirPods、Beats 和配件的電量。"
+          }
         }
       }
     },
@@ -1748,6 +2972,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pour lire un iPhone, un iPad ou une Watch en Wi-Fi, et vos autres Mac."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用于通过 Wi-Fi 读取 iPhone、iPad 或 Apple Watch 以及您的其他 Mac 的电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用於透過 Wi-Fi 讀取 iPhone、iPad 或 Apple Watch 以及您的其他 Mac 的電量。"
           }
         }
       }
@@ -1766,6 +3002,18 @@
             "state": "translated",
             "value": "Activer"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟"
+          }
         }
       }
     },
@@ -1782,6 +3030,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "À activer dans Réglages › Proximité. La première lecture peut prendre 10 minutes ou plus."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“设置 › 附近设备”中开启。首次读取可能需要 10 分钟或更久。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「設定 › 附近裝置」中開啟。首次讀取可能需要 10 分鐘或更久。"
           }
         }
       }
@@ -1800,6 +3060,18 @@
             "state": "translated",
             "value": "Déverrouillez-le et touchez « Se fier »."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请解锁设备并轻点“信任”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請解鎖裝置並點一下「信任」。"
+          }
         }
       }
     },
@@ -1816,6 +3088,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Déverrouillez-le, puis débranchez-le et rebranchez-le."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请解锁设备，然后拔下连接线再重新插上。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請解鎖裝置，然後拔下連接線再重新接上。"
           }
         }
       }
@@ -1834,6 +3118,18 @@
             "state": "translated",
             "value": "Réveillez-le et revérifiez : en veille, il ne répond que par moments. S’il est nouveau pour ce Mac, branchez-le une fois avec un câble, déverrouillez-le et touchez « Se fier »."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请唤醒设备，然后重新检查：设备闲置时只会偶尔响应。如果从未连接过这台 Mac，请用连接线连接一次，解锁设备并轻点“信任”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請喚醒裝置，然後重新檢查：裝置閒置時只會偶爾回應。如果從未連接過這部 Mac，請用連接線連接一次，解鎖裝置並點一下「信任」。"
+          }
         }
       }
     },
@@ -1850,6 +3146,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenue dans AirBattery Plus"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "欢迎使用 AirBattery Plus"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "歡迎使用 AirBattery Plus"
           }
         }
       }
@@ -1868,6 +3176,18 @@
             "state": "translated",
             "value": "Ce que macOS va demander"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 将请求的权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 將要求的權限"
+          }
         }
       }
     },
@@ -1884,6 +3204,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les nouveautés d’AirBattery Plus %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus %@ 的新功能"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirBattery Plus %@ 的新功能"
           }
         }
       }
@@ -1902,6 +3234,18 @@
             "state": "translated",
             "value": "Quelles batteries voulez-vous voir ? Vous pourrez changer d’avis dans les réglages."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您想查看哪些设备的电量？之后可以在设置中更改。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您想查看哪些裝置的電量？之後可以在設定中更改。"
+          }
         }
       }
     },
@@ -1918,6 +3262,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pourquoi mon appareil n’apparaît pas ?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "为什么我的设备没有显示？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "為什麼我的裝置沒有顯示？"
           }
         }
       }
@@ -1936,6 +3292,18 @@
             "state": "translated",
             "value": "Avec un câble ou en Wi-Fi."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通过连接线或 Wi-Fi。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "透過連接線或 Wi-Fi。"
+          }
         }
       }
     },
@@ -1952,6 +3320,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre rapport est prêt"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的报告已准备好"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "您的報告已準備好"
           }
         }
       }
@@ -1970,6 +3350,18 @@
             "state": "translated",
             "value": "iPhone ou iPad"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 或 iPad"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 或 iPad"
+          }
         }
       }
     },
@@ -1986,6 +3378,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "La recherche des iPhone est désactivée"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 搜索已关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 搜尋已關閉"
           }
         }
       }
@@ -2004,6 +3408,18 @@
             "state": "translated",
             "value": "La recherche des iPhone est activée"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 搜索已开启"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone 搜尋已開啟"
+          }
         }
       }
     },
@@ -2020,6 +3436,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "iPhone, iPad et Apple Watch"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone、iPad 和 Apple Watch"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPhone、iPad 和 Apple Watch"
           }
         }
       }
@@ -2038,6 +3466,18 @@
             "state": "translated",
             "value": "macOS ne permet pas de le vérifier ici. AirBattery Plus doit être activé dans la liste."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 不允许 App 在此检查该权限。请确保列表中的 AirBattery Plus 已开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 不允許 App 在此檢查該權限。請確保列表中的 AirBattery Plus 已開啟。"
+          }
         }
       }
     },
@@ -2054,6 +3494,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS voit la connexion, mais aucune source ne connaît le niveau."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 显示设备已连接，但没有任何来源能提供其电量。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 顯示裝置已連接，但沒有任何來源能提供其電量。"
           }
         }
       }
@@ -2072,6 +3524,18 @@
             "state": "translated",
             "value": "Les nouveaux appareils sont bloqués"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新设备会被屏蔽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新裝置會遭到封鎖"
+          }
         }
       }
     },
@@ -2088,6 +3552,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Activez ceux que vous voulez dans Réglages › Appareils."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在“设置 › 设备”中打开您想显示的设备。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在「設定 › 裝置」中開啟您想顯示的裝置。"
           }
         }
       }
@@ -2106,6 +3582,18 @@
             "state": "translated",
             "value": "En attente d’une première réponse."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待首次响应。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在等待首次回應。"
+          }
         }
       }
     },
@@ -2122,6 +3610,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Niveau de batterie pas encore reçu"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未收到电量信息"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未收到電量資訊"
           }
         }
       }
@@ -2140,6 +3640,18 @@
             "state": "translated",
             "value": "Revérifiez dans une minute."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在一分钟后重新检查。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在一分鐘後重新檢查。"
+          }
         }
       }
     },
@@ -2156,6 +3668,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Revérifiez dans une minute. Si rien n’arrive, déconnectez l’appareil, puis reconnectez-le."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在一分钟后重新检查。如果仍未收到，请断开设备，然后重新连接。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在一分鐘後重新檢查。如果仍未收到，請中斷裝置連線，然後重新連接。"
           }
         }
       }
