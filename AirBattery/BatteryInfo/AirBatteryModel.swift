@@ -17,7 +17,7 @@ struct btdDevice: Codable, Equatable {
     let level: Int
 }
 
-struct Device: Hashable, Codable, ListedDevice {
+struct Device: Hashable, Codable, ListedDevice, NamedDevice {
     var hasBattery: Bool = true
     var deviceID: String
     var deviceType: String
@@ -33,6 +33,20 @@ struct Device: Hashable, Codable, ListedDevice {
     var parentName: String = ""
     var lastUpdate: Double
     var realUpdate: Double = 0.0
+    // Optional: absent from data written by older versions, here or on another Mac (Nearcast)
+    /// Permanent identifier (DeviceRegistry), set by AirBatteryModel.updateDevice.
+    var stableID: String? = nil
+    /// The parent's identifier: sources give its `deviceID`, updateDevice makes it permanent.
+    var parentID: String? = nil
+    /// Read from another Mac's data: set by ncGetAll, never sent.
+    var isRemote: Bool? = nil
+    /// Only in the widgets' data and for AppleScript (`withFormerNames`), not sent to other Macs.
+    var formerNames: [String]? = nil
+
+    /// To look it up in the settings (alerts, pinned and hidden devices).
+    var target: EntryTarget { return EntryTarget(name: deviceName, id: stableID, isRemote: isRemote ?? false) }
+    /// Identifies the device while the app runs, even next to another one with the same name.
+    var key: String { return stableID ?? deviceName }
     
     public func hash(into hasher: inout Hasher) {
         hasher.combine(hasBattery)
@@ -65,16 +79,70 @@ class AirBatteryModel {
     static let machineType = ud.string(forKey: "machineType") ?? "Mac"
     static let key = AppIdentifiers.widget
 
-    static func updateDevice(_ device: Device) {
+    /// Only the app writes it; demo and debug devices stay out.
+    private static let registry: DeviceRegistryStore? = {
+        guard Bundle.main.bundleIdentifier == AppIdentifiers.app else { return nil }
+        #if DEBUG
+        if DemoDevices.enabled { return nil }
+        #endif
+        return DeviceRegistryStore(url: exportFolder().appendingPathComponent("devices.json")) {
+            Log.data.error("Could not save the device registry: \(String(describing: $0), privacy: .public)")
+        }
+    }()
+
+    /// Bluetooth devices this Mac knows. Set by the app at launch, before the first scan: the
+    /// widget also compiles this file, without the Bluetooth sources.
+    static var pairedAddresses: () -> Set<String>? = { nil }
+
+    private static func stableID(id: String, name: String, type: String, model: String? = nil) -> String? {
+        if type == "virtual" { return nil }
+        return registry?.stableID(for: DeviceSighting(id: id, name: name, type: type, model: model),
+                                  pairedAddresses: pairedAddresses)
+    }
+
+    /// The listed device a source is reading: by its permanent identifier, so that two devices
+    /// with the same name aren't confused. The source's identifier is remembered.
+    static func getListed(id: String, name: String, type: String) -> Device? {
+        guard let stableID = stableID(id: id, name: name, type: type) else { return getByName(name) }
+        return getAll(noFilter: true).first { $0.stableID == stableID }
+    }
+
+    /// Same, from an identifier already seen: nothing is added to the registry. `name` is only used
+    /// without a registry.
+    static func getKnown(id: String, name: String) -> Device? {
+        guard let registry = registry else { return getByName(name) }
+        guard let stableID = registry.knownID(id) else { return nil }
+        return getAll(noFilter: true).first { $0.stableID == stableID }
+    }
+
+    static func updateDevice(_ update: Device) {
+        // Before taking devicesLock: the registry has its own lock, and may write its file
+        var device = update
+        device.stableID = stableID(id: device.deviceID, name: device.deviceName, type: device.deviceType, model: device.deviceModel)
+        let isIdentified = device.stableID.map { registry?.isIdentified($0) ?? false } ?? false
+        if let stableID = device.stableID, device.deviceType.hasPrefix("ap_pod") {
+            device.parentID = stableID.split(separator: ":").first.map { DeviceRegistry.stableID(record: String($0), part: .chargingCase) }
+        } else if let parentID = device.parentID {
+            device.parentID = registry?.knownID(parentID) ?? parentID
+        }
+        let oldest = Date().timeIntervalSince1970 - Double(ud.object(forKey: "disappearTime") as? Int ?? 20) * 60
         //let blockedItems = (ud.object(forKey: "blockedDevices") as? [String]) ?? [String]()
         //if blockedItems.contains(device.deviceName) { return }
         devicesLock.lock(); defer { devicesLock.unlock() }
         //self.Devices.removeAll(where: {blockedItems.contains($0.deviceName)})
-        // Same ID first, then same name (DeviceIdentity, D-025)
-        if let index = DeviceIdentity.matchIndex(id: device.deviceID, name: device.deviceName, in: _devices.map { ($0.deviceID, $0.deviceName) }) {
+        func row(_ d: Device) -> DevicePlacement.Row {
+            return DevicePlacement.Row(id: d.deviceID, name: d.deviceName, type: d.deviceType, stableID: d.stableID, isListed: d.lastUpdate > oldest)
+        }
+        switch DevicePlacement.place(row(device), isIdentified: isIdentified, in: _devices.map(row)) {
+        case .replace(let index):
+            // Read without an identifier (an old Magic device): matched by name, it stays the same device
+            if device.stableID == nil, device.deviceID.isEmpty {
+                device.stableID = _devices[index].stableID
+                device.deviceID = _devices[index].deviceID
+            }
             _devices[index] = device
-        } else {
-            _devices.append(device)
+        case .append: _devices.append(device)
+        case .ignore: break
         }
     }
 
@@ -92,19 +160,64 @@ class AirBatteryModel {
         }
     }
 
+    /// Pinned and hidden devices. The settings of older versions keep the names (going back to
+    /// one loses nothing); the permanent identifiers are saved beside.
+    enum DeviceList: String {
+        case pinned = "pinnedList", hidden = "blackList"
+
+        private var refsKey: String { return rawValue + "IDs" }
+
+        var refs: [DeviceRef] {
+            let saved = ud.data(forKey: refsKey).flatMap { try? JSONDecoder().decode([DeviceRef].self, from: $0) } ?? []
+            return DeviceRef.merge(names: ud.stringArray(forKey: rawValue) ?? [], saved: saved)
+        }
+
+        func save(_ refs: [DeviceRef]) {
+            ud.set(refs.map { $0.name }, forKey: rawValue)
+            ud.set(try? JSONEncoder().encode(refs), forKey: refsKey)
+        }
+
+        func add(_ device: Device) {
+            let refs = self.refs
+            if refs.contains(device.target) { return }
+            // Another Mac's identifier means nothing here
+            save(refs + [DeviceRef(name: device.deviceName, stableID: device.isRemote == true ? nil : device.stableID)])
+        }
+
+        func remove(_ device: Device) { save(refs.filter { !$0.matches(device.target) }) }
+    }
+
+    /// See `Array.bound(to:isKnown:isOnlyOne:successor:)`. Nil when nothing changes.
+    static func bind<T: DeviceEntry & Equatable>(_ entries: [T], followsReplacements: Bool = true) -> [T]? {
+        guard let registry = registry, !entries.isEmpty else { return nil }
+        let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown,
+                                  isOnlyOne: registry.isOnlyOneNamed, successor: { followsReplacements ? registry.successor(of: $0) : nil })
+        return bound == entries ? nil : bound
+    }
+
+    /// To find a device by a name typed before it was renamed.
+    static func withFormerNames(_ devices: [Device]) -> [Device] {
+        guard let registry = registry else { return devices }
+        return devices.map { device in
+            guard let names = device.stableID.map(registry.formerNames), !names.isEmpty else { return device }
+            var device = device
+            device.formerNames = names
+            return device
+        }
+    }
+
     static func getBlackList() -> [Device] {
-        let blackList = (ud.stringArray(forKey: "blackList") ?? [])
-        let devices = getAll(noFilter: true)
-        return devices.filter({ blackList.containsDeviceName($0.deviceName) })
+        let hidden = DeviceList.hidden.refs
+        return getAll(noFilter: true).filter { hidden.contains($0.target) }
     }
     
     static func getAll(reverse: Bool = false, noFilter: Bool = false) -> [Device] {
         let thisMac = ud.string(forKey: "deviceName")
         let disappearTime = (ud.object(forKey: "disappearTime") as? Int ?? 20)
-        let blackList = (ud.stringArray(forKey: "blackList") ?? [])
+        let hidden = noFilter ? [] : DeviceList.hidden.refs
         let now = Double(Date().timeIntervalSince1970)
         var list = (reverse ? Array(Devices.reversed()) : Devices).filter { (now - $0.lastUpdate < Double(disappearTime * 60)) }
-        if !noFilter { list = list.filter { !blackList.containsDeviceName($0.deviceName) && !$0.isHidden } }
+        if !noFilter { list = list.filter { !hidden.contains($0.target) && !$0.isHidden } }
         return DeviceOrder.nested(list, thisMac: thisMac).filter({ !checkIfBlocked(name: $0.deviceName) })
     }
     
@@ -185,7 +298,7 @@ class AirBatteryModel {
         guard due else { return }
 
         do {
-            let jsonData = try JSONEncoder().encode(devices)
+            let jsonData = try JSONEncoder().encode(withFormerNames(devices))
             try jsonData.write(to: getJsonURL(), options: .atomic)
             if Bundle.main.bundleIdentifier == AppIdentifiers.app {
                 try JSONEncoder().encode(nearcastFilter()).write(to: nearcastFilterURL(), options: .atomic)
@@ -268,14 +381,14 @@ class AirBatteryModel {
         let filter = nearcastFilter()
         let devices = readData(url: url)
         let now = Double(Date().timeIntervalSince1970)
-        var localDevices = getAll().map({ $0.deviceName })
-        if fromWidget { localDevices = readData().map({ $0.deviceName }) }
+        let localDevices = (fromWidget ? readData() : getAll()).map { (id: $0.deviceID, name: $0.deviceName) }
         // The blocklist applies to the other Macs' devices too (AUDIT-2026-10-25, priority 4);
         // the Mac itself stays as the section's header while one of its devices is shown.
         var list = devices.filter { now - $0.lastUpdate < Double(filter.disappearTime) * 60 }
-            .filter { !localDevices.contains($0.deviceName) && !isBlocked($0.deviceName, by: filter) }
+            .filter { !NearcastDuplicates.isListed(($0.deviceID, $0.deviceName), in: localDevices) && !isBlocked($0.deviceName, by: filter) }
         if let first = devices.first { if !list.contains(first) && list.count != 0 { list.insert(first, at: 0) }}
         if let first = list.first { if list.count == 1 && !first.hasBattery { return [] }}
+        for index in list.indices { list[index].isRemote = true }
         return list
     }
     

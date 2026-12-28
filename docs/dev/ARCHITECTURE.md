@@ -43,7 +43,19 @@ Nearcast v2 (D-029, `docs/dev/NEARCAST-V2.md`) : protocole dans `Shared/Core/Nea
 
 ## Identité des appareils
 
-`AirBatteryModel.updateDevice` retrouve un appareil par identifiant d'abord (adresses normalisées), puis par nom, sauf deux UDID différents (`DeviceIdentity.matchIndex`, D-025). Les listes (alertes, épingles, masqués, blocage/autorisation) restent par nom, comparé via `DeviceIdentity.sameName` (suffixe du boîtier des AirPods dans toutes les langues). Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentName`, un **nom** : deux parents de même nom se partagent les enfants ; `DeviceOrder` place chaque enfant une seule fois, sous le premier (2026-11-14, issue #56).
+**Registre (D-034) :** `Shared/Core/DeviceRegistry.swift` donne à chaque appareil physique un identifiant permanent, tiré au hasard une fois, et retient ses autres identifiants (UDID, adresse Bluetooth, UUID CoreBluetooth) comme alias. Les AirPods sont une seule fiche, avec un suffixe par partie (`:case`, `:pods`, `:left`, `:right`). `DeviceRegistryStore` lit et écrit `~/Library/Application Support/<bundle ID>/devices.json` ; seule l'app l'écrit (ni le widget, ni le mode démo).
+
+`AirBatteryModel.updateDevice` demande au registre l'identifiant permanent (`Device.stableID`) et met à jour la ligne qui le porte (`DevicePlacement`). Une lecture Bluetooth qui ne permet pas de choisir entre deux appareils de même nom déjà listés est ignorée. Sans registre, la règle de D-025 reste : identifiant de la source, puis nom (`DeviceIdentity.matchIndex`).
+
+Le lien enfant → parent (Watch → iPhone, Pencil → iPad, écouteurs → boîtier) passe par `parentID`, l'identifiant permanent du parent ; `parentName` sert pour l'affichage et pour les données sans `parentID` (Nearcast d'une version plus ancienne, accessoires de ce Mac). `DeviceOrder` place chaque enfant une seule fois.
+
+**Réglages par appareil (`Shared/Core/DeviceEntry.swift`) :** alertes, épingles et masqués portent un nom **et** l'identifiant permanent. Une entrée sans identifiant (ancien réglage) se compare par nom ; `bindDeviceSettings()`, chaque minute, lui donne son identifiant dès qu'un seul appareil connu porte ce nom, et met à jour le nom d'un appareil renommé. Les clés `pinnedList` et `blackList` gardent les noms, pour une ancienne version ; les identifiants sont à côté (`pinnedListIDs`, `blackListIDs`). Les appareils d'un autre Mac (Nearcast) se comparent aussi par nom : leur identifiant vient du registre de cet autre Mac.
+
+**Noms saisis par l'utilisateur** (widget à un seul appareil, AppleScript) : le nom actuel d'abord, sinon un ancien nom s'il n'a appartenu qu'à un appareil (`device(named:)`). L'app écrit les anciens noms dans les données du widget (`formerNames`). `abtp --json` donne l'identifiant permanent (`id`).
+
+**Nearcast :** un appareil d'un autre Mac est masqué si ce Mac le liste déjà : même identifiant de source ou même nom, sauf deux UDID différents (`NearcastDuplicates`).
+
+La liste de blocage (`blockedDevices`) reste **par nom** jusqu'à la page « Appareils ».
 
 ## Flux de données
 

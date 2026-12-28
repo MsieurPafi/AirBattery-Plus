@@ -16,6 +16,25 @@ protocol ListedDevice {
     var deviceName: String { get }
     var batteryLevel: Int { get }
     var parentName: String { get }
+    /// Permanent identifiers (DeviceRegistry), nil in data from older versions.
+    var stableID: String? { get }
+    var parentID: String? { get }
+}
+
+extension ListedDevice {
+    var stableID: String? { return nil }
+    var parentID: String? { return nil }
+
+    /// By identifier when the child has its parent's, else by name.
+    func isParent(of child: Self) -> Bool {
+        guard child.parentName != "" else { return false }
+        guard let parentID = child.parentID else { return child.parentName == deviceName }
+        return stableID == parentID || deviceID == parentID
+    }
+
+    func hasSameParent(as other: Self) -> Bool {
+        return parentName == other.parentName && parentID == other.parentID
+    }
 }
 
 enum DeviceOrder {
@@ -23,9 +42,8 @@ enum DeviceOrder {
     static let macID = "@MacInternalBattery"
 
     /// Each device without a parent, followed by its children; devices whose parent is this Mac
-    /// come first. Children point to their parent by name: when two parents share a name (an
-    /// iPhone being reset is called "iPhone" again), each used to get every child, so a Watch
-    /// showed twice. A device now appears once, under the first parent with that name.
+    /// come first. A device appears once, even when two parents share a name (an iPhone being
+    /// reset is called "iPhone" again) and the child only has its parent's name.
     static func nested<D: ListedDevice>(_ list: [D], thisMac: String?) -> [D] {
         var order: [Int] = []
         var placed = Set<Int>()
@@ -35,7 +53,7 @@ enum DeviceOrder {
         for index in list.indices where list[index].parentName == thisMac { place(index) }
         for index in list.indices where list[index].parentName == "" {
             place(index)
-            for child in list.indices where list[child].parentName == list[index].deviceName { place(child) }
+            for child in list.indices where list[index].isParent(of: list[child]) { place(child) }
         }
         // Children whose parent isn't listed
         for index in list.indices { place(index) }
@@ -47,10 +65,9 @@ enum DeviceOrder {
     /// without their case) is a normal row, and so is a peripheral that has a Mac as parent.
     static func isNested<D: ListedDevice>(_ index: Int, in list: [D]) -> Bool {
         guard list.indices.contains(index), list[index].parentName != "" else { return false }
-        let parent = list[index].parentName
         var above = index - 1
-        while above >= 0, list[above].deviceName != parent, list[above].parentName == parent { above -= 1 }
-        return above >= 0 && list[above].deviceName == parent && list[above].deviceID != macID
+        while above >= 0, !list[above].isParent(of: list[index]), list[above].hasSameParent(as: list[index]) { above -= 1 }
+        return above >= 0 && list[above].isParent(of: list[index]) && list[above].deviceID != macID
     }
 
     /// The list sorted by `order` ("default", "name", "levelAsc" or "levelDesc"). Groups are
@@ -59,16 +76,15 @@ enum DeviceOrder {
     /// discovery order, where the callers put it first.
     static func sorted<D: ListedDevice>(_ list: [D], order: String, thisMac: String?, reversed: Bool = false) -> [D] {
         if order == "default" { return list }
-        let names = Set(list.map { $0.deviceName })
         // Peripherals reported by this Mac carry its name as parent: sort them on their own.
         func isChild(_ d: D) -> Bool {
-            return d.parentName != "" && d.parentName != thisMac && names.contains(d.parentName)
+            return d.parentName != "" && d.parentName != thisMac && list.contains { $0.isParent(of: d) }
         }
         var groups: [[D]] = []
         var grouped = Set<Int>()
         for index in list.indices where !isChild(list[index]) && grouped.insert(index).inserted {
             var group = [list[index]]
-            for child in list.indices where isChild(list[child]) && list[child].parentName == list[index].deviceName {
+            for child in list.indices where isChild(list[child]) && list[index].isParent(of: list[child]) {
                 if grouped.insert(child).inserted { group.append(list[child]) }
             }
             groups.append(group)

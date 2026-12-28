@@ -3,6 +3,29 @@
     <channel>
         <title>AirBattery Plus</title>
         <item>
+            <title>1.15.0</title>
+            <pubDate>Sun, 27 Dec 2026 12:57:42 +0100</pubDate>
+            <link>https://github.com/MsieurPafi/AirBattery-Plus</link>
+            <sparkle:fullReleaseNotesLink>https://github.com/MsieurPafi/AirBattery-Plus/blob/main/CHANGELOG.md</sparkle:fullReleaseNotesLink>
+            <sparkle:version>1150</sparkle:version>
+            <sparkle:shortVersionString>1.15.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>12.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[<h3>New</h3>
+<ul>
+<li><strong>Game controllers show their battery</strong> (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.</li>
+</ul>
+<h3>Changes</h3>
+<ul>
+<li><strong>Linked devices are shown under the one they belong to</strong> in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.</li>
+</ul>
+<h3>Fixes</h3>
+<ul>
+<li><strong>The app no longer comes back after a force quit</strong> with <strong>Launch at login</strong> on: its login helper stayed in the background, and macOS restarted it when it was force quit too, which reopened the app. The helper now closes once the app is open (macOS 13 and later).</li>
+</ul>
+]]></description>
+            <enclosure url="https://github.com/MsieurPafi/AirBattery-Plus/releases/download/v1.15.0/AirBattery-Plus-1.15.0.dmg" length="13261280" type="application/octet-stream" sparkle:edSignature="IKtvxqpjrUeVEgZk/sqJN4NQcLNc1LpIVctSX9y4TtppdZoLpaC3upYY2UNZgrNqz1S/rBrBXYh3q8Q+VHazAA=="/>
+        </item>
+        <item>
             <title>1.14.4</title>
             <pubDate>Thu, 24 Dec 2026 13:22:41 +0100</pubDate>
             <link>https://github.com/MsieurPafi/AirBattery-Plus</link>
