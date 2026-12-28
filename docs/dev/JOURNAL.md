@@ -2004,3 +2004,12 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 **Non testé :** l'app affichée en chinois (textes coupés éventuels) ; aucun lecteur chinois n'a relu. Les captures de l'app sur la page chinoise sont celles de la page anglaise (« Case »).
 **Échecs :** Chrome sans interface écrit l'image puis ne se ferme pas : l'arrêter dès que le fichier existe.
 **Prochaine étape :** accord de Côme pour pousser et ouvrir la PR de l'app ; celle du site à fusionner quand la 1.16 est publiée.
+
+### Suite : fusion, écrans en chinois et beta7 (2026-12-28)
+
+- **PR #102 fusionnée** (`main` @ `5f4bcc7`) avec l'accord de Côme, `mac-check` publié sur `b8d812b`. Le site chinois reste sur `feat/chinese-website`, local.
+- **DMG d'essai `build/AirBattery-Plus-1.16.0-beta7.dmg` (1157)**, SHA-256 `c618a40bbbff1e3dc59bae07a66c5427499ffab974da15de499ad490452203b9`, branche locale jetable `test/1.16.0-beta7` (numéros de version seulement). Contrôlé : signature, exigence de signature de l'app installée, flux et clé du fork, deux architectures, deux écritures chinoises. Pas publié, pas encore testé par Côme.
+- **Écrans regardés en chinois**, simplifié et traditionnel, dans une copie jetable (autre identifiant, faux appareils, fenêtres hors écran) : 7 pages des Réglages en entier, groupe Nearcast (rejoindre, code, quitter), accueil, nouveautés, aide et 15 diagnostics, rapport, alerte, nom et icône, menu, iPhone autorisés. **Aucun texte coupé.**
+- **À corriger (proposé) :** « min » de « Actualiser toutes les » est écrit en dur (`SettingsView.swift:188`), à traduire en 分钟 / 分鐘 ; le lien « En savoir plus » peut se couper au milieu (进 / 一步了解), défaut d'aspect seulement.
+- **Non regardé :** widgets, menus déroulants ouverts, bulles d'aide, notifications.
+- **Piège :** les Réglages ont une hauteur fixe ; pour capturer une page entière, l'augmenter dans la copie. Un code Nearcast inventé est refusé : utiliser `Nearcast.newGroupCode()`.
