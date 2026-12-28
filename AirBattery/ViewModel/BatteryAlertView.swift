@@ -58,7 +58,8 @@ struct btAlert: Codable, Equatable, DeviceEntry {
 func bindDeviceSettings() {
     if let alerts = AirBatteryModel.bind(btAlert.saved) { btAlert.save(alerts) }
     for list in [AirBatteryModel.DeviceList.pinned, .hidden] {
-        if let refs = AirBatteryModel.bind(list.refs) { list.save(refs) }
+        // Not hidden ones: someone else's hidden iPhone would hide yours, if they have the same name
+        if let refs = AirBatteryModel.bind(list.refs, followsReplacements: list != .hidden) { list.save(refs) }
     }
 }
 

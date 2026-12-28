@@ -64,6 +64,8 @@ struct DeviceRecord: Codable, Equatable {
     /// Identifiers that belong to one device for good, or until it is unpaired. Without any, the
     /// record rests on its name and on identifiers that macOS may change.
     var isIdentified: Bool { return aliases.contains { AliasKind($0) != .other } }
+
+    var hasUDID: Bool { return aliases.contains { AliasKind($0) == .udid || AliasKind($0) == .pencil } }
 }
 
 enum AliasKind {
@@ -188,10 +190,11 @@ struct DeviceRegistry: Codable, Equatable {
     }
 
     /// The device that replaced this one: not seen for `replacedAfter`, and only one other with the
-    /// same name is in use.
+    /// same name is in use. Only for devices known by a UDID (or an iPad's, for a Pencil): two
+    /// accessories with the same name may both be kept, and rule 3 handles a replaced one.
     func successor(of stableID: String) -> String? {
-        guard let record = record(id: stableID), isReplaceable(record) else { return nil }
-        let inUse = sameNamed(record.name, record.type).filter { records[$0].isIdentified && !isReplaceable(records[$0]) }
+        guard let record = record(id: stableID), record.hasUDID, isReplaceable(record) else { return nil }
+        let inUse = sameNamed(record.name, record.type).filter { records[$0].hasUDID && !isReplaceable(records[$0]) }
         return inUse.count == 1 ? Self.stableID(record: records[inUse[0]].id, part: Self.part(of: stableID)) : nil
     }
 

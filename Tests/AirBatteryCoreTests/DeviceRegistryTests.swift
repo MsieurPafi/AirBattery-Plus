@@ -75,6 +75,14 @@ final class DeviceRegistryTests: XCTestCase {
         XCTAssertNil(registry.successor(of: "unknown"))
     }
 
+    func testAccessoriesHaveNoSuccessor() throws {
+        let old = try XCTUnwrap(see(mac, "DualSense", "Gamepad"))
+        clock = 31 * 86400
+        XCTAssertNotEqual(see(mac2, "DualSense", "Gamepad", paired: [mac, mac2]), old)
+        registry.lastActivity = clock
+        XCTAssertNil(registry.successor(of: old))
+    }
+
     func testTwoAddressesAreTwoDevicesUnlessTheOldOneWasUnpaired() {
         let a = see(mac, "Mouse", "Mouse")
         XCTAssertNotEqual(see(mac2, "Mouse", "Mouse"), a) // paired devices unknown

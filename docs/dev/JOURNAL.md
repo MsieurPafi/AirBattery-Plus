@@ -1733,4 +1733,5 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Accessoires lus dans les journaux :** suivis par adresse, plus par nom. Le second de deux appareils de même nom disparaissait après 20 min.
 - Appareil Magic lu sans adresse : garde son identifiant permanent. `pairedAddresses` : nil si le rapport n'a aucune liste.
 - **Non testé sur appareil réel :** ces corrections, y compris le changement de nom d'un appareil lu seulement en Bluetooth LE.
-- **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») doit aussi passer `successor` à `bound`.
+- **À reprendre dans les branches suivantes de la 1.16 :** `bindRules` (page « Appareils ») ne doit **pas** passer `successor` à `bound` : comme pour les masqués, un iPhone bloqué ferait disparaître celui de même nom dont on se sert.
+- **Seconde relecture :** la reprise des réglages est limitée aux appareils à UDID, et ne vaut plus pour les masqués.

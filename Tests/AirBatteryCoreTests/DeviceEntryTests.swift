@@ -47,6 +47,8 @@ final class DeviceEntryTests: XCTestCase {
         XCTAssertEqual(bound([old, DeviceRef(name: "Souris", stableID: "m")]), [new, DeviceRef(name: "Souris", stableID: "m")])
         XCTAssertEqual(bound([old, new]), [new])
         XCTAssertEqual(bound([old, old]), [new])
+        // Hidden devices: no successor given, nothing moves
+        XCTAssertEqual([old].bound(to: [EntryTarget(name: "iPhone", id: "b")], isKnown: { _ in true }, isOnlyOne: { _ in false }), [old])
     }
 
     func testCaseNameInAnotherLanguageIsNotARename() {

@@ -187,11 +187,11 @@ class AirBatteryModel {
         func remove(_ device: Device) { save(refs.filter { !$0.matches(device.target) }) }
     }
 
-    /// See `Array.bound(to:isKnown:isOnlyOne:)`. Nil when nothing changes.
-    static func bind<T: DeviceEntry & Equatable>(_ entries: [T]) -> [T]? {
+    /// See `Array.bound(to:isKnown:isOnlyOne:successor:)`. Nil when nothing changes.
+    static func bind<T: DeviceEntry & Equatable>(_ entries: [T], followsReplacements: Bool = true) -> [T]? {
         guard let registry = registry, !entries.isEmpty else { return nil }
         let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown,
-                                  isOnlyOne: registry.isOnlyOneNamed, successor: registry.successor)
+                                  isOnlyOne: registry.isOnlyOneNamed, successor: { followsReplacements ? registry.successor(of: $0) : nil })
         return bound == entries ? nil : bound
     }
 
