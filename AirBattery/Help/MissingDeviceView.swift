@@ -102,17 +102,17 @@ extension DiagnosticItem.Action {
             IDeviceBattery.shared.scanDevices()
         case .enableBluetoothSearch:
             ud.set(true, forKey: "readBTDevice")
-            bleBattery.scan()
-            GamepadBattery.shared.read()
-            DispatchQueue.global(qos: .utility).async { MagicBattery.shared.scanDevices() }
+            DeviceReading.refresh()
         case .enableMoreBT:
             ud.set(true, forKey: "readBTHID")
-            DispatchQueue.global(qos: .utility).async { LogReader.shared.run(.bootstrap) }
+            DeviceReading.refresh()
         case .enableMoreBLE:
             ud.set(true, forKey: "readBLEDevice")
+            DeviceReading.expect()
             bleBattery.scan()
         case .enableNearcast:
             ud.set(true, forKey: "nearCast")
+            DeviceReading.expect()
             netcastService.resume()
         case .show(let names):
             DeviceVisibility.show(names)

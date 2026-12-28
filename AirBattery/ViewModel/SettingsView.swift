@@ -723,8 +723,11 @@ struct DevicesView: View {
     private func change(_ edit: (inout DeviceRules) -> Void) {
         var rules = AirBatteryModel.rules
         edit(&rules)
+        let blocked = rows.filter(\.isBlocked).map(\.id)
         AirBatteryModel.save(rules)
         refresh()
+        // A blocked device isn't read: its level would only come at the next interval
+        if rows.contains(where: { !$0.isBlocked && blocked.contains($0.id) }) { DeviceReading.refresh() }
         refreshPinnedBar()
         AirBatteryModel.writeData(force: true)
         WidgetCenter.shared.reloadAllTimelines()

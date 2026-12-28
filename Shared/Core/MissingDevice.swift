@@ -53,6 +53,14 @@ struct DiagnosticFacts: Equatable {
     var nearcastGroup = false
     /// Macs connected through Nearcast.
     var macs: [String] = []
+
+    /// Something was just turned on or unblocked: a missing answer proves nothing yet.
+    var isWaiting = false
+
+    /// Connected devices without a battery level. A blocked one isn't read: nothing to say.
+    var silent: [Connected] {
+        return connected.filter { device in !device.hasLevel && !blocked.contains { DeviceIdentity.sameName($0, device.name) } }
+    }
 }
 
 struct DiagnosticItem: Equatable {
@@ -60,7 +68,7 @@ struct DiagnosticItem: Equatable {
 
     enum Check: Equatable {
         case search, bluetooth, phone, phoneRead, localNetwork, visibility, allowlist, inList
-        case connected, level, moreBT, moreBLE
+        case connected, level, levelPending, moreBT, moreBLE
         case nearcast, nearcastGroup, nearcastMacs
         case openCase
     }
@@ -95,8 +103,12 @@ struct Diagnosis: Equatable {
 
     /// The only connected device without a level, to name its type in the title.
     var silentType: String? {
-        let silent = facts.connected.filter { !$0.hasLevel }
-        return silent.count == 1 ? silent[0].type : nil
+        return facts.silent.count == 1 ? facts.silent[0].type : nil
+    }
+
+    /// Nothing to fix, but an answer may still come: too early to conclude.
+    var isWaiting: Bool {
+        return facts.isWaiting && problems == 0 && items.contains { $0.check == .levelPending || ($0.check == .nearcastMacs && $0.status == .unknown) }
     }
 
     init(_ kind: MissingDeviceKind, _ facts: DiagnosticFacts) {
@@ -136,16 +148,15 @@ struct Diagnosis: Equatable {
     private static func accessory(_ f: DiagnosticFacts) -> [DiagnosticItem] {
         var items = [bluetoothSearch(f), bluetooth(f), connected(f)]
         items += visibility(f)
-        let silent = f.connected.filter { !$0.hasLevel }
         // Without the main search, a missing level says nothing about the device
-        guard f.searchBluetooth, !silent.isEmpty else { return items }
+        guard f.searchBluetooth, !f.silent.isEmpty else { return items }
         if !f.searchMoreBT {
             items.append(DiagnosticItem(check: .moreBT, status: .problem, action: .enableMoreBT))
         } else {
             if !f.searchMoreBLE {
                 items.append(DiagnosticItem(check: .moreBLE, status: .unknown, action: .enableMoreBLE))
             }
-            items.append(level(silent))
+            items.append(level(f))
         }
         return items
     }
@@ -156,8 +167,7 @@ struct Diagnosis: Equatable {
         if f.connected.isEmpty { items.append(bluetooth(f)) }
         items.append(connected(f))
         items += visibility(f)
-        let silent = f.connected.filter { !$0.hasLevel }
-        if f.searchBluetooth && !silent.isEmpty { items.append(level(silent)) }
+        if f.searchBluetooth && !f.silent.isEmpty { items.append(level(f)) }
         return items
     }
 
@@ -169,7 +179,7 @@ struct Diagnosis: Equatable {
         var items = [DiagnosticItem(check: .nearcast, status: f.nearcastOn ? .ok : .problem,
                                     action: f.nearcastOn ? nil : .enableNearcast)]
         if f.nearcastOn {
-            items.append(DiagnosticItem(check: .nearcastMacs, status: f.macs.isEmpty ? .problem : .ok, names: f.macs))
+            items.append(DiagnosticItem(check: .nearcastMacs, status: !f.macs.isEmpty ? .ok : f.isWaiting ? .unknown : .problem, names: f.macs))
         }
         return items + visibility(f) + [localNetwork(f)]
     }
@@ -213,8 +223,9 @@ struct Diagnosis: Equatable {
                               names: f.connected.map(\.name))
     }
 
-    private static func level(_ silent: [DiagnosticFacts.Connected]) -> DiagnosticItem {
-        return DiagnosticItem(check: .level, status: .problem, names: silent.map(\.name))
+    private static func level(_ f: DiagnosticFacts) -> DiagnosticItem {
+        return DiagnosticItem(check: f.isWaiting ? .levelPending : .level, status: f.isWaiting ? .unknown : .problem,
+                              names: f.silent.map(\.name))
     }
 
     /// Hidden or blocked devices of this kind; or names the app can't tell the kind of, which it

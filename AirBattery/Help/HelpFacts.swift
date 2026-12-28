@@ -28,6 +28,7 @@ struct HelpSnapshot {
     var system: [Bluetooth] = []
     var gamepads: [DiagnosticFacts.Connected] = []
     var macs: [String] = []
+    var isWaiting = false
 
     /// Takes a few seconds (system_profiler, ideviceinfo): not on the main thread.
     static func gather() -> HelpSnapshot {
@@ -42,6 +43,7 @@ struct HelpSnapshot {
                 return .init(name: controller.vendorName ?? controller.productCategory, type: "Gamepad", hasLevel: reading != nil)
             }
             snapshot.macs = netcastService.connectedNames
+            snapshot.isWaiting = DeviceReading.isWaiting
         }
         snapshot.devices = AirBatteryModel.Devices
         snapshot.visible = AirBatteryModel.getAll()
@@ -140,6 +142,7 @@ struct HelpSnapshot {
         facts.nearcastOn = ud.bool(forKey: "nearCast")
         facts.nearcastGroup = Nearcast.normalize(ud.string(forKey: "ncGroupID") ?? "") != nil
         facts.macs = macs
+        facts.isWaiting = isWaiting
         facts.phone = phone
 
         let now = Date().timeIntervalSince1970
@@ -199,6 +202,37 @@ struct HelpSnapshot {
     }
 }
 
+/// Reads the Bluetooth devices again after a fix. Until the answers have had time to come, the
+/// checks don't conclude that a device doesn't report its battery. Main thread only.
+enum DeviceReading {
+    private static var lastFix: Date?
+    private static var pending: DispatchWorkItem?
+
+    static var isWaiting: Bool { return lastFix.map { Date().timeIntervalSince($0) < 60 } ?? false }
+
+    /// A source was just turned on: its answers are still to come.
+    static func expect() { lastFix = Date() }
+
+    /// Several calls in a row (switches in Settings › Devices) read once.
+    static func refresh() {
+        // The sources wait for the welcome window
+        if FirstLaunch.pending { return }
+        expect()
+        pending?.cancel()
+        let work = DispatchWorkItem {
+            bleBattery.scan()
+            GamepadBattery.shared.read()
+            DispatchQueue.global(qos: .utility).async {
+                MagicBattery.shared.scanDevices()
+                // The last levels in the logs may be older than what LogReader has already read
+                if ud.object(forKey: "readBTHID") as? Bool ?? true { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
+            }
+        }
+        pending = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
+    }
+}
+
 /// The hidden and the blocked devices, kept by permanent identifier and shown here by name.
 enum DeviceVisibility {
     static var hiddenNames: [String] { return AirBatteryModel.DeviceList.hidden.refs.map(\.name) }
@@ -214,7 +248,9 @@ enum DeviceVisibility {
         let hidden = AirBatteryModel.DeviceList.hidden
         hidden.save(hidden.refs.filter { !names.containsDeviceName($0.name) })
         let rules = AirBatteryModel.rules, targets = self.targets
-        for target in names.flatMap({ rules.blockedTargets(named: $0, among: targets) }) { AirBatteryModel.setBlocked(target, false) }
+        let blocked = names.flatMap { rules.blockedTargets(named: $0, among: targets) }
+        for target in blocked { AirBatteryModel.setBlocked(target, false) }
+        if !blocked.isEmpty { DeviceReading.refresh() }
         for var device in AirBatteryModel.Devices where device.isHidden && names.containsDeviceName(device.deviceName) {
             device.isHidden = false
             AirBatteryModel.updateDevice(device)

@@ -13,7 +13,7 @@ enum FirstLaunch {
     /// True from the first launch until the welcome window is closed.
     private(set) static var pending = false
     private(set) static var isNewInstall = false
-    private static var onDone: (() -> Void)?
+    private static var onDone: [() -> Void] = []
 
     /// Call before anything writes a setting: the app saves "deviceName" at every launch, so a
     /// Mac without it never ran the app.
@@ -29,15 +29,15 @@ enum FirstLaunch {
 
     /// Runs `work` now, or once the welcome window is closed.
     static func whenReady(_ work: @escaping () -> Void) {
-        if pending { onDone = work } else { work() }
+        if pending { onDone.append(work) } else { work() }
     }
 
     static func finish() {
         guard pending else { return }
         pending = false
         ud.set(false, forKey: "welcomePending")
-        onDone?()
-        onDone = nil
+        onDone.forEach { $0() }
+        onDone = []
     }
 }
 

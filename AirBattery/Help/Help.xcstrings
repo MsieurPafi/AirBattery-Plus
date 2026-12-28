@@ -2108,6 +2108,74 @@
           }
         }
       }
+    },
+    "Waiting for a first answer.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for a first answer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente d’une première réponse."
+          }
+        }
+      }
+    },
+    "Battery level not received yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Battery level not received yet"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau de batterie pas encore reçu"
+          }
+        }
+      }
+    },
+    "Check again in a minute.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again in a minute."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revérifiez dans une minute."
+          }
+        }
+      }
+    },
+    "Check again in a minute. If nothing comes, disconnect the device, then reconnect it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check again in a minute. If nothing comes, disconnect the device, then reconnect it."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Revérifiez dans une minute. Si rien n’arrive, déconnectez l’appareil, puis reconnectez-le."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

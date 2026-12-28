@@ -255,9 +255,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             for url in oldFiles { try? fd.removeItem(at: url) }
         }
         
-        startTime = Date()
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
-        IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(deviceIsConnected(notification:fromDevice:)))
         NSAppleEventManager.shared().setEventHandler(self, andSelector: #selector(handleURLEvent(_:replyEvent:)), forEventClass: AEEventClass(kInternetEventClass), andEventID: AEEventID(kAEGetURL))
         //if let window = NSApplication.shared.windows.first { window.close() }
         launchAtLogin = LoginItem.isEnabled
@@ -284,6 +282,9 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
                 if let error = error { Log.app.error("Notification authorization denied: \(error.localizedDescription, privacy: .public)") }
             }
+            // Devices already connected are reported too: deviceIsConnected skips the first 10 s
+            self.startTime = Date()
+            IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(self.deviceIsConnected(notification:fromDevice:)))
             bleBattery.startScan()
             btdBattery.startScan()
             MagicBattery.shared.startScan()
@@ -361,8 +362,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 if alert.runModal() == .alertFirstButtonReturn { ud.setValue(never + [tipID], forKey: "neverRemindMe") }
             }
             // Bootstrap Enhanced HID scan incrementally with a short initial window
-            DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
-                LogReader.shared.run(.bootstrap)
+            FirstLaunch.whenReady {
+                DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
+                    LogReader.shared.run(.bootstrap)
+                }
             }
         }
     }
@@ -380,7 +383,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     }
     
     @objc func onDisplayWake() {
-        if readBTHID {
+        if readBTHID && !FirstLaunch.pending {
             DispatchQueue.global().asyncAfter(deadline: .now() + 10) {
                 LogReader.shared.run(.wake)
             }

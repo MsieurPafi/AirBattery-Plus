@@ -1809,3 +1809,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Rapport de crash `AirBattery Plus-2026-12-28-111950.ips` (1.14.4, lancée depuis `/private/tmp`) : exception dans `Harness.swift`, un code de rendu temporaire absent du dépôt, pas dans l'app.
 - **Testé :** 118 tests unitaires, `ci-checks.sh`, builds Debug (signé) et Release (non signé). **Pas testé :** l'app n'a pas été lancée depuis la fusion, pour ne pas gêner l'essai de la beta4 ; le bouton « Afficher » sur un appareil bloqué est à cliquer.
 - **Prochaine étape :** PR une fois la #98 fusionnée.
+
+### Suite : retours de relecture de la PR #99 (2026-12-28)
+
+- **Conclusion trop hâtive après une correction :** « Afficher » ou « Activer » relançait les vérifications avant toute lecture, d'où « Cette souris ne donne pas sa batterie ». `DeviceReading.refresh()` relit les appareils Bluetooth (dont 2 h de journaux) après un déblocage, dans l'aide comme dans Réglages › Appareils. Pendant 60 s, un niveau manquant est gris (« pas encore reçu »), sans rapport proposé ; de même pour « Aucun autre Mac connecté » juste après l'activation de Nearcast.
+- **Premier lancement :** `LogReader.run(.bootstrap)` et `IOBluetoothDevice.register` partaient sans attendre la fermeture de l'accueil ; ils passent par `whenReady`. La lecture au réveil de l'écran attend aussi. `startTime` est remis à zéro à ce moment-là, car macOS signale alors les appareils déjà connectés.
+- Un appareil bloqué n'affiche plus « Aucun niveau reçu ».
+- **Testé :** 120 tests unitaires, `ci-checks.sh`, builds Debug et Release. **Pas testé :** l'app n'a pas été lancée (beta4 en cours d'essai).

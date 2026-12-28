@@ -73,6 +73,7 @@ extension Diagnosis {
 
     var subtitle: String {
         if needsReport { return "macOS sees it connected, but no source knows its level.".help }
+        if isWaiting { return "Waiting for a first answer.".help }
         switch problems {
         case 0: return facts.visible.isEmpty ? "Nothing to fix was found.".help : "Nothing to fix.".help
         case 1: return "One thing to fix.".help
@@ -120,6 +121,7 @@ extension DiagnosticItem {
         case .inList: return "In the list: %@".help(list)
         case .connected: return ok ? "Connected to this Mac: %@".help(list) : "Not connected to this Mac".help
         case .level: return "No battery level received".help
+        case .levelPending: return "Battery level not received yet".help
         case .moreBT: return "The wider Bluetooth search is off".help
         case .moreBLE: return "One more search to try (beta)".help
         case .nearcast: return (ok ? "Nearcast is on" : "Nearcast is off").help
@@ -152,6 +154,8 @@ extension DiagnosticItem {
             return (kind == .gamepad ? "Connect the controller with Bluetooth or a cable." : "Connect it in the Bluetooth settings, then check again.").help
         case .level:
             return (facts.connected.count > 1 ? "%@. The model may not be supported yet." : "The model may not be supported yet.").help(list)
+        case .levelPending: return "Check again in a minute. If nothing comes, disconnect the device, then reconnect it.".help
+        case .nearcastMacs where status == .unknown: return "Check again in a minute.".help
         case .moreBT: return "It reads more brands. The level comes after you disconnect and reconnect the device.".help
         case .moreBLE: return "It tries every Bluetooth device nearby. Decline any pairing request from a device that isn’t yours.".help
         case .nearcast where status == .problem: return "It shares batteries between your Macs.".help

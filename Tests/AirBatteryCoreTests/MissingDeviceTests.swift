@@ -45,6 +45,33 @@ final class MissingDeviceTests: XCTestCase {
         }
     }
 
+    func testNoConclusionRightAfterAFix() {
+        let mouse = DiagnosticFacts.Connected(name: "M", type: "Mouse", hasLevel: false)
+        for kind in [MissingDeviceKind.accessory, .gamepad] {
+            let waiting = Diagnosis(kind, DiagnosticFacts(connected: [mouse], isWaiting: true))
+            XCTAssertEqual(waiting.items.first { $0.check == .levelPending }?.status, .unknown)
+            XCTAssertFalse(waiting.needsReport)
+            XCTAssertTrue(waiting.isWaiting)
+            // Later, without an answer, the report is offered
+            XCTAssertTrue(Diagnosis(kind, DiagnosticFacts(connected: [mouse])).needsReport)
+        }
+        // The level came meanwhile
+        let read = DiagnosticFacts.Connected(name: "M", type: "Mouse", hasLevel: true)
+        XCTAssertFalse(Diagnosis(.accessory, DiagnosticFacts(connected: [read], isWaiting: true)).isWaiting)
+        let mac = Diagnosis(.mac, DiagnosticFacts(nearcastOn: true, nearcastGroup: true, isWaiting: true))
+        XCTAssertEqual(mac.items.first { $0.check == .nearcastMacs }?.status, .unknown)
+        XCTAssertTrue(mac.isWaiting)
+    }
+
+    func testABlockedDeviceSaysNothingAboutItsLevel() {
+        let devices = ["A", "B"].map { DiagnosticFacts.Connected(name: $0, type: "Mouse", hasLevel: false) }
+        let blocked = Diagnosis(.accessory, DiagnosticFacts(searchMoreBT: false, connected: [devices[0]], blocked: ["A"]))
+        XCTAssertEqual(blocked.items.map(\.check), [.search, .bluetooth, .connected, .visibility])
+        // Another one is still reported
+        let both = Diagnosis(.accessory, DiagnosticFacts(connected: devices, blocked: ["A"]))
+        XCTAssertEqual(both.items.first { $0.check == .level }?.names, ["B"])
+    }
+
     func testBluetooth() {
         XCTAssertEqual(item(.bluetooth, .airPods, DiagnosticFacts(bluetooth: .off))?.action, .openBluetoothSettings)
         XCTAssertEqual(item(.bluetooth, .airPods, DiagnosticFacts(bluetooth: .denied))?.action, .openBluetoothPrivacy)
