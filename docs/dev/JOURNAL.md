@@ -1842,3 +1842,18 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - Fenêtre d'alerte ouverte 30 fois dans la copie de test, avec de vrais événements clavier : Échap annule, Entrée enregistre, 29 fermetures sans crash. « Supprimer » et VoiceOver pas essayés (l'arbre d'accessibilité est resté vide dans ce test). Libération de la mémoire après fermeture : pas observée pendant l'essai, non conclusif.
 
 **Prochaine étape :** test du DMG par Côme.
+
+### Suite : beta2 validée, branche remise à jour (2026-12-28)
+
+- **Testé par Côme (2026-12-27) :** 1.16.0-beta2, 9 étapes OK, blocage puis réactivation d'un appareil compris. VoiceOver pas testé.
+- `git rebase --onto 4f9d045 c5da539 feat/unified-ui` : la base est maintenant `feat/help-and-welcome`, avec `main` (#94, #96, #97) et la page « Appareils » (#98). `c5da539` est abandonné, l'aide le remplace. Les hachages cités plus haut sont ceux d'avant ; ancienne pointe gardée sous `backup/unified-ui-a5d4fd1`.
+- **Conflits :** traductions (fusion par clé, des deux côtés), ligne d'un appareil dans `SettingsView.swift` (notre mise en page, avec `known:` de la relecture de la #98), JOURNAL (tout gardé). `HelpFacts.swift` identique à `4f9d045`. Le correctif de la fenêtre des Réglages était tombé sous la 1.15.0 dans le CHANGELOG : remis sous « Unreleased ».
+- **Vérifié :** build Debug signé, 118 tests, `ci-checks.sh`, captures refaites avec des appareils de démo. Seule différence avec la beta2 : la barre de défilement, que macOS masque ou non.
+- **Crash du 2026-12-28 à 11:19 :** code de captures d'un autre chantier (`Harness.swift`), pas l'app.
+- **Pas testé :** ce code dans l'app avec de vrais appareils et de vrais clics, VoiceOver, macOS 12 à 26.
+
+**Pour `feat/personalization` :** elle part de l'ancienne pointe `a5d4fd1` (vérifié avec `merge-base`). Une fois cette branche figée :
+`git rebase --onto feat/unified-ui a5d4fd1 feat/personalization`
+Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.swift`, `ContentView.swift`, `SettingsView.swift`, guides `command-line.md` et `settings.md` (EN et FR). Un rebase passe commit par commit et peut en montrer d'autres (traductions, JOURNAL). Vérifier aussi que ses lignes du CHANGELOG restent sous « Unreleased ».
+
+**Prochaine étape :** PR une fois la #98 et l'aide fusionnées.

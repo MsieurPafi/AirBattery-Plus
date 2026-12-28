@@ -382,7 +382,7 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Conséquences :** en passant à « Les bloquer », les appareils connus restent affichés. En revenant à « Les afficher », seuls ceux bloqués volontairement le restent. Un appareil pas vu depuis 60 jours, sans règle, quitte la page. Revenir à une ancienne version garde la liste. La page prendra le style commun avec les autres (fil « Unifier l'interface de l'app »).
 **Validée par Côme :** oui pour les fonctions (2026-12-27)
 
-## D-038 — Une seule interface pour toutes les fenêtres   (2026-12-27, statut : acceptée pour la direction ; détails à valider au test)
+## D-038 — Une seule interface pour toutes les fenêtres   (2026-12-27, statut : acceptée)
 **Contexte :** la maquette de la page « Appareils » a montré les défauts du reste : cases à cocher et interrupteurs mélangés, bulles ⓘ, marges différentes, pages coupées. Demande de Côme pour la 2.0.
 **Options envisagées :** A. tout refaire, menu compris / B. garder le menu, unifier les fenêtres / C. corriger page par page.
 **Décision :** B, choix de Côme : « Le menu garde son look, détails corrigés. Réglages, alertes et petites fenêtres passent au style de la maquette. »
@@ -394,4 +394,4 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 - Les astuces affichées au lancement sont retirées : l'accueil et les Réglages disent la même chose.
 
 **Conséquences :** les clés et les valeurs des réglages ne changent pas ; des noms d'options changent, donc le guide aussi. Tout nouvel écran passe par ces composants. Menu, Dock et widgets gardent leur propre style.
-**Validée par Côme :** direction, oui (2026-12-27) ; rendu, à voir au test.
+**Validée par Côme :** oui (2026-12-27), direction puis rendu, essayé dans la 1.16.0-beta2.
