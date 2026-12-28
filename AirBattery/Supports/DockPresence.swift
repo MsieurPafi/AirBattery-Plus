@@ -18,6 +18,9 @@ final class DockPresence {
     /// they aren't "visible" but still count.
     private let openWindows = NSHashTable<NSWindow>.weakObjects()
 
+    /// macOS makes it without a minimize button.
+    weak var settingsWindow: NSWindow? { didSet { updateMinimizeButton() } }
+
     func start() {
         func observe(_ name: Notification.Name, _ change: @escaping (NSWindow) -> Void) {
             observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { [weak self] notification in
@@ -45,6 +48,7 @@ final class DockPresence {
     }
 
     func update() {
+        updateMinimizeButton()
         let presence = DockRule.presence(showOn: ud.string(forKey: "showOn") ?? "sbar", hasWindow: !windows.isEmpty)
         leaving?.cancel()
         leaving = nil
@@ -54,6 +58,15 @@ final class DockPresence {
         let work = DispatchWorkItem { [weak self] in self?.apply(.hidden) }
         leaving = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
+    }
+
+    /// The yellow button and ⌘M. In a mode without an icon, minimized settings come back first.
+    private func updateMinimizeButton() {
+        guard let window = settingsWindow else { return }
+        let isAllowed = DockRule.canMinimizeSettings(showOn: ud.string(forKey: "showOn") ?? "sbar")
+        if !isAllowed && window.isMiniaturized { window.deminiaturize(nil) }
+        guard window.styleMask.contains(.miniaturizable) != isAllowed else { return }
+        if isAllowed { window.styleMask.insert(.miniaturizable) } else { window.styleMask.remove(.miniaturizable) }
     }
 
     private func apply(_ presence: DockRule.Presence) {
@@ -79,6 +92,15 @@ final class DockPresence {
             NSApp.activate(ignoringOtherApps: true)
             front.makeKeyAndOrderFront(nil)
         }
+    }
+
+    /// A click on the icon that shows the batteries. False if the settings aren't minimized.
+    func restoreSettings() -> Bool {
+        guard let window = settingsWindow, window.isMiniaturized else { return false }
+        NSApp.activate(ignoringOtherApps: true)
+        window.deminiaturize(nil)
+        window.makeKeyAndOrderFront(nil)
+        return true
     }
 
     /// A click on the icon, or the app opened again. False if it has no window.

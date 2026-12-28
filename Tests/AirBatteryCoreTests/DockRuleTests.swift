@@ -14,4 +14,9 @@ final class DockRuleTests: XCTestCase {
             XCTAssertEqual(DockRule.presence(showOn: "none", hasWindow: hasWindow), .hidden)
         }
     }
+
+    func testSettingsAreMinimizedOnlyWithAnIconToBringThemBack() {
+        for mode in ["sbar", "dock", "both"] { XCTAssertTrue(DockRule.canMinimizeSettings(showOn: mode), mode) }
+        XCTAssertFalse(DockRule.canMinimizeSettings(showOn: "none"))
+    }
 }

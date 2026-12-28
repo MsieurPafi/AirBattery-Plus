@@ -52,6 +52,7 @@ struct AirBatteryApp: App {
                             if let w = w {
                                 //w.level = .floating
                                 w.titlebarSeparatorStyle = .none
+                                DockPresence.shared.settingsWindow = w
                                 guard let nsSplitView = findNSSplitVIew(view: w.contentView),
                                       let controller = nsSplitView.delegate as? NSSplitViewController else { return }
                                 controller.splitViewItems.first?.canCollapse = false
@@ -108,6 +109,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             if !DockPresence.shared.showWindows() { openSettingPanel() }
             return false
         }
+        if DockPresence.shared.restoreSettings() { return false }
         if dockWindow.isVisible {
             dockWindow.orderOut(nil)
         } else {

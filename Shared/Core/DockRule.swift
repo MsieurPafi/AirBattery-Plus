@@ -26,4 +26,9 @@ enum DockRule {
         default: return .hidden
         }
     }
+
+    /// Whether the settings can go to the Dock: only if an icon can bring them back.
+    static func canMinimizeSettings(showOn: String) -> Bool {
+        return presence(showOn: showOn, hasWindow: true) != .hidden
+    }
 }
