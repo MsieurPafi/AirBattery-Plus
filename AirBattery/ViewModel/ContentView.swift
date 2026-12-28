@@ -623,8 +623,14 @@ struct popover: View {
                                                 
                                                 if allDevices[index].deviceID != "@MacInternalBattery" {
                                                     Button(action: {
-                                                        hidden.append(index)
-                                                        AirBatteryModel.DeviceList.hidden.add(allDevices[index])
+                                                        let device = allDevices[index]
+                                                        switch HideMenu.choose(for: device) {
+                                                        case .hide: AirBatteryModel.DeviceList.hidden.add(device)
+                                                        case .block: AirBatteryModel.setBlocked(device.target, true)
+                                                        case nil: return
+                                                        }
+                                                        // The list may have been reloaded while the menu was open
+                                                        if let index = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(index) }
                                                         refreshPinnedBar()
                                                     }, label: {
                                                         Image("eye.slash.circle")
@@ -955,4 +961,34 @@ func findNSSplitVIew(view: NSView?) -> NSSplitView? {
         }
     }
     return nil
+}
+
+/// The menu behind a device's eye button: hide it (kept at the bottom of the list) or block it
+/// (ignored everywhere).
+enum HideMenu {
+    enum Choice: Int { case hide = 1, block }
+
+    /// Opens the menu under the pointer; nil if it is closed without a choice.
+    static func choose(for device: Device) -> Choice? {
+        let menu = NSMenu()
+        menu.autoenablesItems = false
+        let target = Target()
+        func add(_ choice: Choice, _ title: String, _ detail: String) {
+            let item = NSMenuItem(title: title, action: #selector(Target.pick(_:)), keyEquivalent: "")
+            item.target = target
+            item.tag = choice.rawValue
+            if #available(macOS 14.4, *) { item.subtitle = detail } else { item.toolTip = detail }
+            menu.addItem(item)
+        }
+        add(.hide, "Hide".local, "Kept at the bottom of this menu".local)
+        add(.block, "Block".local, "Ignored everywhere. Show it again in Settings › Devices".local)
+        // Returns once the menu is closed, after the action
+        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+        return target.choice
+    }
+
+    private final class Target: NSObject {
+        var choice: Choice?
+        @objc func pick(_ item: NSMenuItem) { choice = Choice(rawValue: item.tag) }
+    }
 }

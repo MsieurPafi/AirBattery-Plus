@@ -43,7 +43,7 @@ Read from the Bluetooth messages they send when the case is opened or the earbud
 If one of yours is missing:
 
 - **Discover more BT devices** reads more third-party Bluetooth devices. Their battery updates when they reconnect to the Mac or when the Mac wakes up.
-- **Discover more BLE devices** tries to read the battery of any Bluetooth Low Energy device nearby (for example a Logitech MX mouse). It's a beta feature. If a device that isn't yours shows a pairing request, hide it (see [Using the app](using-the-app.md#hide-a-device)).
+- **Discover more BLE devices** tries to read the battery of any Bluetooth Low Energy device nearby (for example a Logitech MX mouse). It's a beta feature. If a device that isn't yours shows a pairing request, block it (see [Using the app](using-the-app.md#hide-a-device)).
 
 ## Game controllers
 

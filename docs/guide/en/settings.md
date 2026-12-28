@@ -49,6 +49,11 @@ Create or join a group, share its code, see the connected Macs: see [Nearcast](n
 - **Single Device Widget** (macOS 12 and 13 only).
 - **Reload All Widgets**: if a widget looks stuck.
 
-## Blocklist
+## Devices
 
-Devices listed here are hidden. With **Allowlist Mode**, the list works the other way round: only the devices listed are shown.
+One switch per device: turn it off to block the device. A blocked device is ignored everywhere (menu, Dock, widgets, alerts, Nearcast) and stays in this list, so you can turn it on again. AirPods and their case share one switch.
+
+- **New Devices** [Show Them]: with **Block Them**, a new device stays blocked until you turn it on here. The devices you already see stay shown. An iPhone or iPad read only over Bluetooth, and never authorized, isn't in the list: allow it by name first, then [authorize it](devices.md).
+- **Also Block by Name** (or **Also Allow by Name**): for a device that isn't in the list yet. Enter its exact name.
+
+Settings made with the former **Blocklist** and **Allowlist Mode** are kept. To only move a device out of the way, [hide it](using-the-app.md#hide-a-device) instead.

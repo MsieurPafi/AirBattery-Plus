@@ -360,3 +360,10 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 **Conséquences :** chaque bêta, puis la version finale, demande un numéro de build supérieur. Désactiver l'option ne fait pas revenir en arrière. Une bêta reste une publication : accord de Côme à chaque fois. L'option est cachée quand les mises à jour sont bloquées (quarantaine) : la page Général ne doit pas dépasser la fenêtre (COMPAT note 18).
 **Précision (2026-12-28, relecture de la #96) :** seules les formes `X.Y.Z` (pour tous) et `X.Y.Z-suffixe` (canal bêta) sont acceptées, par le même contrôle dans les deux scripts (`scripts/check-appcast.py`). Le bouton du site ne propose que les étiquettes `vX.Y.Z`.
 **Validée par Côme :** oui pour la fonction (2026-12-27) ; choix technique de Claude
+
+## D-037 — Blocage : un interrupteur par appareil   (2026-12-27, statut : acceptée ; complète D-034)
+**Contexte :** la liste de blocage demandait de taper des noms exacts, et son « mode liste d'autorisation » inversait le sens de la même liste. Maquette validée par Côme pour les fonctions.
+**Décision :** la page « Appareils » remplace « Liste de blocage » : un interrupteur par appareil, « Nouveaux appareils : les afficher / les bloquer », ajout par nom en complément. L'œil du menu propose Masquer (rangé en bas) ou Bloquer (ignoré partout).
+**Pourquoi :** des règles explicites, bloqué ou affiché, gardent leur sens quand on change le choix des nouveaux appareils.
+**Conséquences :** en passant à « Les bloquer », les appareils connus restent affichés. En revenant à « Les afficher », seuls ceux bloqués volontairement le restent. Un appareil pas vu depuis 60 jours, sans règle, quitte la page. Revenir à une ancienne version garde la liste. La page prendra le style commun avec les autres (fil « Unifier l'interface de l'app »).
+**Validée par Côme :** oui pour les fonctions (2026-12-27)

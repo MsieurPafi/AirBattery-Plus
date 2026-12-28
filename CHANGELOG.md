@@ -10,6 +10,7 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Changes
 
+- **The Blocklist page is now "Devices"**: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces **Allowlist Mode**. The eye button in the menu now offers **Hide** or **Block**. Existing lists are kept.
 - **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
 - **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
 - **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.

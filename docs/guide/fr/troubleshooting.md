@@ -21,7 +21,7 @@ Utilisez **Rechercher les appareils iOS en Bluetooth** et autorisez-le dans **G�
 Activez **Rechercher plus d'appareils BT**, puis déconnectez et reconnectez l'accessoire. S'il manque toujours, essayez **Rechercher plus d'appareils BLE** (bêta).
 
 **Un appareil qui n'est pas à moi demande un jumelage.**
-Il a été trouvé par **Rechercher plus d'appareils BLE**. Refusez, puis masquez cet appareil ou ajoutez-le à la liste de blocage.
+Il a été trouvé par **Rechercher plus d'appareils BLE**. Refusez, puis bloquez cet appareil dans **Réglages › Appareils**.
 
 **Un ⚠️ s'affiche devant un appareil.**
 Il ne s'est pas manifesté depuis plus de dix minutes : il est peut-être éteint, en veille ou hors de portée.
