@@ -1626,6 +1626,36 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 **Prochaine étape :** CI puis fusion de la #91 ; DMG 1.15.0 final (build supérieur à 1145), publication après accord de Côme.
 
+## 2026-12-25 — Site web : maquette validée, version du dépôt
+
+**Contexte :** travail fait dans un conteneur Linux, pas sur le Mac. `main` @ `89108b3`, branche `feature/project-thread-5ct4l0`. L'app n'est pas touchée.
+
+**Fait :**
+- Maquette en trois versions avec Côme : idée validée, fausse barre des menus corrigée (le curseur clique sur la batterie du Mac, ouvre la liste, puis épingle l'iPhone). Côme ne connaissait pas l'épinglage : la fonction existe (`refreshPinnedBar`), non retestée ce jour.
+- `site/` : pages anglaise et française, images de partage, police hébergée (D-033).
+- Vérifié avec Chromium (Playwright) en 1280 et 390 px, dans les deux langues : aucune erreur JavaScript, pas de défilement horizontal, aucune requête externe avant le clic sur Télécharger, DMG le plus récent choisi en ignorant une bêta (réponse de l'API simulée).
+
+**Échecs :** aucun.
+**Contournements :** aucun.
+**Décisions :** D-033.
+**Testé sur appareil réel :** non. Safari et Firefox non testés, ni la lecture de la vraie batterie du visiteur (Chrome et Edge), ni un vrai téléchargement.
+**Prochaine étape :** relecture par Côme, 1.15.0, vraie capture de l'app, puis workflow de déploiement et activation de Pages avec son accord.
+
+### Suite : corrections de la revue (PR #92)
+
+- **Titre français cassé :** `T.fr.h` valait « Vite, setPlugz-la » (reste d'un rechercher-remplacer), non vu car les captures de l'étape d'installation n'avaient été relues qu'en anglais. Corrigé.
+- Téléchargement : délai maximal de 4 s sur l'API, message différent quand on se replie sur la page des versions, Cmd/Ctrl-clic laissé au navigateur. Alerte à 10 % affichée après la fermeture de la liste.
+- Textes alignés sur le guide : iPhone (Se fier, Wi-Fi dans le Finder), alertes à régler, tailles des widgets, relance après `xattr`, en-tête de la sortie d'`abtp`.
+- Vérifié avec Chromium : API muette, erreur 403, API simulée correcte, Ctrl-clic, largeur de 320 px.
+
+## 2026-12-27 — 1.15.0 publiée
+
+- **PR #91 fusionnée** (`main` @ `b74d2ba`), CI vert et accord de Côme. `gh pr merge` est resté figé sur le Mac alors que GitHub avait fusionné : le Mac était en veille sur batterie, réveillé 2 à 4 s toutes les 15 min (`pmset -g log`, « DarkWake »). Même cause pour les tests et la compilation, très lents. **À retenir :** vérifier l'état sur GitHub (`gh api …/pulls/<N>`) avant de relancer une fusion.
+- **DMG 1.15.0** (build 1150), même code que la 1.15.0-beta1, installé et validé par Côme (« On est tout bon pour la 1.15.0 ! »). App installée identique à celle du DMG (`CDHash` `4fc3ce4d…`).
+- **Publiée** : pre-release `v1.15.0` (tag sur `0c0fc5f`), SHA-256 du fichier téléchargé identique (`5ab8e780…`). Flux de mise à jour dans la PR de la branche `release/1.15.0`.
+
+**Prochaine étape :** CI puis fusion de la PR du flux ; ensuite identifiants stables (#56) pour la 1.16.
+
 ## 2026-12-27 — Registre d'identifiants (#56), étape 1 ; maquette du blocage
 
 **Contexte :** macOS 27.2.1 (26B131), `main` @ `b74d2ba`, 1.15.0 installée. Branche `feat/device-registry`, locale : la PR attend que le CI ait traité les #93 et #92 (pénurie de machines macOS). Aucun rapport de crash.
@@ -1688,3 +1718,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 
 - « Tout est bon visiblement ! ». Vérifié ensuite sur le Mac : la souris MX Anywhere 3 a sa fiche, une seule ligne par appareil dans `abtp --json`, aucun rapport de crash. L'épingle et l'alerte d'essai des AirPods ne sont plus dans les réglages : sans doute retirées par Côme (aucun code ne les retire tout seul), à lui confirmer.
 - **Pas vu dans le registre :** le clavier Air75 V3 et la DualSense, pas connectés au moment du contrôle.
+
+### Suite : PR ouverte (2026-12-28)
+
+- `main` @ `552f624` (#93 et #92 fusionnées) repris dans la branche par une fusion, pas un rebase : les branches suivantes sont bâties dessus. Conflits seulement dans DECISIONS et JOURNAL, les deux côtés gardés ; lignes du changelog remises sous *Unreleased*.
+- Côme confirme avoir retiré lui-même l'épingle et l'alerte des AirPods : pas de bug.
+- Rapport de crash du 2026-12-28 à 11:19 : copie de test d'un autre chantier (`io.github.msieurpafi.shot.AirBattery`, code de captures), pas l'app.
+- CI : GitHub manque de machines macOS, les vérifications se font sur le Mac de Côme (`mac-check`), à sa demande, pour un temps.

@@ -4,15 +4,20 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ## Unreleased
 
+### Changes
+
+- **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
+- **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
+- **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
+
+## 1.15.0 — 2026-12-27 (pre-release)
+
 ### New
 
 - **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
 
 ### Changes
 
-- **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
-- **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
-- **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
 - **Linked devices are shown under the one they belong to** in the menu and the Dock window: AirPods under their case, an Apple Watch under its iPhone, an Apple Pencil under its iPad.
 
 ### Fixes
