@@ -73,6 +73,33 @@ final class DeviceOrderTests: XCTestCase {
         XCTAssertEqual(DeviceOrder.sorted([speaker, mouse], order: "levelAsc", thisMac: nil), [mouse, speaker])
     }
 
+    func testMyOrder() {
+        func item(_ id: String?, _ name: String, parent: Item? = nil) -> Item {
+            return Item(deviceID: name, deviceName: name, batteryLevel: 50, parentName: parent?.deviceName ?? "", stableID: id, parentID: parent?.stableID)
+        }
+        let phone = item("p", "iPhone"), watch = item("w", "Watch", parent: phone)
+        let podsCase = item("a:case", "AirPods (Case)"), pods = item("a:pods", "AirPods 🄻🅁", parent: podsCase)
+        let mouse = item("m", "Mouse"), new = item("n", "New"), virtual = item(nil, "Virtual")
+        let list = [mac, new, phone, watch, virtual, podsCase, pods, mouse]
+        func sorted(_ list: [Item], _ ids: [String], reversed: Bool = false) -> [String] {
+            return DeviceOrder.sorted(list, order: DeviceOrder.custom, ids: ids, thisMac: "MacBook Pro", reversed: reversed).map(\.deviceName)
+        }
+        XCTAssertEqual(sorted(list, ["m", "a", "p", "w"]), ["MacBook Pro", "Mouse", "AirPods (Case)", "AirPods 🄻🅁", "iPhone", "Watch", "New", "Virtual"])
+        XCTAssertEqual(sorted(list, ["m", "a", "p", "w"], reversed: true).prefix(3), ["MacBook Pro", "Virtual", "New"])
+        XCTAssertEqual(sorted(list, []), ["MacBook Pro", "New", "iPhone", "Watch", "Virtual", "AirPods (Case)", "AirPods 🄻🅁", "Mouse"])
+        // The iPhone isn't listed: its Watch keeps the place
+        XCTAssertEqual(sorted([mouse, watch], ["p", "w", "m"]), ["Watch", "Mouse"])
+    }
+
+    func testMove() {
+        let groups = [["p", "w"], ["a"], ["m"]]
+        XCTAssertEqual(DeviceOrder.moved("p", to: 1, in: groups), [["a"], ["p", "w"], ["m"]])
+        XCTAssertEqual(DeviceOrder.moved("p", to: 9, in: groups), [["a"], ["m"], ["p", "w"]])
+        XCTAssertEqual(DeviceOrder.moved("m", to: -1, in: groups), [["m"], ["p", "w"], ["a"]])
+        XCTAssertEqual(DeviceOrder.moved("w", to: 0, in: groups), groups)
+        XCTAssertEqual(DeviceOrder.saved(groups, previous: ["old", "m", "p"]), ["p", "w", "a", "m", "old"])
+    }
+
     func testNestedRows() {
         let list = [
             Item(deviceID: DeviceOrder.macID, deviceName: "Mac", batteryLevel: 100),

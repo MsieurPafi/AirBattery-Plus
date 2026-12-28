@@ -395,3 +395,73 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 
 **Conséquences :** les clés et les valeurs des réglages ne changent pas ; des noms d'options changent, donc le guide aussi. Tout nouvel écran passe par ces composants. Menu, Dock et widgets gardent leur propre style.
 **Validée par Côme :** oui (2026-12-27), direction puis rendu, essayé dans la 1.16.0-beta2.
+
+## D-039 — Nom et icône choisis : affichage seulement   (2026-12-27, statut : acceptée ; complète D-034)
+**Contexte :** lot « personnalisation » de la 2.0 (E2). Maquette validée par Côme.
+**Options envisagées :** A. remplacer le nom de l'appareil dans les données / B. garder le vrai nom partout et ne changer que ce qui s'affiche.
+**Décision :** B. `DeviceLook` (`Shared/Core`), rangé par identifiant permanent dans le réglage `deviceLooks`. `Device.deviceName` reste le vrai nom, `displayName` est celui affiché. Les 17 icônes proposées sont déjà dans les Assets.
+**Pourquoi :** le registre reconnaît des appareils par leur vrai nom ; alertes, épingles, masquage et blocage n'ont rien à savoir du nom choisi.
+**Conséquences :**
+- Nearcast envoie le vrai nom, y compris dans les alertes transmises aux autres Mac.
+- `abtp` affiche le nom choisi ; en JSON, `realName` s'ajoute quand il diffère, `id` ne change pas. AppleScript liste les noms choisis et accepte les deux.
+- AirPods : un nom pour l'ensemble, avec les suffixes ; l'icône ne change que le boîtier.
+- Pas de crayon pour ce Mac (hors registre) ni pour les appareils d'un autre Mac.
+- Les fenêtres d'aide gardent les vrais noms ; le rapport de bogue masque aussi les noms choisis.
+**Validée par Côme :** oui pour la maquette (2026-12-27) ; `abtp` et AppleScript, choix de Claude
+
+## D-040 — « Mon ordre » dans la page Appareils   (2026-12-27, statut : acceptée)
+**Contexte :** E3. Le tri était dans « Barre des menus et Dock ».
+**Décision :** le réglage devient « Ordre » dans la page Appareils, avec la valeur `custom` en plus ; `sortDevices` garde sa clé et ses valeurs. L'ordre est une liste d'identifiants permanents (`deviceOrder`), appareils liés compris. Ce Mac reste en tête, un appareil lié suit le sien, un appareil inconnu de la liste va à la fin.
+**Pourquoi :** les identifiants des appareils liés sont gardés pour qu'une Watch sans son iPhone reste à sa place.
+**Conséquences :** la page suit l'ordre du menu, quel que soit le choix. Un glisser qui ne déplace rien ne change pas le réglage. Glisser fait avec `DragGesture`, disponible sous macOS 12, plutôt que `List.onMove`, qui impose son propre style.
+**Validée par Côme :** oui pour la maquette (2026-12-27)
+
+## D-041 — Widgets : choix des appareils   (2026-12-27, statut : acceptée ; anciens widgets à confirmer au test)
+**Contexte :** E1. Le widget à un seul appareil demandait de taper un nom.
+**Options envisagées :** A. rendre configurables les widgets existants / B. un nouveau widget, avec son propre `kind`.
+**Décision :** B pour les tailles moyenne et grande (`widget.battery.part5`) : passer un widget déjà posé de `StaticConfiguration` à `AppIntentConfiguration` peut le bloquer (https://developer.apple.com/forums/thread/661247). Pour le petit, déjà configurable, un paramètre `device` s'ajoute ; l'ancien `deviceName` est gardé tel quel, caché, et sert tant qu'aucun appareil n'est choisi.
+**Conséquences :**
+- **Ne jamais renommer ni changer le type de `deviceName`** dans `ConfigurationAppIntent` : les widgets réglés avant la 1.16 en dépendent.
+- Le choix est un identifiant permanent. L'app écrit `knownDevices.json` dans le container du widget, pour qu'un appareil absent garde son nom, son icône et sa place (« – » au lieu du niveau).
+- Un appareil bloqué n'est pas affiché, mais son choix est gardé. **Précision (2026-12-28) :** cela vaut aussi pour un appareil d'un autre Mac et pour cet autre Mac. Un petit widget réglé par nom affiche le nom avec « – », jamais son niveau : « Recherche » voudrait dire que l'app le cherche encore. Ce texte ne reste que pour un nom inconnu.
+- Dans un widget réglé par nom, la liste n'indique aucun appareil tant qu'on n'en choisit pas un.
+**Validée par Côme :** oui pour la maquette (2026-12-27)
+
+## D-042 — Widgets : garder le dernier niveau connu à l'ouverture   (2026-12-28, statut : acceptée ; complète D-041)
+**Contexte :** à chaque ouverture, l'app part d'une liste vide et réécrivait les données des widgets 2 s après, sans les appareils pas encore relus. Chez Côme, un petit widget est resté sur « Recherche : iPhone » pendant 1 min 58 s.
+**Options envisagées :** A. remettre les anciens appareils dans la liste de l'app / B. les ajouter seulement dans les données des widgets / C. attendre avant d'écrire.
+**Décision :** B. `KeptLevels` (`Shared/Core`) : les niveaux de la dernière session restent jusqu'à la relecture, 20 minutes au plus depuis la vraie lecture (`realUpdate` si la source la donne), même si « Retirer les appareils hors ligne » est plus long. L'heure n'est jamais rajeunie.
+**Pourquoi :** avec A, le menu montrerait des appareils absents, et les alertes, les épingles et Nearcast partiraient sur d'anciens niveaux.
+**Conséquences :**
+- `abtp`, AppleScript, le menu, les alertes et Nearcast ne voient pas ces niveaux.
+- Les fichiers des autres Mac passent au lancement de `NearcastData` à `NearcastKept`, lu par les widgets seulement. Le fichier reste après 20 minutes, pour le nom.
+- Un appareil qui revient recharge les widgets 3 s après (un seul rechargement pour plusieurs retours, quatre par minute au plus).
+- Un widget réglé par nom affiche le nom et « – » pour un appareil connu ; « Recherche » ne reste que pour un nom inconnu.
+- Un appareil masqué dans le menu n'est plus proposé ; déjà choisi, il garde son nom, avec « – ».
+**Validée par Côme :** oui (2026-12-28)
+
+## D-043 — Menu : un seul bouton « … » au survol   (2026-12-28, statut : acceptée)
+**Contexte :** depuis le clic droit (D-039), les boutons du survol faisaient doublon et cachaient le pourcentage. Remarque de Côme.
+**Décision :** au survol, la ligne garde son niveau et montre l'heure de lecture (le temps restant pour ce Mac) et un bouton « … », qui ouvre le même menu que le clic droit (`DeviceMenu`). « Bloquer » y est ajouté.
+**Pourquoi :** sans bouton, ces actions seraient introuvables pour qui ne pense pas au clic droit.
+**Conséquences :** la place du bouton est toujours réservée, donc rien ne bouge ; un nom très long est raccourci d'autant, et un peu plus au survol. L'état des alertes et des épingles se lit à côté du nom.
+**Validée par Côme :** oui, sans maquette à sa demande (2026-12-28)
+
+## D-044 — L'app est dans le Dock tant qu'une fenêtre est ouverte   (2026-12-28, statut : acceptée)
+**Contexte :** en mode « Barre des menus », l'app est une app d'arrière-plan (`LSUIElement`) : macOS ne la montre ni dans le Dock ni dans ⌘-Tab, même avec les Réglages ouverts.
+**Décision :** dans ce mode, passer en `.regular` tant qu'une fenêtre à barre de titre est ouverte (Réglages, aide, bienvenue, alerte, fiche ; réduite comprise), avec l'icône normale de l'app. Règle dans `Shared/Core/DockRule.swift`, appliquée au seul endroit qui change la politique d'activation, `Supports/DockPresence.swift`.
+**Conséquences :**
+- Le réglage `showOn` n'est pas modifié. « Dock » et « Les deux » ne changent pas. Le mode « Aucun » non plus : l'app y reste invisible partout.
+- Le menu, la fenêtre du Dock, les bulles et les panneaux (À propos, messages d'alerte) ne comptent pas.
+- Un clic sur l'icône, ou rouvrir l'app, ramène la fenêtre ouverte plutôt que les Réglages.
+- Une fenêtre compte de son ouverture à sa fermeture. Se fier à `isVisible` ne marche pas : faux avec ⌘H, et pendant qu'une fenêtre sort du Dock (l'app repassait en arrière-plan et perdait le focus, vu en test).
+**Validée par Côme :** oui (2026-12-28)
+
+## D-045 — Les Réglages se réduisent dans le Dock   (2026-12-28, statut : acceptée)
+**Contexte :** macOS crée la fenêtre d'une scène `Settings` sans bouton jaune ni ⌘M (vérifié avec un programme témoin sur macOS 27.2.1). C'était déjà le cas dans l'app d'origine.
+**Décision :** ajouter `.miniaturizable` à cette fenêtre, seulement dans les modes où une icône peut la ramener : pas en mode « Aucun ». Règle dans `DockRule.canMinimizeSettings`, appliquée par `DockPresence`.
+**Conséquences :**
+- Passer en « Aucun » avec les Réglages réduits les ramène à l'écran.
+- En modes « Dock » et « Les deux », un clic sur l'icône ramène d'abord les Réglages réduits ; sinon il ouvre la liste des batteries, comme avant.
+- Le bouton vert reste grisé (taille fixe). Les autres fenêtres ne se réduisent pas.
+**Validée par Côme :** oui (2026-12-28)

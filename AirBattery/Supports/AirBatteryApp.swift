@@ -52,6 +52,7 @@ struct AirBatteryApp: App {
                             if let w = w {
                                 //w.level = .floating
                                 w.titlebarSeparatorStyle = .none
+                                DockPresence.shared.settingsWindow = w
                                 guard let nsSplitView = findNSSplitVIew(view: w.contentView),
                                       let controller = nsSplitView.delegate as? NSSplitViewController else { return }
                                 controller.splitViewItems.first?.canCollapse = false
@@ -105,9 +106,10 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         // 用户点击 Dock 图标时会调用这个方法
         if showOn == "sbar" || showOn == "none" {
-            openSettingPanel()
+            if !DockPresence.shared.showWindows() { openSettingPanel() }
             return false
         }
+        if DockPresence.shared.restoreSettings() { return false }
         if dockWindow.isVisible {
             dockWindow.orderOut(nil)
         } else {
@@ -227,7 +229,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         deviceName = getMacDeviceName()
         InternalBattery.status = getPowerState()
         
-        if showOn == "dock" || showOn == "both" { NSApp.setActivationPolicy(.regular) }
+        DockPresence.shared.start()
         isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds, .withTimeZone]
         menu.addItem(withTitle:"Settings...".local, action: #selector(openSetting), keyEquivalent: "")
         menu.addItem(withTitle:"About AirBattery Plus".local, action: #selector(openAbout), keyEquivalent: "")
@@ -250,8 +252,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
                 Log.nearcast.error("Failed to create the Nearcast folder: \(String(describing: error), privacy: .public)")
             }
         } else {
-            let oldFiles = getFiles(withExtension: "json", in: ncFolder)
-            for url in oldFiles { try? fd.removeItem(at: url) }
+            AirBatteryModel.keepNearcastFiles(nearCast)
         }
         
         nc.addObserver(self, selector: #selector(onDisplayWake), name: NSWorkspace.screensDidWakeNotification, object: nil)
@@ -283,6 +284,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             }
             // Devices already connected are reported too: deviceIsConnected skips the first 10 s
             self.startTime = Date()
+            // Before the sources: some answer at once, from another thread
+            AirBatteryModel.deviceReturned = { Scheduler.shared.reloadWidgetsSoon() }
             IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(self.deviceIsConnected(notification:fromDevice:)))
             bleBattery.startScan()
             btdBattery.startScan()
@@ -302,6 +305,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
             AirBatteryModel.writeData(force: true)
             _ = AirBatteryModel.singleDeviceName()
+            _ = AirBatteryModel.takeWidgetReloadNeeded()
             WidgetCenter.shared.reloadAllTimelines()
         }
         
@@ -327,8 +331,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             button.action = #selector(togglePopover(_ :))
         }
         statusBarItem.isVisible = !(showOn == "dock" || showOn == "none")
-        NSApp.dockTile.contentView = NSHostingView(rootView: MultiBatteryView())
-        NSApp.dockTile.display()
         if nearCast {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                 netcastService.refreshAll()
@@ -539,10 +541,11 @@ func refreshPinnedBar() {
             // generic Bluetooth icon kept it forever, while the popover showed the right one.
             setPinnedIcon(button, device: device)
             button.title = title
-            button.toolTip = device.deviceName
+            button.toolTip = device.displayName
         } else {
             let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            // macOS saves the item's position under this name: one each
+            // macOS saves the item's position under this name: one each. The device's own name,
+            // so that a name chosen in the settings doesn't move the item.
             let name = "AirBatteryPinned.\(device.deviceName)"
             let taken = pinnedItems.contains { $0.autosaveName == name }
             statusItem.autosaveName = taken ? "AirBatteryPinned.\(device.key)" : name
@@ -550,7 +553,7 @@ func refreshPinnedBar() {
                 button.identifier = NSUserInterfaceItemIdentifier(device.key)
                 setPinnedIcon(button, device: device)
                 button.title = title
-                button.toolTip = device.deviceName
+                button.toolTip = device.displayName
             }
             pinnedItems.append(statusItem)
         }
@@ -632,6 +635,35 @@ final class Scheduler {
         // fresh before each widget reload.
         every(interval * 0.4) { self.dataQueue.async { AirBatteryModel.writeData() } }
         every(interval + Double(Int(arc4random_uniform(19)) - 9)) { self.broadcastNearcast() }
+    }
+
+    private var reloadPlanned = false
+    private var lastSoonReload = Date.distantPast
+
+    /// After a choice of the user's, such as blocking a device. Always writes: a change to another
+    /// Mac's device isn't in this Mac's data. Reloads once: the next interval has nothing to add.
+    func updateWidgetsNow() {
+        AirBatteryModel.writeData(force: true)
+        _ = AirBatteryModel.takeWidgetReloadNeeded()
+        WidgetCenter.shared.reloadAllTimelines()
+    }
+
+    /// A device is back: its widgets don't wait for the next interval. Devices often come back
+    /// together (launch, wake): one reload for all, and at most four a minute.
+    func reloadWidgetsSoon() {
+        DispatchQueue.main.async {
+            if self.reloadPlanned { return }
+            self.reloadPlanned = true
+            let delay = max(3, 15 + self.lastSoonReload.timeIntervalSinceNow)
+            DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
+                self.reloadPlanned = false
+                self.lastSoonReload = Date()
+                self.dataQueue.async {
+                    AirBatteryModel.writeData()
+                    if widgetInterval != -1 && AirBatteryModel.takeWidgetReloadNeeded() { WidgetCenter.shared.reloadAllTimelines() }
+                }
+            }
+        }
     }
 
     private func every(_ seconds: TimeInterval, _ work: @escaping () -> Void) {

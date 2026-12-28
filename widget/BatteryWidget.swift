@@ -22,37 +22,27 @@ struct ViewSizeTimelineProviderNew: AppIntentTimelineProvider {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
         for app in apps as [NSRunningApplication] { if app.bundleIdentifier == AppIdentifiers.app { mainApp = true } }
-        var data = AirBatteryModel.readData()
-        let ncFiles = getFiles(withExtension: "json", in: ncFolder)
-        for ncFile in ncFiles {
-            let ncData = AirBatteryModel.ncGetAll(url: ncFile, fromWidget: true)
-            data += ncData
-        }
+        var data = AirBatteryModel.readData() + AirBatteryModel.nearcastForWidgets()
         if context.family == .systemSmall || context.family == .systemMedium {
             while data.count < 8 { data.append(Device(hasBattery: false, deviceID: "", deviceType: "blank", deviceName: "", batteryLevel: 0, isCharging: 0, lastUpdate: 0.0)) }
         } else if context.family ==  .systemLarge {
             if data.count >= 11 { data = Array(data[0..<11]) }
         }
-        return SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName)
+        return SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.typedName, chosen: configuration.shownDevice)
     }
     
     func timeline(for configuration: ConfigurationAppIntent, in context: Context) async -> Timeline<SimpleEntry> {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
         for app in apps as [NSRunningApplication] { if app.bundleIdentifier == AppIdentifiers.app { mainApp = true } }
-        var data = AirBatteryModel.readData()
-        let ncFiles = getFiles(withExtension: "json", in: ncFolder)
-        for ncFile in ncFiles {
-            let ncData = AirBatteryModel.ncGetAll(url: ncFile, fromWidget: true)
-            data += ncData
-        }
+        var data = AirBatteryModel.readData() + AirBatteryModel.nearcastForWidgets()
         let entry: SimpleEntry
         if context.family == .systemSmall || context.family == .systemMedium {
             while data.count < 8 { data.append(Device(hasBattery: false, deviceID: "", deviceType: "blank", deviceName: "", batteryLevel: 0, isCharging: 0, lastUpdate: 0.0)) }
         } else if context.family ==  .systemLarge {
             if data.count >= 11 { data = Array(data[0..<11]) }
         }
-        entry = SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.deviceName)
+        entry = SimpleEntry(date: Date(), data: data, family: context.family, mainApp: mainApp, deviceName: configuration.typedName, chosen: configuration.shownDevice)
         let entries: [SimpleEntry] = [entry]
         return Timeline(entries: entries, policy: .atEnd)
     }
@@ -67,12 +57,7 @@ struct ViewSizeTimelineProvider: TimelineProvider {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
         for app in apps as [NSRunningApplication] { if app.bundleIdentifier == AppIdentifiers.app { mainApp = true } }
-        var data = AirBatteryModel.readData()
-        let ncFiles = getFiles(withExtension: "json", in: ncFolder)
-        for ncFile in ncFiles {
-            let ncData = AirBatteryModel.ncGetAll(url: ncFile, fromWidget: true)
-            data += ncData
-        }
+        var data = AirBatteryModel.readData() + AirBatteryModel.nearcastForWidgets()
         let entry: SimpleEntry
         if context.family == .systemSmall || context.family == .systemMedium {
             while data.count < 8 { data.append(Device(hasBattery: false, deviceID: "", deviceType: "blank", deviceName: "", batteryLevel: 0, isCharging: 0, lastUpdate: 0.0)) }
@@ -87,12 +72,7 @@ struct ViewSizeTimelineProvider: TimelineProvider {
         var mainApp = false
         let apps = NSWorkspace.shared.runningApplications
         for app in apps as [NSRunningApplication] { if app.bundleIdentifier == AppIdentifiers.app { mainApp = true } }
-        var data = AirBatteryModel.readData()
-        let ncFiles = getFiles(withExtension: "json", in: ncFolder)
-        for ncFile in ncFiles {
-            let ncData = AirBatteryModel.ncGetAll(url: ncFile, fromWidget: true)
-            data += ncData
-        }
+        var data = AirBatteryModel.readData() + AirBatteryModel.nearcastForWidgets()
         let entry: SimpleEntry
         if context.family == .systemSmall || context.family == .systemMedium {
             while data.count < 8 { data.append(Device(hasBattery: false, deviceID: "", deviceType: "blank", deviceName: "", batteryLevel: 0, isCharging: 0, lastUpdate: 0.0)) }
@@ -112,6 +92,8 @@ struct SimpleEntry: TimelineEntry {
     let family: WidgetFamily
     let mainApp: Bool
     let deviceName: String
+    /// The single device widget's, chosen in its list or found by the name typed before 1.16.
+    var chosen: Device? = nil
     //let configuration: Any?
 }
 
@@ -186,7 +168,7 @@ struct LargeWidgetView : View {
                                         .aspectRatio(contentMode: .fit)
                                     //.foregroundColor(.blackWhite)
                                         .frame(width: 20, height: 20, alignment: .center)
-                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName)")
+                                    Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.displayName)")
                                         .font(.system(size: 11))
                                         .frame(height: 31, alignment: .center)
                                         .padding(.horizontal, 7)

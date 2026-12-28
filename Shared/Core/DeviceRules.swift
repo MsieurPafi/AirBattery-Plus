@@ -51,6 +51,12 @@ struct DeviceRules: Equatable {
 
     func isBlocked(_ target: EntryTarget) -> Bool { return rule(for: target)?.isBlocked ?? blocksNew }
 
+    /// Whether a rule blocks this name. Not for a name that would only be blocked as a new
+    /// device: nothing says that a device has it.
+    func hasBlockedName(_ name: String) -> Bool {
+        return !name.isEmpty && rule(for: EntryTarget(name: name))?.isBlocked == true
+    }
+
     /// The blocked devices a name can mean: two devices may share it, and a device blocked by
     /// choice isn't in `devices`, the listed ones. A name nobody knows is judged as a new device.
     func blockedTargets(named name: String, among devices: [EntryTarget]) -> [EntryTarget] {
@@ -144,7 +150,11 @@ struct DeviceChoice: Identifiable, Equatable {
     var isBlocked: Bool
     /// Blocked because it is new, not by choice.
     var isNew: Bool
+    /// Chosen name and icon, only for the devices of this Mac.
+    var look: DeviceLook? = nil
     var isChild = false
+
+    var displayName: String { return look?.displayName(of: name) ?? name }
 
     var target: EntryTarget { return EntryTarget(name: name, id: source == .known ? id : nil, isRemote: source == .nearcast) }
 
@@ -154,13 +164,14 @@ struct DeviceChoice: Identifiable, Equatable {
     /// - `records`: the registry's. - `nearby`: see `BlockedSightings`.
     /// - `remote`: the other Macs' devices, with when they were last seen.
     /// - `parents`: permanent identifiers of the devices currently linked to another.
+    /// - `order`: permanent identifiers, first to last. The other devices follow, by name.
     static func list(records: [DeviceRecord], nearby: [BlockedSightings.Sighting], remote: [BlockedSightings.Sighting],
-                     parents: [String: String], rules: DeviceRules, now: Double) -> [DeviceChoice] {
+                     parents: [String: String], rules: DeviceRules, looks: DeviceLooks = DeviceLooks(), order: [String] = [], now: Double) -> [DeviceChoice] {
         func choice(id: String, name: String, type: String, model: String?, source: Source, lastSeen: Double) -> DeviceChoice {
             let target = EntryTarget(name: name, id: source == .known ? id : nil, isRemote: source == .nearcast)
             let rule = rules.rule(for: target)
             return DeviceChoice(id: id, name: name, type: type, model: model, source: source, lastSeen: lastSeen,
-                                isBlocked: rule?.isBlocked ?? rules.blocksNew, isNew: rule == nil && rules.blocksNew)
+                                isBlocked: rule?.isBlocked ?? rules.blocksNew, isNew: rule == nil && rules.blocksNew, look: looks[target.id])
         }
         var rows = records.compactMap { record -> DeviceChoice? in
             guard now - record.lastSeen < maxAge || rules.rule(for: EntryTarget(name: record.name, id: record.id)) != nil else { return nil }
@@ -183,9 +194,10 @@ struct DeviceChoice: Identifiable, Equatable {
             }
         }
         rows.sort {
-            let order = $0.name.localizedStandardCompare($1.name)
+            let order = $0.displayName.localizedStandardCompare($1.displayName)
             return order == .orderedSame ? $0.id < $1.id : order == .orderedAscending
         }
+        rows = DeviceOrder.sorted(rows, ids: order) { $0.target.id }
         func parent(_ row: DeviceChoice) -> String? {
             return parents[row.id].flatMap { id in id != row.id && parents[id] == nil && rows.contains { $0.id == id } ? id : nil }
         }
@@ -193,6 +205,16 @@ struct DeviceChoice: Identifiable, Equatable {
             [row] + rows.filter { parent($0) == row.id }.map { var child = $0; child.isChild = true; return child }
         }
     }
+
+    /// The rows that move together: a device and those linked to it.
+    static func groups(_ rows: [DeviceChoice]) -> [[DeviceChoice]] {
+        return rows.reduce(into: []) { groups, row in
+            if row.isChild && !groups.isEmpty { groups[groups.count - 1].append(row) } else { groups.append([row]) }
+        }
+    }
+
+    /// Only the devices of this Mac have a place in the order.
+    var isMovable: Bool { return source == .known && !isChild }
 
     /// The names blocked (or allowed) that aren't in the list above: typed by the user, or
     /// devices not seen lately.

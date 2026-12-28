@@ -20,6 +20,6 @@ abtp --nearcast   # inclut les appareils de vos autres Mac (Nearcast)
 abtp --help
 ```
 
-Dans la sortie JSON, `id` identifie l'appareil une fois pour toutes : utilisez-le plutôt que le nom, qui peut changer. La batterie de votre Mac n'en a pas. Chaque Mac donne son propre `id` : avec `--nearcast`, un même appareil en a un autre sur un autre Mac.
+Dans la sortie JSON, `id` identifie l'appareil une fois pour toutes : utilisez-le plutôt que le nom, qui peut changer. La batterie de votre Mac n'en a pas. `device` est le nom affiché dans l'app ; si vous l'avez [choisi](using-the-app.md#nom-et-icône), `realName` donne celui de l'appareil. Chaque Mac donne son propre `id` : avec `--nearcast`, un même appareil en a un autre sur un autre Mac.
 
 Dans le tableau, la colonne d'état affiche `+` quand un appareil se charge ou est branché, `=` quand la charge est en pause, et `-` sur batterie.

@@ -1864,3 +1864,124 @@ Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.
 - **Vérifié :** build Debug signé, 120 tests, `ci-checks.sh`. Écrans d'aide de la #99 refaits en images avec des faits simulés (attente d'une réponse, niveau pas encore reçu, autre Mac, appareil bloqué), français et anglais, clair et sombre : rien de coupé.
 - **Pas testé dans l'app :** les clics, dont « Afficher » puis la relecture après un déblocage.
 - `feat/personalization` part toujours de `a5d4fd1` : la commande donnée plus haut ne change pas.
+
+## 2026-12-27 — Personnalisation : nom et icône, ordre, widgets (D-039 à D-041)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3 (27C47). Branche locale `feat/personalization`, worktree `worktrees/personalization`, depuis `feat/unified-ui` (`a5d4fd1`). `test/1.16.0-beta2` n'a en plus que la fusion de `release/1.15.0` (versions, changelog, flux, journal) : même code, donc base la plus simple à rebaser. Pour isoler le lot : `git rebase --onto main a5d4fd1 feat/personalization`.
+**Objectif :** E2, E3 et E1 du lot « personnalisation » de la 2.0, maquette validée par Côme.
+
+**Fait :** un commit par sujet (`78a5c2f` nom et icône, `9a1d810` ordre, `a30c77e` widgets), puis la documentation (`a63a794`). Guides et changelog à jour.
+
+**Échecs :**
+- Glisser simulé : les événements de souris créés par le test ne déclenchent aucun `DragGesture`, même sur un témoin d'une ligne (`postEvent`, `sendEvent`, `CGEvent`, fenêtre déclarée active). Le même test ouvre bien la fiche avec un clic sur le crayon. Cause probable, non vérifiée : l'app n'est pas au premier plan. Pas activée, Côme utilisait le Mac. La suite du geste (seuils, déplacement, enregistrement) a été pilotée directement.
+- Trouvé à la relecture : un glisser sans déplacement passait à « Mon ordre ». Corrigé.
+- Un appareil bloqué, choisi dans un widget, aurait perdu son nom. Corrigé : l'app écrit aussi les appareils bloqués, marqués masqués, et le widget ne les affiche pas.
+
+**Testé :** 115 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable (autre bundle ID, faux appareils, sans Bluetooth) :
+- fiche ouverte par le crayon, nom enregistré avec Entrée ; flèche bas ; tris ; menu du clic droit ;
+- après renommage, un appareil relu garde son épingle et son alerte ; les données pour Nearcast ne contiennent ni le nom choisi ni l'icône ;
+- widgets : liste proposée, appareil absent, appareil bloqué, recherche par ancien et nouveau nom ; vues moyenne et grande rendues dans une fenêtre ordinaire.
+- Le paramètre `deviceName` du petit widget est identique dans les métadonnées App Intents de la beta2 installée et du nouveau build.
+
+**Non testé :** glisser à la souris et défilement automatique ; VoiceOver ; vrais widgets posés, et un widget réglé par nom avant la mise à jour ; macOS 12 à 26 ; un vrai Nearcast.
+**Testé sur appareil réel :** non.
+
+### DMG d'essai 1.16.0-beta3
+
+Branche locale jetable `test/1.16.0-beta3` (`dbb3a51`) : `a63a794` + numéros de version. `worktrees/personalization/build/AirBattery-Plus-1.16.0-beta3.dmg` (build 1153), SHA-256 `7a14ce405127fa21a35ffa04b227f41bdd830a88d1d034b86af9f8e8b3aee7d2`. Ni poussé, ni publié. Monté et contrôlé : app et widget 1153, signature, exigence de signature de la beta2 installée satisfaite, `abtp` présent, mêmes fichiers que la beta2, pas de mode démo. Copies de build désenregistrées : le widget enregistré est celui de `/Applications`.
+
+**Prochaine étape :** test du DMG par Côme, en réglant un petit widget par nom avant l'installation.
+
+## 2026-12-28 — Retours de la beta3 : widgets, survol, Dock (D-042 à D-044)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3 (27C47). Branche locale `feat/personalization`, depuis `bdb472b`. Feu vert de Côme sur les trois sujets.
+**Test de la beta3 par Côme :** étapes 4 à 10 validées. Étape 11 (appareil éteint, 20 min) en cours. Étape 12 impossible (pas de second Mac).
+
+**Causes trouvées (journaux de `chronod` et de l'app) :**
+- Petit widget vide avec la beta2 : la beta3 avait été installée avant (10:47), puis la beta2 remise (10:51). macOS refusait le rendu : `bundleStubNotSupported`, « Bundle version did not match; LaunchServices DB may need to be rebuilt ». Pas un défaut de l'app.
+- « Recherche : iPhone » avec la beta3 : données réécrites 2 s après l'ouverture (10:53:38), iPhone relu à 10:54:43, 7 s après le rechargement périodique, donc visible à 10:55:36. Sur les ouvertures du 27 et du 28, l'iPhone est relu entre 5 s et 2 min après.
+
+**Fait :** `5031980` widgets, `fd2fc53` survol, `a92c7d3` Dock, `0729ec6` documentation. La couleur du bouton « … » est dans le commit du Dock.
+
+**Échecs :**
+- Dock, première version fondée sur `isVisible` : une fenêtre qui sort du Dock n'est un instant ni visible ni réduite, l'app repassait en arrière-plan et perdait le clavier. Corrigé en suivant les fenêtres de l'ouverture à la fermeture.
+- Passage au mode « Aucun » avec les Réglages ouverts : fenêtre envoyée derrière ; réactiver l'app aussitôt ne fait rien, il faut attendre (0,2 s).
+- `Menu` en `.borderlessButton` ignore la couleur de son icône ; `.button` + `.plain` la respecte (macOS 13 et plus).
+- Outil de test : fermer un menu dès `didBeginTracking` empêche SwiftUI de le rouvrir ; le fermer 0,4 s après. Le pointeur réel au-dessus de la fenêtre de test change la ligne survolée. Le rapport `AirBattery Plus-2026-12-28-111950.ips` vient de cette copie (fenêtre créée hors du fil principal), pas de l'app.
+
+**Testé :** 122 tests, build Debug. Copie jetable (autre bundle ID, faux appareils) :
+- widgets : niveaux gardés avec leur heure, retirés à 20 min, « – » ensuite ; menu et `abtp` sans ces niveaux ; appareil masqué ou bloqué non proposé ; appareil Nearcast gardé ; un seul signal de retour pour deux lectures ;
+- menu : captures claires et sombres, menu identique par « … » et par clic droit, 8 ouvertures sur 8 ;
+- Dock : ouverture, deux fenêtres, fermeture, réduction, retour, réouverture immédiate, ⌘H, changement de mode ; clavier et premier plan relevés à chaque étape.
+
+**Non testé :** vrais widgets posés, vrai Nearcast, icône vue dans le Dock et ⌘-Tab, vrai clic sur cette icône, VoiceOver, macOS 12 à 26.
+**Testé sur appareil réel :** non.
+
+### DMG d'essai 1.16.0-beta4, avec la PR #94
+
+Branche locale jetable `test/1.16.0-beta4` (`10a69d5`) : `0729ec6` + fusion de `7c177e6` (tête de la PR #94, déjà fusionnée dans `main`) + numéros de version. `worktrees/personalization/build/AirBattery-Plus-1.16.0-beta4.dmg` (build 1154), SHA-256 `192469da0ce6ed06184503c1c825ea0e9278b50cba0fe5790fdea9f6b89b5f16`. Ni poussé, ni publié. 127 tests, `ci-checks.sh`, builds Debug et Release sur cette branche. App et widget 1154, signature, exigence de signature de la beta3 installée satisfaite, mêmes fichiers que la beta3. Essai des widgets refait sur le code fusionné.
+
+**À reporter dans les vraies branches, quand elles passeront sur `main` :**
+- `AirBatteryModel.updateDevice` : garder à la fois l'identité d'un appareil Magic lu sans adresse (#94) et le signal `deviceReturned` (D-042).
+- `command-line.md` EN et FR : `realName` (D-039) et l'`id` propre à chaque Mac (#94), les deux phrases.
+- Changelog : retirer d'*Unreleased* ce qui est sorti en 1.15.0 (manettes, appareils liés, assistant de démarrage).
+- `bindRules` : rien à changer, il ne passe pas `successor` ; ne pas l'ajouter (un iPhone bloqué ferait bloquer celui de même nom dont on se sert).
+
+**Reste à décider :** un iPhone remplacé par un neuf de même nom transmet ses alertes et son épingle (#94), mais pas son nom et son icône choisis, sa place dans « Mon ordre », ni son choix dans un widget.
+**Prochaine étape :** test du DMG par Côme.
+
+### Suite : bouton jaune des Réglages (D-045)
+
+**Correction :** la liste « Testé » du 2026-12-28 ci-dessus cite la réduction et le retour d'une fenêtre. C'est faux. L'essai appelait `miniaturize()` sur les Réglages, que macOS ignore sans `.miniaturizable` : le relevé disait `réduite=false`, mal lu. L'étape 9 du test de la beta4 était donc impossible (boutons grisés, vu par Côme). **À retenir :** relever `isMiniaturized`, pas seulement l'état de l'app.
+
+**Test de la beta4 par Côme :** étapes 1 à 8, 10 et 11 validées ; étape 12 (20 minutes) en cours.
+**Fait :** bouton jaune et ⌘M sur les Réglages, sauf en mode « Aucun ».
+**Testé :** 123 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, avec `isMiniaturized` relevé à chaque étape :
+- « Barre des menus », « Dock », « Les deux » : réduite par le bouton, ramenée en rouvrant l'app ; ⌘M aussi ; réduite puis ramenée par l'ouverture des Réglages (« Les deux ») ;
+- « Dock » et « Les deux » : Réglages à l'écran, rouvrir l'app ouvre puis ferme la liste, comme avant ;
+- « Aucun » : bouton et ⌘M inactifs ; en y passant avec la fenêtre réduite, elle revient ;
+- bouton toujours bon après chaque page, et après fermeture puis réouverture, même fermée réduite.
+
+**Échec :** au premier passage, l'app a perdu le premier plan par moments (fenêtre revenue sans clavier, ⌘M sans effet), cause non relevée. Second passage, sans personne au clavier et app au premier plan : 5 fois sur 5, réduite puis ramenée avec le clavier.
+**Non testé :** vrai clic sur l'icône du Dock (simulé en rouvrant l'app avec `open`), clic réel sur le bouton jaune (`performClick`), option « Réduire les fenêtres dans l'icône de l'application » désactivée, macOS 12 à 26.
+**Prochaine étape :** beta5, après la mise à jour de l'interface unifiée.
+
+### Suite : branche mise à jour pour la PR (2026-12-28)
+
+- **Test de la beta4 par Côme :** étape 12 validée (accessoire connecté toujours dans la liste après 20 minutes). Il ne restait que l'étape 9, voir ci-dessus.
+- `git rebase --onto feat/unified-ui a5d4fd1 feat/personalization`, avec `feat/unified-ui` @ `73603eb` (PR #100, fusionnée depuis dans `main` @ `95b7e55`). Les hachages cités plus haut sont ceux d'avant ; ancienne pointe : `backup/personalization-eb24b0d`.
+- **Conflits :** `updateDevice` (identité d'un appareil Magic sans adresse et signal de retour, les deux gardés) ; rapport de bogue (noms de `main`, plus les noms choisis) ; interrupteur de la page « Appareils » (`known:` de la #98, avec le crayon) ; boutons du menu (remplacés par « … », la ligne retirée étant retrouvée par appareil comme dans la #98) ; IDEAS, DECISIONS, JOURNAL, guides `command-line.md` et `settings.md` (les deux côtés). `git range-diff` et les traductions, clé par clé : rien de perdu. Les adaptations notées pour la beta4 sont faites. `bindRules` ne passe toujours pas `successor`.
+- **Premier plan perdu à la réduction des Réglages :** 24 passages, fenêtre réduite par le bouton ou ⌘M, avec ou sans autre app devant. Chaque échec a une autre app au premier plan, celle dont Côme se servait au même moment ; ⌘M sans effet, seulement quand l'app n'est pas devant. Les 11 derniers passages, sans interruption, sont bons. Conclusion : le Mac était utilisé pendant l'essai (déduit, pas prouvé). Rien à corriger.
+- **Testé :** 137 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils : les 6 pages des Réglages ; alerte annulée, créée, modifiée au curseur, supprimée ; « Copié », « Masquer » et « Bloquer » depuis « … » ; interrupteur de la page « Appareils » ; « Les bloquer » garde les appareils connus et bloque un nouveau ; aide : « Afficher » débloque, sans rapport proposé dans la minute ; rapport de bogue sans nom d'appareil ni adresse ; données des widgets.
+- **Accueil sans effacer les réglages, aussi en Release :** app quittée, puis `open -a "AirBattery Plus" --args -welcomePending YES`. Les sources attendent bien la fermeture.
+- **Non testé :** la relecture Bluetooth après « Afficher » (coupée dans la copie, pour ne pas demander l'accès au Bluetooth), vrai Dock et vrais widgets avec ce code, VoiceOver, macOS 12 à 26.
+
+### Suite : corrections de la relecture de la PR #101 (2026-12-28)
+
+Branche locale `fix/personalization-review`, partie de `017baad`. Les trois points de la relecture sont confirmés dans le code.
+
+- **Ordre des widgets :** en ordre « Par défaut », une souris ou un clavier Magic passait au-dessus du Mac tant qu'il restait des niveaux gardés (`nested` recevait la liste avec le Mac). Le Mac est maintenant ajouté après (`KeptLevels.list`).
+- **Appareil d'un autre Mac, bloqué ici mais choisi dans un widget :** il restait affiché avec « – ». `WidgetDevices` applique maintenant les règles de ce Mac (`WidgetChoice.isBlocked`), y compris à l'autre Mac lui-même, qui gardait son niveau comme en-tête de ses appareils. Le choix est gardé.
+  - Petit widget réglé par la liste : cercle vide et « Clic droit pour configurer » ; réglé par nom : « Recherche : nom ».
+  - Widget à plusieurs appareils : l'appareil est retiré ; si c'était le seul choisi, le widget montre la liste automatique.
+  - Comme pour un appareil local bloqué. Un appareil local masqué garde son nom, avec « – ».
+- **`deviceReturned`** est affecté avant le démarrage des sources : une lecture arrivée avant `Scheduler.start()` ne demandait pas le rechargement des widgets.
+- **Testé :** 139 tests, `ci-checks.sh`, builds Debug et Release. Données des widgets (ordre, choix par liste et par nom, blocage) relevées sur une copie jetable, avec de faux appareils.
+- **Non testé :** vrais widgets, vrai groupe Nearcast ; l'ordre de démarrage est seulement relu, sans test.
+- **Remarque, pas corrigée :** « Bloquer » dans le menu n'écrit pas tout de suite les données des widgets. Pour un appareil d'un autre Mac, ils suivent à la prochaine écriture, 5 minutes au plus si rien d'autre ne change.
+
+### Suite : blocage et widgets (2026-12-28)
+
+Même branche. Remplace deux points de l'entrée précédente : le retard de « Bloquer » est corrigé, et un petit widget réglé par nom n'affiche plus « Recherche » pour un appareil bloqué.
+
+- **Mise à jour immédiate :** `Scheduler.updateWidgetsNow()` écrit les données et demande un seul rechargement (l'intervalle suivant n'en refait pas). Utilisé par « Bloquer » et « Masquer » du menu (même code), la page « Appareils », qui rechargeait deux fois, et « Afficher » dans l'aide, qui écrivait sans recharger. Au déblocage, l'arrivée du niveau relu provoque son propre rechargement.
+- **Petit widget réglé par nom, appareil bloqué :** nom et « – », jamais le niveau (D-041 précisée, guides EN et FR). Vaut aussi pour un nom bloqué que l'app n'a jamais lu. En mode « Les bloquer », un nom inconnu et sans règle reste sur « Recherche » : rien ne dit qu'un appareil le porte.
+- **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par le vrai code du menu et de l'aide : manette locale, iPad d'un autre Mac et cet autre Mac bloqués, puis réaffichés ; Watch masquée ; noms bloqués à la main. Données justes aussitôt, un rechargement demandé à chaque action (compté à la place de l'appel à WidgetKit).
+- **Non testé :** vrais widgets (macOS choisit le moment où il les redessine), vrai Nearcast, clic dans la page « Appareils » (même fonction que le menu).
+- **Pas changé :** réafficher un appareil masqué, en bas du menu, attend encore la prochaine écriture (autre bouton).
+
+### Suite : réafficher un appareil masqué, et beta6 (2026-12-28)
+
+- **Réafficher un appareil masqué** (icône en bas du menu) passe aussi par `updateWidgetsNow()`. C'était le dernier bouton de ce genre : il n'y a pas de « tout réafficher », et « Afficher » dans l'aide est déjà corrigé.
+- **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par de vrais clics sur les icônes : niveau de retour aussitôt dans les données, un seul rechargement demandé par clic ; de même pour masquer, bloquer et débloquer.
+- **Essai sur de vrais widgets :** à faire par Côme avec la beta6. L'ordre corrigé (Mac au-dessus de ses accessoires) ne se voit qu'avec un accessoire Magic connecté : seul `MagicBattery` donne le Mac comme parent.

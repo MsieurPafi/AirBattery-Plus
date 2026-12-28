@@ -271,6 +271,6 @@ enum DeviceVisibility {
             AirBatteryModel.updateDevice(device)
         }
         refreshPinnedBar()
-        AirBatteryModel.writeData(force: true)
+        Scheduler.shared.updateWidgetsNow()
     }
 }

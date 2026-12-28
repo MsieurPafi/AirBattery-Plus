@@ -6,6 +6,9 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### New
 
+- **Choose a device's name and icon**: the pencil in **Settings › Devices**, or a right-click on a device in the menu. The name shows everywhere in the app and stays on this Mac; `abtp --json` adds the device's own as `realName`.
+- **Put the devices in your own order**: drag them in **Settings › Devices**, or use the arrow keys. The menu, the Dock and the widgets follow. The sort setting is now there too, as **Order**.
+- **A widget with the devices you choose, in the order you choose** (macOS 14 and later): medium, up to 4, or large, up to 8. The single device widget now offers a list instead of a name to type; one already set up keeps its device.
 - **Beta versions, if you want them**: Settings › General › **Receive beta versions** (off by default).
 - **"Why isn't my device showing?"** (the **?** in the menu, or **Settings › General › Help**): choose a kind of device, and the app checks the usual causes and offers a fix for each.
 - **Bug reports prepared by the app**, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.
@@ -14,17 +17,21 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### Changes
 
+- **One button for a device's actions**: on hover, the menu keeps the level, shows the last reading beside it, and replaces the row of buttons with a single **…**. It opens the same menu as a right-click, which now has every action, **Block** included.
+- **The app is in the Dock and in ⌘-Tab while one of its windows is open**, even when it only shows in the menu bar, so that you can get back to it.
+- **The settings can be minimized** to the Dock, with the yellow button or ⌘M; a click on the app's icon brings them back. Not when the app is set to show nowhere.
 - **One look for every window**: the settings, the battery alerts and the help windows share the same rows, switches and buttons. The settings scroll when a page is long, their options have shorter names and explain themselves without a tooltip, and a **Learn more** link opens the guide where needed. Every option and its value are kept.
 - **Battery alerts have a new window**: a slider for each level, **Esc** to cancel and **Return** to save.
 - **Copying a device's name shows "Copied" in its row** for two seconds, instead of a message to close.
 - **No more tips at launch**: the welcome window and the settings now say the same things.
-- **The Blocklist page is now "Devices"**: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces **Allowlist Mode**. The eye button in the menu now offers **Hide** or **Block**. Existing lists are kept.
+- **The Blocklist page is now "Devices"**: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces **Allowlist Mode**. A device's actions in the menu now offer **Hide** or **Block**. Existing lists are kept.
 - **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
 - **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
 - **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
 
 ### Fixes
 
+- **Widgets no longer lose a device when the app opens**: they keep its last level until it is read again, for 20 minutes at most, the devices of other Macs too, and update as soon as it is back. A device they know but don't see shows its name and "–" instead of "Searching".
 - **The Settings window can no longer open blank or with its top cut off** when a page is taller than the window.
 
 ## 1.15.0 — 2026-12-27 (pre-release)

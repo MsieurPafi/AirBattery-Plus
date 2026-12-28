@@ -56,7 +56,7 @@ struct LargeWidgetView2: View {
                                     .resizable()
                                     .aspectRatio(contentMode: .fit)
                                     .frame(width: 20, height: 20, alignment: .center)
-                                Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.deviceName)")
+                                Text("\(((Date().timeIntervalSince1970 - item.lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(item.displayName)")
                                     .font(.system(size: 11))
                                     .frame(height: 20, alignment: .center)
                                     .padding(.horizontal, 7)
@@ -310,11 +310,11 @@ struct singleBatteryWidgetEntryView: View {
                                     .offset(y: -55.5)
                             }
                         }.frame(width: 110, height: 110, alignment: .center)
-                        Text(item.hasBattery ? "\(item.batteryLevel)%" : "")
+                        Text(item.hasBattery ? "\(item.batteryLevel)%" : "–")
                             .font(.system(size: 17))
                             .offset(x: 1, y: 47)
                     }.compositingGroup()
-                    Text(item.deviceName)
+                    Text(item.displayName)
                         .font(.system(size: 12))
                         .frame(width: 144, alignment: .center)
                         .lineLimit(1)
@@ -353,11 +353,10 @@ struct batteryWidgetEntryView2: View {
             switch entry.family {
             case .systemSmall:
                 if #available(macOS 14, *) {
-                    let item = entry.data.device(named: entry.deviceName)
-                    singleBatteryWidgetEntryView(entry: entry, item: item, deviceName: entry.deviceName, warringText: "Right click to configure".local)
+                    singleBatteryWidgetEntryView(entry: entry, item: entry.chosen, deviceName: entry.deviceName, warringText: "Right click to configure".local)
                 } else {
                     let deviceName = AirBatteryModel.singleDeviceName()
-                    let item = entry.data.device(named: deviceName)
+                    let item = WidgetDevices().named(deviceName)
                     singleBatteryWidgetEntryView(entry: entry, item: item, deviceName: deviceName, warringText: "Select a Device in Preferences".local)
                 }
             case .systemMedium:
@@ -385,7 +384,7 @@ struct batteryWidget2New: Widget {
                 .widgetBackground(Color("WidgetBackground"))
         }
         .configurationDisplayName("Batteries")
-        .description("Displays the battery usage of a specific device")
+        .description("Displays the battery of a device you choose")
         .disableContentMarginsIfNeeded()
         .supportedFamilies([.systemSmall])
     }

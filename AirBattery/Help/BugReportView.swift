@@ -94,6 +94,7 @@ enum BugReportBuilder {
         // Every device seen lately, with its former names, and the blocked ones nearby
         names += AirBatteryModel.registeredNames
         names += AirBatteryModel.blockedSightings.all.map(\.device.name)
+        names += AirBatteryModel.looks.names
         names += (ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []).map(\.name)
 
         var labels: [(name: String, label: String)] = [(getMacDeviceName(), "<this Mac>")]

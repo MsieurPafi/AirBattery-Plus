@@ -17,7 +17,7 @@ struct btdDevice: Codable, Equatable {
     let level: Int
 }
 
-struct Device: Hashable, Codable, ListedDevice, NamedDevice {
+struct Device: Hashable, Codable, DatedDevice, NamedDevice {
     var hasBattery: Bool = true
     var deviceID: String
     var deviceType: String
@@ -42,6 +42,16 @@ struct Device: Hashable, Codable, ListedDevice, NamedDevice {
     var isRemote: Bool? = nil
     /// Only in the widgets' data and for AppleScript (`withFormerNames`), not sent to other Macs.
     var formerNames: [String]? = nil
+    /// Chosen name and icon, only in the data for the widgets and abtp (`withLooks`), not sent to
+    /// other Macs. In the app, `look` reads the settings.
+    var savedLook: DeviceLook? = nil
+    /// Hidden in the menu: only in `knownDevices`, where `isHidden` means blocked.
+    var isHiddenInMenu: Bool? = nil
+
+    var look: DeviceLook? { return isRemote == true ? nil : savedLook ?? AirBatteryModel.looks[stableID] }
+    /// The name to show. `deviceName` stays the device's own, to recognize it.
+    var displayName: String { return look?.displayName(of: deviceName) ?? deviceName }
+    var chosenIcon: String? { return look?.icon(for: stableID) }
 
     /// To look it up in the settings (alerts, pinned and hidden devices).
     var target: EntryTarget { return EntryTarget(name: deviceName, id: stableID, isRemote: isRemote ?? false) }
@@ -94,6 +104,10 @@ class AirBatteryModel {
     /// widget also compiles this file, without the Bluetooth sources.
     static var pairedAddresses: () -> Set<String>? = { nil }
 
+    /// A device that wasn't listed is again, or for the first time. Set by the app before
+    /// the first scan; called with a lock held, from any thread.
+    static var deviceReturned: () -> Void = {}
+
     private static func stableID(id: String, name: String, type: String, model: String? = nil) -> String? {
         if type == "virtual" { return nil }
         return registry?.stableID(for: DeviceSighting(id: id, name: name, type: type, model: model),
@@ -140,8 +154,12 @@ class AirBatteryModel {
                 device.stableID = _devices[index].stableID
                 device.deviceID = _devices[index].deviceID
             }
+            let wasListed = _devices[index].lastUpdate > oldest
             _devices[index] = device
-        case .append: _devices.append(device)
+            if !wasListed { deviceReturned() }
+        case .append:
+            _devices.append(device)
+            deviceReturned()
         case .ignore: break
         }
     }
@@ -193,6 +211,42 @@ class AirBatteryModel {
         let bound = entries.bound(to: getAll(noFilter: true).map { $0.target }, isKnown: registry.isKnown,
                                   isOnlyOne: registry.isOnlyOneNamed, successor: { followsReplacements ? registry.successor(of: $0) : nil })
         return bound == entries ? nil : bound
+    }
+
+    // MARK: Chosen names and icons (DeviceLook)
+
+    private static let looksLock = NSLock()
+    /// Read for every row shown: decoded again only when the setting changes.
+    private static var looksCache: (data: Data?, looks: DeviceLooks) = (nil, DeviceLooks())
+
+    static var looks: DeviceLooks {
+        let data = ud.data(forKey: "deviceLooks")
+        looksLock.lock(); defer { looksLock.unlock() }
+        if looksCache.data != data {
+            looksCache = (data, data.flatMap { try? JSONDecoder().decode(DeviceLooks.self, from: $0) } ?? DeviceLooks())
+        }
+        return looksCache.looks
+    }
+
+    static func setLook(_ look: DeviceLook, for stableID: String) {
+        var looks = self.looks
+        looks[stableID] = look
+        ud.set(try? JSONEncoder().encode(looks), forKey: "deviceLooks")
+    }
+
+    /// For the widgets and abtp, which can't read the app's settings.
+    static func withLooks(_ devices: [Device]) -> [Device] {
+        return devices.map { device in
+            var device = device
+            device.savedLook = device.look
+            return device
+        }
+    }
+
+    /// Read from the iPhone or iPad itself (USB or network), not only seen over Bluetooth.
+    static func isReadDirectly(_ stableID: String) -> Bool {
+        let id = EntryTarget(name: "", id: stableID).whole.id
+        return registry?.records.first { $0.id == id }?.aliases.contains(where: DeviceIdentity.isUDID) ?? false
     }
 
     // MARK: Shown and blocked devices (DeviceRules)
@@ -261,7 +315,7 @@ class AirBatteryModel {
         let remote = getFiles(withExtension: "json", in: ncFolder).flatMap { readData(url: $0) }.filter { $0.hasBattery }
             .map { BlockedSightings.Sighting(device: DeviceSighting(id: $0.deviceID, name: $0.deviceName, type: $0.deviceType, model: $0.deviceModel), lastSeen: $0.lastUpdate) }
         return DeviceChoice.list(records: registry?.records ?? [], nearby: blockedSightings.all, remote: ud.bool(forKey: "nearCast") ? remote : [],
-                                 parents: parents, rules: rules, now: Date().timeIntervalSince1970)
+                                 parents: parents, rules: rules, looks: looks, order: choicesOrder(), now: Date().timeIntervalSince1970)
     }
 
     /// Every known device's name and former names, for the bug report to mask.
@@ -307,7 +361,22 @@ class AirBatteryModel {
         #if DEBUG
         if DemoDevices.enabled { thisMac = DemoDevices.macName }
         #endif
-        return DeviceOrder.sorted(list, order: ud.string(forKey: "sortDevices") ?? "default", thisMac: thisMac, reversed: reversed)
+        return DeviceOrder.sorted(list, order: ud.string(forKey: "sortDevices") ?? "default", ids: customOrder, thisMac: thisMac, reversed: reversed)
+    }
+
+    /// "My Order": permanent identifiers of whole devices, first to last.
+    static var customOrder: [String] {
+        get { return ud.stringArray(forKey: "deviceOrder") ?? [] }
+        set { ud.set(newValue, forKey: "deviceOrder") }
+    }
+
+    /// The order of Settings › Devices, which also lists the devices the menu doesn't show: these
+    /// go last, by name.
+    private static func choicesOrder() -> [String] {
+        let order = ud.string(forKey: "sortDevices") ?? "default"
+        if order == "name" { return [] }
+        let shown = sortForDisplay(getAll(noFilter: true)).compactMap { $0.target.whole.id }
+        return order == DeviceOrder.custom ? customOrder + shown : shown
     }
 
     static func getByName(_ name: String) -> Device? {
@@ -350,6 +419,31 @@ class AirBatteryModel {
     private static var lastWrite = 0.0
     private static var widgetReloadNeeded = true
 
+    /// Levels of the last run, for the widgets, until each device is read again (KeptLevels).
+    /// Read when first used: before the first write replaces the file. Under `writeLock`.
+    private static var keptLevels: [Device] = {
+        guard Bundle.main.bundleIdentifier == AppIdentifiers.app, fd.fileExists(atPath: getJsonURL().path) else { return [] }
+        #if DEBUG
+        if DemoDevices.enabled { return [] }
+        #endif
+        return readData().map { device in
+            var device = device
+            device.savedLook = nil // may have changed since: `withLooks` sets it again
+            device.formerNames = nil
+            return device
+        }
+    }()
+
+    /// The kept levels still to show, forgetting the others.
+    private static func remainingLevels() -> [Device] {
+        writeLock.lock(); defer { writeLock.unlock() }
+        if keptLevels.isEmpty { return [] }
+        keptLevels = KeptLevels.remaining(keptLevels, read: Devices, now: Date().timeIntervalSince1970,
+                                          disappearTime: ud.object(forKey: "disappearTime") as? Int ?? 20)
+        let hidden = DeviceList.hidden.refs, rules = self.rules
+        return keptLevels.filter { !hidden.contains($0.target) && !rules.isBlocked($0.target) }
+    }
+
     /// Writes the widgets' data. Periodic calls only write when something the widgets show has
     /// changed, or every 5 minutes so the "⚠︎" offline marker stays right: the file was
     /// replaced every 24 s and the widgets reloaded every minute even when nothing changed.
@@ -359,12 +453,14 @@ class AirBatteryModel {
         let revList = ud.object(forKey: "revListOnWidget") as? Bool ?? false
         
         let sorted = (ud.string(forKey: "sortDevices") ?? "default") != "default"
-        var devices = getAll(reverse: revList && !sorted)
+        let listed = getAll(reverse: revList && !sorted)
         let ibStatus = InternalBattery.status
-        if ibStatus.hasBattery { devices.insert(ib2ab(ibStatus), at: 0) }
-        devices = sortForDisplay(devices, reversed: revList)
+        let mac = ibStatus.hasBattery ? ib2ab(ibStatus) : nil
+        let read = (mac.map { [$0] } ?? []) + listed
+        let all = KeptLevels.list(mac: mac, read: listed, kept: remainingLevels(), thisMac: ud.string(forKey: "deviceName"))
+        let devices = withLooks(sortForDisplay(all, reversed: revList))
 
-        let signature = devices.map { "\($0.deviceID)|\($0.deviceName)|\($0.deviceType)|\($0.deviceModel ?? "")|\($0.batteryLevel)|\($0.isCharging)|\($0.isCharged)|\($0.isPaused)|\($0.acPowered)|\($0.lowPower)|\($0.parentName)" }.joined(separator: "\n")
+        let signature = devices.map { "\($0.deviceID)|\($0.deviceName)|\($0.displayName)|\($0.chosenIcon ?? "")|\($0.deviceType)|\($0.deviceModel ?? "")|\($0.batteryLevel)|\($0.isCharging)|\($0.isCharged)|\($0.isPaused)|\($0.acPowered)|\($0.lowPower)|\($0.parentName)" }.joined(separator: "\n")
         let now = Date().timeIntervalSince1970
         writeLock.lock()
         let due = force || signature != lastSignature || now - lastWrite >= 300
@@ -381,11 +477,12 @@ class AirBatteryModel {
             try jsonData.write(to: getJsonURL(), options: .atomic)
             if Bundle.main.bundleIdentifier == AppIdentifiers.app {
                 try JSONEncoder().encode(nearcastFilter()).write(to: nearcastFilterURL(), options: .atomic)
+                try JSONEncoder().encode(withFormerNames(withLooks(unlistedDevices()))).write(to: knownDevicesURL(), options: .atomic)
             }
         } catch {
             Log.data.error("Write JSON error: \(String(describing: error), privacy: .public)")
         }
-        if force && Bundle.main.bundleIdentifier == AppIdentifiers.app { exportForTools(devices) }
+        if force && Bundle.main.bundleIdentifier == AppIdentifiers.app { exportForTools(withLooks(sortForDisplay(read, reversed: revList))) }
     }
 
     /// Whether the widgets' data changed since the last call (then they need a reload).
@@ -394,6 +491,12 @@ class AirBatteryModel {
         let needed = widgetReloadNeeded
         widgetReloadNeeded = false
         return needed
+    }
+
+    /// Another Mac's data changed: `writeData` only follows this Mac's devices.
+    static func setWidgetReloadNeeded() {
+        writeLock.lock(); defer { writeLock.unlock() }
+        widgetReloadNeeded = true
     }
 
     /// Folder read by abt and other local tools. Since macOS 14, a process launched
@@ -442,6 +545,30 @@ class AirBatteryModel {
         var deviceRules: DeviceRules { return DeviceRules(saved: rules ?? [], names: blocked, blocksNew: whitelistMode) }
     }
 
+    private static func knownDevicesURL() -> URL {
+        return getJsonURL().deletingLastPathComponent().appendingPathComponent("knownDevices.json")
+    }
+
+    /// The devices of Settings › Devices, without a level: a widget can be set to one that isn't
+    /// seen at the moment, and keeps its choice while it is away, hidden, or blocked (`isHidden`).
+    private static func unlistedDevices() -> [Device] {
+        let hidden = DeviceList.hidden.refs
+        // AirPods are hidden by their case's row
+        func isHiddenInMenu(_ choice: DeviceChoice) -> Bool {
+            let chargingCase = EntryTarget(name: DevicePart.chargingCase.name(of: choice.name), id: DeviceRegistry.stableID(record: choice.id, part: .chargingCase))
+            return hidden.contains(choice.target) || hidden.contains(chargingCase)
+        }
+        return deviceChoices().filter { $0.source == .known }.map {
+            Device(hasBattery: false, deviceID: $0.id, deviceType: $0.type.hasPrefix("ap_") ? "ap_case" : $0.type, deviceName: $0.name, deviceModel: $0.model,
+                   batteryLevel: 0, isCharging: 0, isHidden: $0.isBlocked, lastUpdate: $0.lastSeen, stableID: $0.id, isHiddenInMenu: isHiddenInMenu($0) ? true : nil)
+        }
+    }
+
+    /// For the widgets. Empty until the app has written it.
+    static func knownDevices() -> [Device] {
+        return (try? Data(contentsOf: knownDevicesURL())).flatMap { try? JSONDecoder().decode([Device].self, from: $0) } ?? []
+    }
+
     static func nearcastFilterURL() -> URL {
         return getJsonURL().deletingLastPathComponent().appendingPathComponent("nearcastFilter.json")
     }
@@ -456,7 +583,40 @@ class AirBatteryModel {
                               whitelistMode: ud.bool(forKey: "whitelistMode"), rules: rules.rules)
     }
 
-    static func ncGetAll(url: URL, fromWidget: Bool = false) -> [Device] {
+    /// What the other Macs sent before the app was opened again, until they answer: only for the
+    /// widgets, the menu starts empty.
+    static func keptNearcastFolder() -> URL {
+        return getJsonURL().deletingLastPathComponent().appendingPathComponent("NearcastKept")
+    }
+
+    static func keptNearcastFiles() -> [URL] {
+        let folder = keptNearcastFolder()
+        return fd.fileExists(atPath: folder.path) ? getFiles(withExtension: "json", in: folder) : []
+    }
+
+    /// At launch. A Mac that didn't answer during the last run keeps its previous file, for the
+    /// names in the widgets.
+    static func keepNearcastFiles(_ isOn: Bool) {
+        let folder = keptNearcastFolder()
+        do {
+            if !isOn, fd.fileExists(atPath: folder.path) { try fd.removeItem(at: folder) }
+            if isOn { try fd.createDirectory(at: folder, withIntermediateDirectories: true) }
+            for url in getFiles(withExtension: "json", in: ncFolder) {
+                if isOn { try Data(contentsOf: url).write(to: folder.appendingPathComponent(url.lastPathComponent), options: .atomic) }
+                try fd.removeItem(at: url)
+            }
+        } catch {
+            Log.nearcast.error("Could not keep the Nearcast files: \(String(describing: error), privacy: .public)")
+        }
+    }
+
+    /// The other Macs' devices, for the widgets.
+    static func nearcastForWidgets() -> [Device] {
+        return getFiles(withExtension: "json", in: ncFolder).flatMap { ncGetAll(url: $0, fromWidget: true) }
+            + keptNearcastFiles().flatMap { ncGetAll(url: $0, fromWidget: true, isKept: true) }
+    }
+
+    static func ncGetAll(url: URL, fromWidget: Bool = false, isKept: Bool = false) -> [Device] {
         let filter = nearcastFilter()
         let rules = filter.deviceRules
         let devices = readData(url: url)
@@ -464,7 +624,7 @@ class AirBatteryModel {
         let localDevices = (fromWidget ? readData() : getAll()).map { (id: $0.deviceID, name: $0.deviceName) }
         // The blocklist applies to the other Macs' devices too (AUDIT-2026-10-25, priority 4);
         // the Mac itself stays as the section's header while one of its devices is shown.
-        var list = devices.filter { now - $0.lastUpdate < Double(filter.disappearTime) * 60 }
+        var list = devices.filter { isKept ? KeptLevels.isRecent($0, now: now, disappearTime: filter.disappearTime) : now - $0.lastUpdate < Double(filter.disappearTime) * 60 }
             .filter { !NearcastDuplicates.isListed(($0.deviceID, $0.deviceName), in: localDevices) && !rules.isBlocked(EntryTarget(name: $0.deviceName, isRemote: true)) }
         if let first = devices.first { if !list.contains(first) && list.count != 0 { list.insert(first, at: 0) }}
         if let first = list.first { if list.count == 1 && !first.hasBattery { return [] }}

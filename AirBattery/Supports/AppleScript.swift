@@ -15,7 +15,7 @@ class listAll: NSScriptCommand {
         if ibStatus.hasBattery { allDevices.insert(ib2ab(ibStatus), at: 0) }
         let ncFiles = getFiles(withExtension: "json", in: ncFolder)
         for ncFile in ncFiles { allDevices += AirBatteryModel.ncGetAll(url: ncFile) }
-        return allDevices.map({ $0.deviceName })
+        return allDevices.map({ $0.displayName })
     }
 }
 

@@ -88,7 +88,13 @@ class MultipeerService: ObservableObject {
             // Same file format as before: the sender's devices, in JSON
             guard (try? JSONSerialization.jsonObject(with: payload.content)) is [Any] else { return }
             let url = ncFolder.appendingPathComponent(ncFileName(for: payload.sender) + ".json")
-            try? payload.content.write(to: url, options: .atomic)
+            let before = Set((fd.fileExists(atPath: url.path) ? AirBatteryModel.ncGetAll(url: url) : []).map { $0.key })
+            guard (try? payload.content.write(to: url, options: .atomic)) != nil else { return }
+            try? fd.removeItem(at: AirBatteryModel.keptNearcastFolder().appendingPathComponent(url.lastPathComponent))
+            if !before.isSuperset(of: AirBatteryModel.ncGetAll(url: url).map { $0.key }) {
+                AirBatteryModel.setWidgetReloadNeeded()
+                Scheduler.shared.reloadWidgetsSoon()
+            }
             Log.nearcast.debug("Data received from \(payload.name)")
         case .resend:
             sendData(to: peer, force: true)
