@@ -107,7 +107,7 @@ The bundled libimobiledevice tools are built by `scripts/build-libimobiledevice.
 - **The app** is in English, French and Chinese (simplified and traditional). Translations live in String Catalogs (`AirBattery/Localizable.xcstrings`, `AirBattery/InfoPlist.xcstrings`, `AirBattery/Help/Help.xcstrings`): open them in Xcode to see, language by language, which phrases are missing. The maintainer doesn't read Chinese, and much of that translation was written with AI: corrections from native speakers are very welcome, as an [issue](https://github.com/MsieurPafi/AirBattery-Plus/issues) or a pull request.
 - **Chinese wording** follows macOS: for example 设备 / 裝置 for a device, 电量 / 電量 for a battery level, 屏蔽 / 封鎖 for *Block*, 附近设备 / 附近裝置 for the *Nearbility* page, 群组 / 群組 for a Nearcast group.
 - **The user guide** is written in English (`docs/guide/en/`) and mirrored in French (`docs/guide/fr/`), like the README (`README.fr.md`). A change to either updates both languages in the same pull request.
-- **The website** follows the same rule: `site/index.html` and `site/fr/index.html`, plus the `T` table at the top of `site/assets/app.js`.
+- **The website** follows the same rule: `site/index.html` and `site/fr/index.html`, with a simplified Chinese page in `site/zh/index.html`, plus the `T` table at the top of `site/assets/app.js`.
 
 ## Releases
 
