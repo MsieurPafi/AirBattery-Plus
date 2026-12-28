@@ -1969,3 +1969,13 @@ Branche locale `fix/personalization-review`, partie de `017baad`. Les trois poin
 - **Testé :** 139 tests, `ci-checks.sh`, builds Debug et Release. Données des widgets (ordre, choix par liste et par nom, blocage) relevées sur une copie jetable, avec de faux appareils.
 - **Non testé :** vrais widgets, vrai groupe Nearcast ; l'ordre de démarrage est seulement relu, sans test.
 - **Remarque, pas corrigée :** « Bloquer » dans le menu n'écrit pas tout de suite les données des widgets. Pour un appareil d'un autre Mac, ils suivent à la prochaine écriture, 5 minutes au plus si rien d'autre ne change.
+
+### Suite : blocage et widgets (2026-12-28)
+
+Même branche. Remplace deux points de l'entrée précédente : le retard de « Bloquer » est corrigé, et un petit widget réglé par nom n'affiche plus « Recherche » pour un appareil bloqué.
+
+- **Mise à jour immédiate :** `Scheduler.updateWidgetsNow()` écrit les données et demande un seul rechargement (l'intervalle suivant n'en refait pas). Utilisé par « Bloquer » et « Masquer » du menu (même code), la page « Appareils », qui rechargeait deux fois, et « Afficher » dans l'aide, qui écrivait sans recharger. Au déblocage, l'arrivée du niveau relu provoque son propre rechargement.
+- **Petit widget réglé par nom, appareil bloqué :** nom et « – », jamais le niveau (D-041 précisée, guides EN et FR). Vaut aussi pour un nom bloqué que l'app n'a jamais lu. En mode « Les bloquer », un nom inconnu et sans règle reste sur « Recherche » : rien ne dit qu'un appareil le porte.
+- **Testé :** 140 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils, par le vrai code du menu et de l'aide : manette locale, iPad d'un autre Mac et cet autre Mac bloqués, puis réaffichés ; Watch masquée ; noms bloqués à la main. Données justes aussitôt, un rechargement demandé à chaque action (compté à la place de l'appel à WidgetKit).
+- **Non testé :** vrais widgets (macOS choisit le moment où il les redessine), vrai Nearcast, clic dans la page « Appareils » (même fonction que le menu).
+- **Pas changé :** réafficher un appareil masqué, en bas du menu, attend encore la prochaine écriture (autre bouton).
