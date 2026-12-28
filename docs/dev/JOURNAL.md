@@ -1955,3 +1955,17 @@ Branche locale jetable `test/1.16.0-beta4` (`10a69d5`) : `0729ec6` + fusion de `
 - **Testé :** 137 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, faux appareils : les 6 pages des Réglages ; alerte annulée, créée, modifiée au curseur, supprimée ; « Copié », « Masquer » et « Bloquer » depuis « … » ; interrupteur de la page « Appareils » ; « Les bloquer » garde les appareils connus et bloque un nouveau ; aide : « Afficher » débloque, sans rapport proposé dans la minute ; rapport de bogue sans nom d'appareil ni adresse ; données des widgets.
 - **Accueil sans effacer les réglages, aussi en Release :** app quittée, puis `open -a "AirBattery Plus" --args -welcomePending YES`. Les sources attendent bien la fermeture.
 - **Non testé :** la relecture Bluetooth après « Afficher » (coupée dans la copie, pour ne pas demander l'accès au Bluetooth), vrai Dock et vrais widgets avec ce code, VoiceOver, macOS 12 à 26.
+
+### Suite : corrections de la relecture de la PR #101 (2026-12-28)
+
+Branche locale `fix/personalization-review`, partie de `017baad`. Les trois points de la relecture sont confirmés dans le code.
+
+- **Ordre des widgets :** en ordre « Par défaut », une souris ou un clavier Magic passait au-dessus du Mac tant qu'il restait des niveaux gardés (`nested` recevait la liste avec le Mac). Le Mac est maintenant ajouté après (`KeptLevels.list`).
+- **Appareil d'un autre Mac, bloqué ici mais choisi dans un widget :** il restait affiché avec « – ». `WidgetDevices` applique maintenant les règles de ce Mac (`WidgetChoice.isBlocked`), y compris à l'autre Mac lui-même, qui gardait son niveau comme en-tête de ses appareils. Le choix est gardé.
+  - Petit widget réglé par la liste : cercle vide et « Clic droit pour configurer » ; réglé par nom : « Recherche : nom ».
+  - Widget à plusieurs appareils : l'appareil est retiré ; si c'était le seul choisi, le widget montre la liste automatique.
+  - Comme pour un appareil local bloqué. Un appareil local masqué garde son nom, avec « – ».
+- **`deviceReturned`** est affecté avant le démarrage des sources : une lecture arrivée avant `Scheduler.start()` ne demandait pas le rechargement des widgets.
+- **Testé :** 139 tests, `ci-checks.sh`, builds Debug et Release. Données des widgets (ordre, choix par liste et par nom, blocage) relevées sur une copie jetable, avec de faux appareils.
+- **Non testé :** vrais widgets, vrai groupe Nearcast ; l'ordre de démarrage est seulement relu, sans test.
+- **Remarque, pas corrigée :** « Bloquer » dans le menu n'écrit pas tout de suite les données des widgets. Pour un appareil d'un autre Mac, ils suivent à la prochaine écriture, 5 minutes au plus si rien d'autre ne change.
