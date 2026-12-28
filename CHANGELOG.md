@@ -19,6 +19,7 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 - **One button for a device's actions**: on hover, the menu keeps the level, shows the last reading beside it, and replaces the row of buttons with a single **…**. It opens the same menu as a right-click, which now has every action, **Block** included.
 - **The app is in the Dock and in ⌘-Tab while one of its windows is open**, even when it only shows in the menu bar, so that you can get back to it.
+- **The settings can be minimized** to the Dock, with the yellow button or ⌘M; a click on the app's icon brings them back. Not when the app is set to show nowhere.
 - **One look for every window**: the settings, the battery alerts and the help windows share the same rows, switches and buttons. The settings scroll when a page is long, their options have shorter names and explain themselves without a tooltip, and a **Learn more** link opens the guide where needed. Every option and its value are kept.
 - **Battery alerts have a new window**: a slider for each level, **Esc** to cancel and **Return** to save.
 - **Copying a device's name shows "Copied" in its row** for two seconds, instead of a message to close.

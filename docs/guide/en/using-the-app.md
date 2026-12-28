@@ -6,7 +6,7 @@
 
 Choose in **Settings › General › Show AirBattery Plus**:
 
-- **Menu Bar** (default): click the icon to see all your devices. The app also appears in the Dock and in ⌘-Tab while one of its windows is open, such as the settings.
+- **Menu Bar** (default): click the icon to see all your devices. The app also appears in the Dock and in ⌘-Tab while one of its windows is open, such as the settings. You can minimize the settings: a click on the Dock icon brings them back.
 - **Dock**: the Dock icon shows your devices' batteries. Click it to see the full list. Showing the app in the Dock uses a little more power than the menu bar or widgets.
 - **Both**, or **None** (widgets only; open the app again from Applications to reach its settings).
 

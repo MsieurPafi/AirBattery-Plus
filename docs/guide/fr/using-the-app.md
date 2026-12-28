@@ -6,7 +6,7 @@
 
 À choisir dans **Réglages › Général › Afficher AirBattery Plus** :
 
-- **Barre des menus** (par défaut) : cliquez sur l'icône pour voir tous vos appareils. L'app apparaît aussi dans le Dock et dans ⌘-Tab tant qu'une de ses fenêtres est ouverte, comme les réglages.
+- **Barre des menus** (par défaut) : cliquez sur l'icône pour voir tous vos appareils. L'app apparaît aussi dans le Dock et dans ⌘-Tab tant qu'une de ses fenêtres est ouverte, comme les réglages. Vous pouvez réduire les réglages : un clic sur l'icône du Dock les ramène.
 - **Dock** : l'icône du Dock montre la batterie de vos appareils. Cliquez dessus pour voir la liste complète. L'affichage dans le Dock consomme un peu plus d'énergie que la barre des menus ou les widgets.
 - **Les deux**, ou **Aucun** (widgets seulement ; rouvrez l'app depuis Applications pour accéder à ses réglages).
 

@@ -1929,3 +1929,19 @@ Branche locale jetable `test/1.16.0-beta4` (`10a69d5`) : `0729ec6` + fusion de `
 
 **Reste à décider :** un iPhone remplacé par un neuf de même nom transmet ses alertes et son épingle (#94), mais pas son nom et son icône choisis, sa place dans « Mon ordre », ni son choix dans un widget.
 **Prochaine étape :** test du DMG par Côme.
+
+### Suite : bouton jaune des Réglages (D-045)
+
+**Correction :** la liste « Testé » du 2026-12-28 ci-dessus cite la réduction et le retour d'une fenêtre. C'est faux. L'essai appelait `miniaturize()` sur les Réglages, que macOS ignore sans `.miniaturizable` : le relevé disait `réduite=false`, mal lu. L'étape 9 du test de la beta4 était donc impossible (boutons grisés, vu par Côme). **À retenir :** relever `isMiniaturized`, pas seulement l'état de l'app.
+
+**Test de la beta4 par Côme :** étapes 1 à 8, 10 et 11 validées ; étape 12 (20 minutes) en cours.
+**Fait :** bouton jaune et ⌘M sur les Réglages, sauf en mode « Aucun ».
+**Testé :** 123 tests, `ci-checks.sh`, builds Debug et Release. Copie jetable, avec `isMiniaturized` relevé à chaque étape :
+- « Barre des menus », « Dock », « Les deux » : réduite par le bouton, ramenée en rouvrant l'app ; ⌘M aussi ; réduite puis ramenée par l'ouverture des Réglages (« Les deux ») ;
+- « Dock » et « Les deux » : Réglages à l'écran, rouvrir l'app ouvre puis ferme la liste, comme avant ;
+- « Aucun » : bouton et ⌘M inactifs ; en y passant avec la fenêtre réduite, elle revient ;
+- bouton toujours bon après chaque page, et après fermeture puis réouverture, même fermée réduite.
+
+**Échec :** au premier passage, l'app a perdu le premier plan par moments (fenêtre revenue sans clavier, ⌘M sans effet), cause non relevée. Second passage, sans personne au clavier et app au premier plan : 5 fois sur 5, réduite puis ramenée avec le clavier.
+**Non testé :** vrai clic sur l'icône du Dock (simulé en rouvrant l'app avec `open`), clic réel sur le bouton jaune (`performClick`), option « Réduire les fenêtres dans l'icône de l'application » désactivée, macOS 12 à 26.
+**Prochaine étape :** beta5, après la mise à jour de l'interface unifiée.

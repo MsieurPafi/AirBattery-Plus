@@ -456,3 +456,12 @@ Home Assistant / MQTT est retenu comme fonction phare de la 2.0 (« ça peut êt
 - Un clic sur l'icône, ou rouvrir l'app, ramène la fenêtre ouverte plutôt que les Réglages.
 - Une fenêtre compte de son ouverture à sa fermeture. Se fier à `isVisible` ne marche pas : faux avec ⌘H, et pendant qu'une fenêtre sort du Dock (l'app repassait en arrière-plan et perdait le focus, vu en test).
 **Validée par Côme :** oui (2026-12-28)
+
+## D-045 — Les Réglages se réduisent dans le Dock   (2026-12-28, statut : acceptée)
+**Contexte :** macOS crée la fenêtre d'une scène `Settings` sans bouton jaune ni ⌘M (vérifié avec un programme témoin sur macOS 27.2.1). C'était déjà le cas dans l'app d'origine.
+**Décision :** ajouter `.miniaturizable` à cette fenêtre, seulement dans les modes où une icône peut la ramener : pas en mode « Aucun ». Règle dans `DockRule.canMinimizeSettings`, appliquée par `DockPresence`.
+**Conséquences :**
+- Passer en « Aucun » avec les Réglages réduits les ramène à l'écran.
+- En modes « Dock » et « Les deux », un clic sur l'icône ramène d'abord les Réglages réduits ; sinon il ouvre la liste des batteries, comme avant.
+- Le bouton vert reste grisé (taille fixe). Les autres fenêtres ne se réduisent pas.
+**Validée par Côme :** oui (2026-12-28)
