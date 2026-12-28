@@ -1816,3 +1816,4 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - **Premier lancement :** `LogReader.run(.bootstrap)` et `IOBluetoothDevice.register` partaient sans attendre la fermeture de l'accueil ; ils passent par `whenReady`. La lecture au réveil de l'écran attend aussi. `startTime` est remis à zéro à ce moment-là, car macOS signale alors les appareils déjà connectés.
 - Un appareil bloqué n'affiche plus « Aucun niveau reçu ».
 - **Testé :** 120 tests unitaires, `ci-checks.sh`, builds Debug et Release. **Pas testé :** l'app n'a pas été lancée (beta4 en cours d'essai).
+- **Deuxième retour :** `DeviceReading` ne fait qu'une relecture à la fois, et une seule autre ensuite si on l'a demandée entre-temps (comme `LogReader`). `BTDBattery.allDevices`, modifié sans verrou depuis plusieurs threads, est protégé par un `NSLock`. Mêmes vérifications, app toujours pas lancée.

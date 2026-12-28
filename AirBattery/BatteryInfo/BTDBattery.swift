@@ -12,7 +12,20 @@ import IOBluetooth
 class BTDBattery {
     var scanTimer: Timer?
     /// Addresses of the devices read in the logs. Not names: two devices may have the same one.
-    static var allDevices = [String]()
+    /// Behind a lock: the scans and DeviceReading run on several threads.
+    private static var allDevices = Set<String>()
+    private static let allDevicesLock = NSLock()
+
+    private static func isRead(_ address: String) -> Bool {
+        allDevicesLock.lock(); defer { allDevicesLock.unlock() }
+        return allDevices.contains(address)
+    }
+
+    private static func noteRead(_ address: String) {
+        allDevicesLock.lock(); defer { allDevicesLock.unlock() }
+        allDevices.insert(address)
+    }
+
     @AppStorage("readBTHID") var readBTHID = true
     
     func startScan() {
@@ -26,7 +39,7 @@ class BTDBattery {
         Thread.detachNewThread {
             if self.readBTHID {
                 if longScan { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
-                for (name, address) in BTDBattery.getConnected() where BTDBattery.allDevices.contains(address) {
+                for (name, address) in BTDBattery.getConnected() where BTDBattery.isRead(address) {
                     if var device = AirBatteryModel.getKnown(id: address, name: name) {
                         // Renamed since the last log line
                         if device.deviceID == address, !name.isEmpty { device.deviceName = name }
@@ -82,7 +95,7 @@ class BTDBattery {
             let status = statusText == "+" ? 1 : 0
             if name == "" { name = "\(type) (\(mac))" }
             if connected.contains(mac) {
-                if !allDevices.contains(mac) { allDevices.append(mac) }
+                noteRead(mac)
                 AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
             }/* else {
                 if let index = allDevices.firstIndex(of: mac) { allDevices.remove(at: index) }

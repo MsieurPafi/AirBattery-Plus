@@ -207,29 +207,44 @@ struct HelpSnapshot {
 enum DeviceReading {
     private static var lastFix: Date?
     private static var pending: DispatchWorkItem?
+    private static var isRunning = false
+    private static var queued = false
 
     static var isWaiting: Bool { return lastFix.map { Date().timeIntervalSince($0) < 60 } ?? false }
 
     /// A source was just turned on: its answers are still to come.
     static func expect() { lastFix = Date() }
 
-    /// Several calls in a row (switches in Settings › Devices) read once.
+    /// One read at a time: 2 h of logs take a while. The calls made during a read (switches in
+    /// Settings › Devices) lead to a single other one after it.
     static func refresh() {
         // The sources wait for the welcome window
         if FirstLaunch.pending { return }
         expect()
         pending?.cancel()
-        let work = DispatchWorkItem {
-            bleBattery.scan()
-            GamepadBattery.shared.read()
-            DispatchQueue.global(qos: .utility).async {
-                MagicBattery.shared.scanDevices()
-                // The last levels in the logs may be older than what LogReader has already read
-                if ud.object(forKey: "readBTHID") as? Bool ?? true { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
-            }
-        }
+        let work = DispatchWorkItem { read() }
         pending = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: work)
+    }
+
+    private static func read() {
+        if isRunning { queued = true; return }
+        isRunning = true
+        bleBattery.scan()
+        GamepadBattery.shared.read()
+        DispatchQueue.global(qos: .utility).async {
+            MagicBattery.shared.scanDevices()
+            // The last levels in the logs may be older than what LogReader has already read
+            if ud.object(forKey: "readBTHID") as? Bool ?? true { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
+            DispatchQueue.main.async {
+                isRunning = false
+                guard queued else { return }
+                queued = false
+                // The minute of waiting starts with the read that counts
+                expect()
+                read()
+            }
+        }
     }
 }
 
