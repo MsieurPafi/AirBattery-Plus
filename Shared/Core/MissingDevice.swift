@@ -33,6 +33,7 @@ struct DiagnosticFacts: Equatable {
     var searchBluetooth = true
     var searchMoreBT = true
     var searchMoreBLE = false
+    /// New devices are blocked until turned on in Settings › Devices.
     var allowlist = false
 
     var phone: Phone = .none
@@ -42,8 +43,7 @@ struct DiagnosticFacts: Equatable {
     var connected: [Connected] = []
     /// Devices of this kind now in the list.
     var visible: [String] = []
-    /// Devices of this kind known to the app but hidden from the menu, or refused by the
-    /// blocklist or the allowlist.
+    /// Devices of this kind known to the app but hidden from the menu, or blocked.
     var hidden: [String] = []
     var blocked: [String] = []
     /// Hidden or blocked names that match no known device: they may be the one looked for.

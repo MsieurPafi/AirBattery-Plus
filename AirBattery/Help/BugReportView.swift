@@ -89,7 +89,10 @@ enum BugReportBuilder {
         names += snapshot.system.map(\.name) + snapshot.gamepads.map(\.name) + snapshot.macs
         names += nearcast.flatMap { [$0.deviceName, $0.parentName] }
         names += onMainThread { Array(bleBattery.authorizedIOSDevices.values) + bleBattery.nearbyIOSDevices.map(\.name) }
-        names += DeviceVisibility.hiddenNames + DeviceVisibility.blockedNames + (ud.stringArray(forKey: "pinnedList") ?? [])
+        names += DeviceVisibility.hiddenNames + AirBatteryModel.rules.rules.map(\.name) + AirBatteryModel.DeviceList.pinned.refs.map(\.name)
+        // Every device seen lately, with its former names, and the blocked ones nearby
+        names += AirBatteryModel.registeredNames
+        names += AirBatteryModel.blockedSightings.all.map(\.device.name)
         names += (ud.get(objectType: [btAlert].self, forKey: "alertList") ?? []).map(\.name)
 
         var labels: [(name: String, label: String)] = [(getMacDeviceName(), "<this Mac>")]
@@ -140,7 +143,7 @@ enum BugReportBuilder {
             "BT and BLE: \(on("readBTDevice", true)), more BT: \(on("readBTHID", true)), more BLE: \(on("readBLEDevice"))",
             "Nearcast: \(on("nearCast")), in a group: \(yes(Nearcast.normalize(ud.string(forKey: "ncGroupID") ?? "") != nil))",
             "Refresh interval: \(updateInterval) min, remove offline after: \(ud.object(forKey: "disappearTime") as? Int ?? 20) min",
-            "Hidden devices: \(DeviceVisibility.hiddenNames.count), blocklist: \(DeviceVisibility.blockedNames.count), allowlist mode: \(on("whitelistMode"))",
+            "Hidden devices: \(DeviceVisibility.hiddenNames.count), blocked: \(DeviceVisibility.blockedNames.count), new devices blocked: \(yes(AirBatteryModel.rules.blocksNew))",
             "Shown in: \(ud.string(forKey: "showOn") ?? "sbar"), sort: \(ud.string(forKey: "sortDevices") ?? "default")",
         ])
     }

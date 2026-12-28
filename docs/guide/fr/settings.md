@@ -9,7 +9,7 @@ Ouvrez les réglages avec ⚙︎ en haut de la liste des appareils. Les valeurs 
 - **Ouvrir à la connexion** [désactivé] : ouvrir l'app à l'ouverture de session.
 - **Afficher AirBattery Plus** : Dock, Barre des menus, Les deux ou Aucun [Barre des menus]. Voir [Utiliser l'app](using-the-app.md#affichage).
 - **Outil en ligne de commande** : installe ou supprime `abtp` ([Ligne de commande](command-line.md)).
-- **Mise à jour › Rechercher automatiquement les mises à jour** : demandé au deuxième lancement de l'app. **Télécharger automatiquement les mises à jour** les installe sans demander d'abord. **Rechercher des mises à jour…** (en bas des réglages) vérifie tout de suite. Voir [Prise en main](getting-started.md#mise-à-jour).
+- **Mise à jour › Rechercher automatiquement les mises à jour** : demandé au deuxième lancement de l'app. **Télécharger automatiquement les mises à jour** les installe sans demander d'abord. **Recevoir les versions bêta** [désactivé] propose aussi les versions d'essai : les nouveautés plus tôt, mais moins testées. Si vous le désactivez, vous gardez votre version jusqu'à la prochaine version finale. **Rechercher des mises à jour…** (en bas des réglages) vérifie tout de suite. Voir [Prise en main](getting-started.md#mise-à-jour).
 
 ## Barre des menus et Dock
 
@@ -49,6 +49,11 @@ Créer ou rejoindre un groupe, partager son code, voir les Mac connectés : voi
 - **Widget à un seul appareil** (macOS 12 et 13 seulement).
 - **Recharger tous les widgets** : si un widget semble figé.
 
-## Liste de blocage
+## Appareils
 
-Les appareils de cette liste sont masqués. Avec **Mode liste d'autorisation**, la liste fonctionne à l'inverse : seuls les appareils listés sont affichés.
+Un interrupteur par appareil : désactivez-le pour bloquer l'appareil. Un appareil bloqué est ignoré partout (menu, Dock, widgets, alertes, Nearcast) et reste dans cette liste, pour pouvoir le réactiver. Les AirPods et leur boîtier partagent le même interrupteur.
+
+- **Nouveaux appareils** [Les afficher] : avec **Les bloquer**, un nouvel appareil reste bloqué tant que vous ne l'activez pas ici. Les appareils que vous voyez déjà restent affichés.
+- **Bloquer aussi par nom** (ou **Autoriser aussi par nom**) : pour un appareil qui n'est pas encore dans la liste. Saisissez son nom exact.
+
+Les réglages faits avec l'ancienne **Liste de blocage** et son **Mode liste d'autorisation** sont conservés. Pour seulement ranger un appareil, [masquez-le](using-the-app.md#masquer-un-appareil) plutôt.

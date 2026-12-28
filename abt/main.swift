@@ -30,7 +30,8 @@ extension Device {
             device: deviceName,
             level: batteryLevel,
             status: status,
-            update: min
+            update: min,
+            id: stableID
         )
     }
 }
@@ -40,6 +41,8 @@ struct item: Codable, Equatable {
     let level: Int
     let status: String
     let update: Int
+    /// Permanent identifier: stays the same when the device is renamed. Absent for this Mac.
+    let id: String?
 }
 
 

@@ -116,7 +116,7 @@ extension DiagnosticItem {
         case .visibility:
             if ok { return "Neither hidden nor blocked".help }
             return (status == .problem ? "Hidden or blocked: %@" : "Also hidden or blocked: %@").help(list)
-        case .allowlist: return "Allowlist mode is on".help
+        case .allowlist: return "New devices are blocked".help
         case .inList: return "In the list: %@".help(list)
         case .connected: return ok ? "Connected to this Mac: %@".help(list) : "Not connected to this Mac".help
         case .level: return "No battery level received".help
@@ -147,7 +147,7 @@ extension DiagnosticItem {
             return "macOS doesn’t let the app check this here. AirBattery Plus must be turned on in the list.".help
         case .visibility where status == .unknown:
             return "The app doesn’t know what kind of device this is.".help
-        case .allowlist: return "Only the devices you listed are shown.".help
+        case .allowlist: return "Turn on the ones you want in Settings › Devices.".help
         case .connected where status == .problem:
             return (kind == .gamepad ? "Connect the controller with Bluetooth or a cable." : "Connect it in the Bluetooth settings, then check again.").help
         case .level:

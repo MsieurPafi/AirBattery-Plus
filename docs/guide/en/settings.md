@@ -9,7 +9,7 @@ Open the settings with ⚙︎ at the top of the device list. Default values are 
 - **Launch at Login** [off].
 - **Show AirBattery Plus**: Dock, Menu Bar, Both or None [Menu Bar]. See [Using the app](using-the-app.md#where-it-shows).
 - **Command Line Tool**: installs or removes `abtp` ([Command line](command-line.md)).
-- **Update › Automatically check for updates**: asked on the app's second launch. **Automatically download updates** installs them without asking first. **Check for Updates…** (bottom of the settings) checks now. See [Getting started](getting-started.md#update).
+- **Update › Automatically check for updates**: asked on the app's second launch. **Automatically download updates** installs them without asking first. **Receive beta versions** [off] also offers test versions: new features earlier, but less tested. If you turn it off, you keep your version until the next final one. **Check for Updates…** (bottom of the settings) checks now. See [Getting started](getting-started.md#update).
 
 ## Menu Bar & Dock
 
@@ -49,6 +49,11 @@ Create or join a group, share its code, see the connected Macs: see [Nearcast](n
 - **Single Device Widget** (macOS 12 and 13 only).
 - **Reload All Widgets**: if a widget looks stuck.
 
-## Blocklist
+## Devices
 
-Devices listed here are hidden. With **Allowlist Mode**, the list works the other way round: only the devices listed are shown.
+One switch per device: turn it off to block the device. A blocked device is ignored everywhere (menu, Dock, widgets, alerts, Nearcast) and stays in this list, so you can turn it on again. AirPods and their case share one switch.
+
+- **New Devices** [Show Them]: with **Block Them**, a new device stays blocked until you turn it on here. The devices you already see stay shown.
+- **Also Block by Name** (or **Also Allow by Name**): for a device that isn't in the list yet. Enter its exact name.
+
+Settings made with the former **Blocklist** and **Allowlist Mode** are kept. To only move a device out of the way, [hide it](using-the-app.md#hide-a-device) instead.

@@ -39,7 +39,7 @@ struct AirBatteryApp: App {
     init() {
         // If you want to start the updater manually, pass false to startingUpdater and call .startUpdater() later
         // This is where you can also pass an updater delegate if you need one
-        updaterController = SPUStandardUpdaterController(startingUpdater: updatesEnabled, updaterDelegate: nil, userDriverDelegate: nil)
+        updaterController = SPUStandardUpdaterController(startingUpdater: updatesEnabled, updaterDelegate: UpdateChannels.shared, userDriverDelegate: nil)
         registerNotificationCategory()
     }
     
@@ -96,8 +96,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse, withCompletionHandler completionHandler: @escaping () -> Void) {
         
         if response.actionIdentifier == "DELAY_30_MIN" {
-            let deviceName = response.notification.request.content.userInfo["customInfo"] as? String ?? ""
-            lowPowerNoteDelay[deviceName] = Date().timeIntervalSince1970 + 1800
+            let deviceKey = response.notification.request.content.userInfo["customInfo"] as? String ?? ""
+            lowPowerNoteDelay[deviceKey] = Date().timeIntervalSince1970 + 1800
         }
         completionHandler()
     }
@@ -277,6 +277,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         if let result = process(path: "/usr/sbin/system_profiler", arguments: ["SPBluetoothDataType", "-json"]) { SPBluetoothDataModel.shared.data = result }
         
         UNUserNotificationCenter.current().delegate = self
+        
+        AirBatteryModel.pairedAddresses = { SPBluetoothDataModel.shared.pairedAddresses }
         // On a first launch, macOS's permission requests wait for the welcome window
         FirstLaunch.whenReady {
             UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
@@ -393,7 +395,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             let now = Date()
             if now.timeIntervalSince(startTime) >= 10 {
                 if let name = device.name, let macAdd = device.addressString {
-                    if AirBatteryModel.checkIfBlocked(name: name) { return }
+                    if AirBatteryModel.checkIfBlocked(name: name, id: macAdd, type: bleBattery.getType(name)) { return }
                     // A device reconnecting in a loop must not start a full read each time
                     // (system_profiler, logs): at most one per device and per minute.
                     if let last = lastConnectHandled[macAdd], now.timeIntervalSince(last) < 60 { return }
@@ -543,48 +545,55 @@ public extension UserDefaults {
     }
 }
 
-func refreshPinnedBar(unpin: String? = nil) {
-    var pinnedList = (ud.stringArray(forKey: "pinnedList") ?? [])
-    if pinnedList.isEmpty { return }
-    if let unpin = unpin { pinnedList.removeAll(where: { DeviceIdentity.sameName($0, unpin) }) }
-    var allDevices = AirBatteryModel.getAll()
+func refreshPinnedBar() {
+    let pinned = AirBatteryModel.DeviceList.pinned.refs
+    if pinned.isEmpty && pinnedItems.isEmpty { return }
+    var devices = AirBatteryModel.getAll()
     let ncFiles = getFiles(withExtension: "json", in: ncFolder)
-    for ncFile in ncFiles { allDevices += AirBatteryModel.ncGetAll(url: ncFile) }
-    let pinnedDevices = allDevices.filter({ pinnedList.containsDeviceName($0.deviceName) })
-    let deviceNames = pinnedDevices.map({ $0.deviceName })
-    for device in pinnedDevices {
-        if let index = pinnedItems.firstIndex(where: { $0.button?.toolTip == device.deviceName }) {
-            if let button = pinnedItems[index].button {
-                // The icon was only set when the item was created: a device first seen with the
-                // generic Bluetooth icon kept it forever, while the popover showed the right one.
-                setPinnedIcon(button, device: device)
-                button.title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
-            }
+    for ncFile in ncFiles { devices += AirBatteryModel.ncGetAll(url: ncFile) }
+    devices = devices.filter { pinned.contains($0.target) }
+    for device in devices {
+        let title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
+        if let button = pinnedItems.first(where: { $0.pinnedKey == device.key })?.button {
+            // The icon was only set when the item was created: a device first seen with the
+            // generic Bluetooth icon kept it forever, while the popover showed the right one.
+            setPinnedIcon(button, device: device)
+            button.title = title
+            button.toolTip = device.deviceName
         } else {
             let statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-            statusItem.autosaveName = "AirBatteryPinned.\(device.deviceName)"
+            // macOS saves the item's position under this name: one each
+            let name = "AirBatteryPinned.\(device.deviceName)"
+            let taken = pinnedItems.contains { $0.autosaveName == name }
+            statusItem.autosaveName = taken ? "AirBatteryPinned.\(device.key)" : name
             if let button = statusItem.button {
+                button.identifier = NSUserInterfaceItemIdentifier(device.key)
                 setPinnedIcon(button, device: device)
-                button.title = "\(device.batteryLevel)\(device.isCharging != 0  ? "⚡︎" : "%")"
+                button.title = title
                 button.toolTip = device.deviceName
             }
             pinnedItems.append(statusItem)
         }
     }
-    let expItems = pinnedItems.filter({ !pinnedList.containsDeviceName($0.button?.toolTip ?? "") || !deviceNames.contains($0.button?.toolTip ?? "") })
-    let expNames = expItems.map({ $0.button?.toolTip ?? "" })
-    DispatchQueue.main.async { for e in expItems { NSStatusBar.system.removeStatusItem(e) } }
-    pinnedItems.removeAll{ expNames.contains($0.button?.toolTip ?? "") }
-    for name in expNames { pinnedIcons.removeValue(forKey: name) }
+    let keys = Set(devices.map { $0.key })
+    let expired = pinnedItems.filter { !keys.contains($0.pinnedKey) }
+    pinnedItems.removeAll { !keys.contains($0.pinnedKey) }
+    for item in expired { pinnedIcons.removeValue(forKey: item.pinnedKey) }
+    DispatchQueue.main.async { for item in expired { NSStatusBar.system.removeStatusItem(item) } }
+}
+
+private extension NSStatusItem {
+    /// `Device.key` of the pinned device.
+    var pinnedKey: String { return button?.identifier?.rawValue ?? "" }
 }
 
 func setPinnedIcon(_ button: NSStatusBarButton, device: Device) {
     let icon = getDeviceIcon(device)
-    guard pinnedIcons[device.deviceName] != icon, let image = NSImage(named: icon) else { return }
+    guard pinnedIcons[device.key] != icon, let image = NSImage(named: icon) else { return }
     let resized = image.resized(to: NSSize(width: 17, height: 17))
     resized.isTemplate = true
     button.image = resized
-    pinnedIcons[device.deviceName] = icon
+    pinnedIcons[device.key] = icon
 }
 
 /// Launch at login through the bundled helper (Contents/Library/LoginItems), the same
@@ -628,6 +637,7 @@ final class Scheduler {
     func start() {
         let interval = TimeInterval(60 * max(updateInterval, 1))
         every(300) { batteryAlert() }
+        every(60) { bindDeviceSettings() }
         every(interval) {
             if widgetInterval != -1 && AirBatteryModel.takeWidgetReloadNeeded() { WidgetCenter.shared.reloadAllTimelines() }
         }

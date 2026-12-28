@@ -13,6 +13,17 @@ import Sparkle
 // automatically: nothing is checked before they agree, or click Check for Updates.
 let updatesEnabled = true
 
+/// Offers beta versions (items of the feed's "beta" channel) to those who asked for them.
+/// Everyone gets the other versions, betas' users included.
+final class UpdateChannels: NSObject, SPUUpdaterDelegate {
+    static let shared = UpdateChannels()
+    static let betaKey = "betaUpdates"
+
+    func allowedChannels(for updater: SPUUpdater) -> Set<String> {
+        return ud.bool(forKey: Self.betaKey) ? ["beta"] : []
+    }
+}
+
 // This view model class publishes when new updates can be checked by the user
 final class CheckForUpdatesViewModel: ObservableObject {
     @Published var canCheckForUpdates = false
@@ -44,12 +55,18 @@ struct CheckForUpdatesView: View {
 
 struct UpdaterSettingsView: View {
     private let updater: SPUUpdater
+    /// Updates can't be installed: no beta choice then, its row makes room for the notice. With
+    /// both, the General page could get too tall for the window, which then stays blank
+    /// (COMPAT note 18).
+    private let isBlocked: Bool
+    @AppStorage(UpdateChannels.betaKey) private var betaUpdates = false
     
     @State private var automaticallyChecksForUpdates: Bool
     @State private var automaticallyDownloadsUpdates: Bool
     
-    init(updater: SPUUpdater) {
+    init(updater: SPUUpdater, isBlocked: Bool = false) {
         self.updater = updater
+        self.isBlocked = isBlocked
         self.automaticallyChecksForUpdates = updater.automaticallyChecksForUpdates
         self.automaticallyDownloadsUpdates = updater.automaticallyDownloadsUpdates
     }
@@ -65,6 +82,12 @@ struct UpdaterSettingsView: View {
             .onChange(of: automaticallyDownloadsUpdates) { newValue in
                 updater.automaticallyDownloadsUpdates = newValue
             }
+        if !isBlocked {
+            Divider().opacity(0.5)
+            SToggle("Receive beta versions", isOn: $betaUpdates,
+                    tips: "Beta versions bring new features earlier, but are less tested. If you turn this off, you keep the version you have until the next final version.")
+                .onChange(of: betaUpdates) { _ in updater.resetUpdateCycleAfterShortDelay() }
+        }
     }
 }
 

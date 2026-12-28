@@ -136,7 +136,7 @@ struct HelpSnapshot {
         facts.searchBluetooth = ud.object(forKey: "readBTDevice") as? Bool ?? true
         facts.searchMoreBT = ud.object(forKey: "readBTHID") as? Bool ?? true
         facts.searchMoreBLE = ud.bool(forKey: "readBLEDevice")
-        facts.allowlist = ud.bool(forKey: "whitelistMode")
+        facts.allowlist = AirBatteryModel.rules.blocksNew
         facts.nearcastOn = ud.bool(forKey: "nearCast")
         facts.nearcastGroup = Nearcast.normalize(ud.string(forKey: "ncGroupID") ?? "") != nil
         facts.macs = macs
@@ -160,10 +160,14 @@ struct HelpSnapshot {
         facts.hidden = names.filter { name in
             hiddenNames.containsDeviceName(name) || known.contains { $0.isHidden && $0.deviceName == name }
         }
-        facts.blocked = names.filter { AirBatteryModel.checkIfBlocked(name: $0) }
+        // A blocked device isn't read: Settings › Devices still knows what it is
+        let choices = AirBatteryModel.deviceChoices().filter { $0.source != .nearcast }
+        let blockedByChoice = choices.filter { $0.isBlocked && !$0.isNew && HelpSnapshot.kind(ofType: $0.type) == kind }
+        facts.blocked = unique(names.filter { DeviceVisibility.isBlocked($0) } + blockedByChoice.map(\.name))
         // Hidden devices are only left out of this Mac's own list, not of the Nearcast ones
         let listed = (kind == .mac ? [] : hiddenNames) + (facts.allowlist ? [] : DeviceVisibility.blockedNames)
         let recognized = devices.map(\.deviceName) + system.filter { self.kind(of: $0) != nil }.map(\.name)
+            + choices.filter { HelpSnapshot.kind(ofType: $0.type) != nil }.map(\.name)
         facts.unmatched = unique(listed.filter { !recognized.containsDeviceName($0) })
 
         switch kind {
@@ -194,20 +198,25 @@ struct HelpSnapshot {
     }
 }
 
-/// The hidden devices and the blocklist, by name as everywhere in the app. Kept in one place:
-/// these lists are due to move to permanent identifiers (#56).
+/// The hidden and the blocked devices, kept by permanent identifier and shown here by name.
 enum DeviceVisibility {
-    static var hiddenNames: [String] { return ud.stringArray(forKey: "blackList") ?? [] }
-    static var blockedNames: [String] { return ud.stringArray(forKey: "blockedDevices") ?? [] }
+    static var hiddenNames: [String] { return AirBatteryModel.DeviceList.hidden.refs.map(\.name) }
+    static var blockedNames: [String] { return AirBatteryModel.rules.rules.filter(\.isBlocked).map(\.name) }
 
-    /// Shows these devices again: no longer hidden, and accepted by the blocklist or allowlist.
+    static func isBlocked(_ name: String) -> Bool {
+        return !AirBatteryModel.rules.blockedTargets(named: name, among: AirBatteryModel.Devices.map(\.target)).isEmpty
+    }
+
+    /// Shows these devices again: neither hidden nor blocked.
     static func show(_ names: [String]) {
-        ud.set(hiddenNames.filter { !names.containsDeviceName($0) }, forKey: "blackList")
-        if ud.bool(forKey: "whitelistMode") {
-            ud.set(blockedNames + names.filter { !blockedNames.containsDeviceName($0) }, forKey: "blockedDevices")
-        } else {
-            ud.set(blockedNames.filter { !names.containsDeviceName($0) }, forKey: "blockedDevices")
+        let hidden = AirBatteryModel.DeviceList.hidden
+        hidden.save(hidden.refs.filter { !names.containsDeviceName($0.name) })
+        let devices = AirBatteryModel.Devices.map(\.target)
+        var rules = AirBatteryModel.rules
+        for name in names {
+            for target in rules.blockedTargets(named: name, among: devices) { rules.set(target, blocked: false) }
         }
+        AirBatteryModel.save(rules)
         for var device in AirBatteryModel.Devices where device.isHidden && names.containsDeviceName(device.deviceName) {
             device.isHidden = false
             AirBatteryModel.updateDevice(device)

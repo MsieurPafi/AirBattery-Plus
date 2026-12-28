@@ -179,29 +179,6 @@
         }
       }
     },
-    "Add to List": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ajouter à la liste"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "添加到列表"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "新增到列表"
-          }
-        }
-      }
-    },
     "After installation, you can run \"abtp\" in your terminal to list all devices.": {
       "extractionState": "manual",
       "localizations": {
@@ -362,29 +339,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "AirBattery Plus 只會連線在此處授權的裝置。請僅配對您自己的 iPhone 或 iPad；裝置上可能會顯示一次系統配對請求。"
-          }
-        }
-      }
-    },
-    "Allowlist Mode": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode liste d'autorisation"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "白名单模式"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "白名單模式"
           }
         }
       }
@@ -691,29 +645,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Batterie : la plus faible d'abord"
-          }
-        }
-      }
-    },
-    "Blocklist": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Liste de blocage"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "屏蔽设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "遮蔽裝置"
           }
         }
       }
@@ -2615,29 +2546,6 @@
         }
       }
     },
-    "Only the following devices will be showed": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seuls les appareils suivants sont affichés"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus 仅会显示下列设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus 僅會顯示下列裝置"
-          }
-        }
-      }
-    },
     "Open": {
       "localizations": {
         "fr": {
@@ -3458,29 +3366,6 @@
         }
       }
     },
-    "The following devices will be ignored": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les appareils suivants sont ignorés"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus 将会忽略下列设备"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AirBattery Plus 將會忽略下列裝置"
-          }
-        }
-      }
-    },
     "The previous connection is still closing. Wait a moment and retry.": {
       "extractionState": "manual",
       "localizations": {
@@ -4068,6 +3953,226 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS met en quarantaine les apps téléchargées avec un navigateur, ce qui bloque la mise à jour d'une app non notarisée. Copiez la commande, lancez-la une fois dans le Terminal, puis relancez AirBattery Plus."
+          }
+        }
+      }
+    },
+    "Devices": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appareils"
+          }
+        }
+      }
+    },
+    "New Devices": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveaux appareils"
+          }
+        }
+      }
+    },
+    "Show Them": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les afficher"
+          }
+        }
+      }
+    },
+    "Block Them": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les bloquer"
+          }
+        }
+      }
+    },
+    "A new device stays blocked until you turn it on here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un nouvel appareil reste bloqué tant que vous ne l’activez pas ici."
+          }
+        }
+      }
+    },
+    "Every device found is shown. Turn off the ones you don't want.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout appareil trouvé est affiché. Désactivez ceux que vous ne voulez pas."
+          }
+        }
+      }
+    },
+    "No devices yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun appareil pour l’instant"
+          }
+        }
+      }
+    },
+    "Also Allow by Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser aussi par nom"
+          }
+        }
+      }
+    },
+    "Also Block by Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer aussi par nom"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer"
+          }
+        }
+      }
+    },
+    "Exact Device Name": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom exact de l’appareil"
+          }
+        }
+      }
+    },
+    "New, blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau, bloqué"
+          }
+        }
+      }
+    },
+    "Blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqué"
+          }
+        }
+      }
+    },
+    "Seen just now": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vu à l’instant"
+          }
+        }
+      }
+    },
+    "Seen %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vu %@"
+          }
+        }
+      }
+    },
+    "Block": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloquer"
+          }
+        }
+      }
+    },
+    "Kept at the bottom of this menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rangé en bas de ce menu"
+          }
+        }
+      }
+    },
+    "Ignored everywhere. Show it again in Settings › Devices": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré partout. Se réactive dans Réglages › Appareils"
+          }
+        }
+      }
+    },
+    "Receive beta versions": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recevoir les versions bêta"
+          }
+        }
+      }
+    },
+    "Beta versions bring new features earlier, but are less tested. If you turn this off, you keep the version you have until the next final version.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les versions bêta apportent les nouveautés plus tôt, mais sont moins testées. Si vous désactivez ce réglage, vous gardez votre version jusqu’à la prochaine version finale."
           }
         }
       }

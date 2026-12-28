@@ -154,23 +154,6 @@
         }
       }
     },
-    "Allowlist mode is on": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Allowlist mode is on"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le mode liste d’autorisation est activé"
-          }
-        }
-      }
-    },
     "Also hidden or blocked: %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1259,23 +1242,6 @@
         }
       }
     },
-    "Only the devices you listed are shown.": {
-      "extractionState": "manual",
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Only the devices you listed are shown."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seuls les appareils de votre liste sont affichés."
-          }
-        }
-      }
-    },
     "Open AirBattery Plus on the other Mac, with the same group code and on the same network.": {
       "extractionState": "manual",
       "localizations": {
@@ -2105,6 +2071,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS voit la connexion, mais aucune source ne connaît le niveau."
+          }
+        }
+      }
+    },
+    "New devices are blocked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New devices are blocked"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux appareils sont bloqués"
+          }
+        }
+      }
+    },
+    "Turn on the ones you want in Settings › Devices.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on the ones you want in Settings › Devices."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez ceux que vous voulez dans Réglages › Appareils."
           }
         }
       }

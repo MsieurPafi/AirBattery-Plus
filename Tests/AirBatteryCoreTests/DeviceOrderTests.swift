@@ -7,6 +7,8 @@ private struct Item: ListedDevice, Equatable {
     var deviceName: String
     var batteryLevel: Int
     var parentName = ""
+    var stableID: String? = nil
+    var parentID: String? = nil
 }
 
 final class DeviceOrderTests: XCTestCase {
@@ -28,6 +30,20 @@ final class DeviceOrderTests: XCTestCase {
         XCTAssertEqual(nested, [iPhone, watch, oldIPhone])
         let sorted = DeviceOrder.sorted([mac] + nested, order: "levelDesc", thisMac: "MacBook Pro")
         XCTAssertEqual(names(sorted), ["MacBook Pro 77", "iPhone 90", "Apple Watch 93", "iPhone 85"])
+    }
+
+    func testChildrenFollowTheirParentByIdentifier() {
+        var first = iPhone, second = oldIPhone, watch = watch
+        first.stableID = "a"; second.stableID = "b"
+        watch.parentID = "b"
+        let nested = DeviceOrder.nested([first, watch, second], thisMac: "MacBook Pro")
+        XCTAssertEqual(nested, [first, second, watch])
+        XCTAssertTrue(DeviceOrder.isNested(2, in: nested))
+        XCTAssertEqual(DeviceOrder.sorted(nested, order: "levelAsc", thisMac: nil), [second, watch, first])
+        // Its iPhone isn't listed: not under the other one
+        let alone = DeviceOrder.nested([watch, first], thisMac: nil)
+        XCTAssertEqual(alone, [first, watch])
+        XCTAssertFalse(DeviceOrder.isNested(1, in: alone))
     }
 
     func testOrphanChildIsKept() {

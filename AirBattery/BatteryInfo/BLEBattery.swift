@@ -282,7 +282,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
         let batteryService = CBUUID(string: "180F")
         for peripheral in centralManager.retrieveConnectedPeripherals(withServices: [batteryService]) {
             let identifier = peripheral.identifier
-            guard let name = peripheral.name, !AirBatteryModel.checkIfBlocked(name: name) else { continue }
+            guard let name = peripheral.name, !isBlocked(peripheral, name) else { continue }
             if isIOSConnection(identifier) || otherAppleDevices.contains(identifier) { continue }
             if let device = AirBatteryModel.getByName(name) {
                 // Another source (IOKit, system_profiler, logs) already reports this device.
@@ -399,18 +399,18 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
         var get = false
         let now = Double(Date().timeIntervalSince1970)
         if let deviceName = peripheral.name{
-            if AirBatteryModel.checkIfBlocked(name: deviceName) { return }
             if let data = advertisementData[CBAdvertisementDataManufacturerDataKey] as? Data, data.count > 0 {
                 if data[0] != 76 {
                     //获取非Apple的普通BLE设备数据
-                    if readBLEDevice && !knownNonBatteryPeripherals.contains(peripheral.identifier) {
+                    if readBLEDevice && !knownNonBatteryPeripherals.contains(peripheral.identifier) && !isBlocked(peripheral, deviceName) {
                         if let device = AirBatteryModel.getByName(deviceName) {
                             if now - device.lastUpdate > refreshAge { get = true } } else { get = true }
                     }
                 } else {
                     if data.count > 2 {
                         //获取ios个人热点广播数据
-                        if [16, 12].contains(data[2]) && !otherAppleDevices.contains(peripheral.identifier) && ideviceOverBLE {
+                        if [16, 12].contains(data[2]) && !otherAppleDevices.contains(peripheral.identifier) && ideviceOverBLE
+                            && !isBlocked(peripheral, deviceName, type: iosType(deviceName), note: iosConnectionPolicy.isAuthorized(peripheral.identifier)) {
                             updateIOSDevice(peripheral, name: deviceName, rssi: RSSI.intValue)
                             if iosConnectionPolicy.isAuthorized(peripheral.identifier) {
                                 if let device = AirBatteryModel.getByID(peripheral.identifier.uuidString) {
@@ -547,7 +547,9 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
                     //if level < lastLevel { charging = 0 }
                 }
                 bleDevicesLevel[deviceName] = data[0]
-                if var device = AirBatteryModel.getByName(deviceName) {
+                if var device = AirBatteryModel.getListed(id: identifier.uuidString, name: deviceName, type: isIOSConnection ? iosType(deviceName) : getType(deviceName)) {
+                    // Renamed. A name from another source (USB, logs) stays: Bluetooth's may be older.
+                    if device.deviceID == identifier.uuidString { device.deviceName = deviceName }
                     // Keep the UDID of an iPhone or iPad also read over USB or Wi-Fi: that source
                     // finds it by this ID, and would otherwise re-read it every 15 s.
                     if !isIOSConnection { device.deviceID = peripheral.identifier.uuidString }
@@ -584,7 +586,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
             // its icon. Kept when the device isn't listed yet: the battery level adds it.
             if isIOSConnection, let model = characteristic.value?.ascii(), let deviceName = peripheral.name {
                 iosModels[deviceName] = model
-                if var device = AirBatteryModel.getByName(deviceName), device.deviceModel != model {
+                if var device = AirBatteryModel.getKnown(id: identifier.uuidString, name: deviceName), device.deviceModel != model {
                     device.deviceType = iosType(deviceName)
                     device.deviceModel = model
                     AirBatteryModel.updateDevice(device)
@@ -744,7 +746,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
     func applyReportedModel(_ name: String, _ identifier: UUID) {
         guard bleDevicesVendor[name] == "Apple Inc.", let model = bleDevicesModel[name] else { return }
         if model.contains("Watch") { otherAppleDevices.insert(identifier) }
-        guard var device = AirBatteryModel.getByName(name), device.deviceModel != model else { return }
+        guard var device = AirBatteryModel.getKnown(id: identifier.uuidString, name: name), device.deviceModel != model else { return }
         device.deviceType = model.replacingOccurrences(of: ",", with: "").replacingOccurrences(of: "\\d", with: "", options: .regularExpression, range: nil)
         device.deviceModel = model
         device.lastUpdate = Date().timeIntervalSince1970
@@ -758,6 +760,10 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
         return name.lowercased().contains("ipad") ? "iPad" : "iPhone"
     }
 
+    private func isBlocked(_ peripheral: CBPeripheral, _ name: String, type: @autoclosure () -> String? = nil, note: Bool = true) -> Bool {
+        return AirBatteryModel.checkIfBlocked(name: name, id: peripheral.identifier.uuidString, type: note ? type() ?? getType(name) : nil)
+    }
+
     func getType(_ name: String) -> String {
         let device = SPBluetoothDataModel.shared.connectedDevices.first { $0.name == name }
         return device?.info["device_minorType"] as? String ?? "general_bt"
@@ -765,7 +771,7 @@ class BLEBattery: NSObject, ObservableObject, CBCentralManagerDelegate, CBPeriph
     
     func getAirpods(peripheral: CBPeripheral, data: Data, messageType: String) {
         guard let name = peripheral.name else { return }
-        if AirBatteryModel.checkIfBlocked(name: name) { return }
+        if isBlocked(peripheral, name, type: "ap_case") { return }
         
         if var deviceName = peripheral.name{
             //NSLog("AirPods: \(messageType) message [\(data.hexEncodedString())]")

@@ -24,7 +24,7 @@ Use **Discover iOS devices via Bluetooth** and authorize it in **Manage** (iPhon
 Turn on **Discover more BT devices**, then disconnect and reconnect the accessory. If it's still missing, try **Discover more BLE devices** (beta).
 
 **A device that isn't mine asks to pair.**
-It was found by **Discover more BLE devices**. Decline, then hide that device or add it to the blocklist.
+It was found by **Discover more BLE devices**. Decline, then block that device in **Settings › Devices**.
 
 **There's a ⚠️ next to a device.**
 It hasn't reported for more than ten minutes: it may be off, asleep or out of range.

@@ -11,6 +11,7 @@ import IOBluetooth
 
 class BTDBattery {
     var scanTimer: Timer?
+    /// Addresses of the devices read in the logs. Not names: two devices may have the same one.
     static var allDevices = [String]()
     @AppStorage("readBTHID") var readBTHID = true
     
@@ -25,10 +26,10 @@ class BTDBattery {
         Thread.detachNewThread {
             if self.readBTHID {
                 if longScan { BTDBattery.getOtherDevice(last: "2h", timeout: 25) }
-                let connects = BTDBattery.getConnected()
-                let names = BTDBattery.allDevices.filter({ connects.contains($0) })
-                for name in names {
-                    if var device = AirBatteryModel.getByName(name) {
+                for (name, address) in BTDBattery.getConnected() where BTDBattery.allDevices.contains(address) {
+                    if var device = AirBatteryModel.getKnown(id: address, name: name) {
+                        // Renamed since the last log line
+                        if device.deviceID == address, !name.isEmpty { device.deviceName = name }
                         device.lastUpdate = Date().timeIntervalSince1970
                         AirBatteryModel.updateDevice(device)
                     }
@@ -37,23 +38,21 @@ class BTDBattery {
         }
     }
     
-    static func getConnected(mac: Bool = false) -> [String]{
+    static func getConnected() -> [(name: String, address: String)] {
         // Called from background threads: IOBluetooth objects stay on the main thread
         return onMainThread {
-            guard var bluetoothDevices = IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice] else { return [] }
-            bluetoothDevices = bluetoothDevices.filter({ $0.isConnected() })
-            if mac {
-                let devices = bluetoothDevices.map({ ($0.addressString ?? "").uppercased().replacingOccurrences(of: "-", with: ":") })
-                return devices.filter({ $0 != "" })
+            guard let devices = IOBluetoothDevice.pairedDevices() as? [IOBluetoothDevice] else { return [] }
+            return devices.compactMap { device in
+                guard device.isConnected(), let address = device.addressString, !address.isEmpty else { return nil }
+                return (device.name ?? "", DeviceIdentity.normalizedID(address))
             }
-            return bluetoothDevices.map({ $0.name ?? "" }).filter({ $0 != "" })
         }
     }
     
     static func getOtherDevice(last: String = "10m", timeout: Int = 0) {
         let parent = ud.string(forKey: "deviceName") ?? "Mac"
         guard let result = process(path: "/bin/bash", arguments: ["\(Bundle.main.resourcePath!)/logReader.sh", "mac", last], timeout: timeout) else { return }
-        let connected = getConnected(mac: true)
+        let connected = getConnected().map { $0.address }
         var list = [[String : Any]]()
         let devices = result.components(separatedBy: "\n")
         for device in devices {
@@ -83,10 +82,10 @@ class BTDBattery {
             let status = statusText == "+" ? 1 : 0
             if name == "" { name = "\(type) (\(mac))" }
             if connected.contains(mac) {
-                if let index = allDevices.firstIndex(of: name) { allDevices[index] = name } else { allDevices.append(name) }
+                if !allDevices.contains(mac) { allDevices.append(mac) }
                 AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date().timeIntervalSince1970, realUpdate: isoFormatter.date(from: time)?.timeIntervalSince1970 ?? 0.0))
             }/* else {
-                if let index = allDevices.firstIndex(of: name) { allDevices.remove(at: index) }
+                if let index = allDevices.firstIndex(of: mac) { allDevices.remove(at: index) }
                 AirBatteryModel.updateDevice(Device(deviceID: mac, deviceType: type, deviceName: name, batteryLevel: min(100, max(0, level)), isCharging: status, parentName: parent, lastUpdate: Date(timeIntervalSince1970: 0).timeIntervalSince1970))
             }*/
         }

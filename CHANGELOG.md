@@ -6,10 +6,23 @@ Changes in this fork compared with the official [AirBattery](https://github.com/
 
 ### New
 
+- **Beta versions, if you want them**: Settings › General › **Receive beta versions** (off by default).
 - **"Why isn't my device showing?"** (the **?** in the menu, or **Settings › General › Help**): choose a kind of device, and the app checks the usual causes and offers a fix for each.
 - **Bug reports prepared by the app**, with names, addresses and identifiers hidden. Nothing is sent: you read the report, then copy or save it.
 - **Welcome window on a first launch**: what to look for, what macOS will ask and why, and how to add an iPhone, an Apple Watch or an Apple Pencil. macOS's permission requests now come after it.
 - **"What's New" window**, once, after a big update.
+
+### Changes
+
+- **The Blocklist page is now "Devices"**: one switch per device instead of names to type, and a choice for new devices, shown or blocked, which replaces **Allowlist Mode**. The eye button in the menu now offers **Hide** or **Block**. Existing lists are kept.
+- **Renaming a device no longer loses its settings**: alerts, pinned and hidden devices, and the single device widget now follow the device, not its name. Existing settings are kept.
+- **Two devices with the same name each have their own row**, and an Apple Watch stays under its own iPhone.
+- **`abtp --json` gives each device a permanent `id`**, which stays the same when the device is renamed.
+
+## 1.15.0 — 2026-12-27 (pre-release)
+
+### New
+
 - **Game controllers show their battery** (tested with a DualSense): macOS shows them as connected but gives their battery only through its game controller framework, which the app now reads.
 
 ### Changes

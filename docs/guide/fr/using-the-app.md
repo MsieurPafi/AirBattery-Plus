@@ -20,12 +20,15 @@ Survolez un appareil de la liste pour voir quand il s'est manifesté pour la der
 
 - 🔔 **Alerte de batterie** : recevez une notification quand l'appareil passe sous un seuil (20 % par défaut) ou se charge au-dessus d'un autre (80 % par défaut). Cliquez de nouveau sur la cloche pour changer les seuils, activer ou désactiver chaque alerte, ou supprimer l'alerte. Une notification peut être reportée de 30 minutes.
 - 📌 **Épingler** : l'appareil a sa propre icône dans la barre des menus, avec sa batterie.
-- 📋 **Copier** : copie le nom de l'appareil, par exemple pour l'ajouter à la liste de blocage.
-- 👁 **Masquer** : l'appareil passe dans la section des appareils masqués, en bas de la liste. Cliquez dessus à cet endroit pour l'afficher de nouveau.
+- 📋 **Copier** : copie le nom de l'appareil.
+- 👁 **Masquer ou bloquer** : voir plus bas.
 
 ### Masquer un appareil
 
-Les appareils masqués sont rangés dans **Réglages › Liste de blocage**. Pour n'afficher au contraire que certains appareils, activez **Mode liste d'autorisation** à cet endroit et ajoutez leurs noms.
+Cliquez sur l'œil, puis :
+
+- **Masquer** : l'appareil passe dans la section des appareils masqués, en bas du menu. Cliquez dessus à cet endroit pour l'afficher de nouveau.
+- **Bloquer** : l'appareil est ignoré partout. Réactivez-le dans **Réglages › Appareils** (voir [Réglages](settings.md#appareils)), où vous pouvez aussi bloquer tous les nouveaux appareils.
 
 ## Ordre de la liste
 
