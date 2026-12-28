@@ -1857,3 +1857,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.swift`, `ContentView.swift`, `SettingsView.swift`, guides `command-line.md` et `settings.md` (EN et FR). Un rebase passe commit par commit et peut en montrer d'autres (traductions, JOURNAL). Vérifier aussi que ses lignes du CHANGELOG restent sous « Unreleased ».
 
 **Prochaine étape :** PR une fois la #98 et l'aide fusionnées.
+
+### Suite : PR préparée (2026-12-28)
+
+- `git rebase --onto origin/main 4f9d045 feat/unified-ui`, avec `main` @ `99de6a9` (#98 et #99 fusionnées). Seul conflit : JOURNAL, tout gardé. `HelpFacts.swift` identique à `main`. Ancienne pointe : `backup/unified-ui-7468b56`.
+- **Vérifié :** build Debug signé, 120 tests, `ci-checks.sh`. Écrans d'aide de la #99 refaits en images avec des faits simulés (attente d'une réponse, niveau pas encore reçu, autre Mac, appareil bloqué), français et anglais, clair et sombre : rien de coupé.
+- **Pas testé dans l'app :** les clics, dont « Afficher » puis la relecture après un déblocage.
+- `feat/personalization` part toujours de `a5d4fd1` : la commande donnée plus haut ne change pas.
