@@ -51,9 +51,16 @@ struct DeviceRules: Equatable {
 
     func isBlocked(_ target: EntryTarget) -> Bool { return rule(for: target)?.isBlocked ?? blocksNew }
 
-    /// The user's choice for a whole device. Replaces the rules of its parts.
-    mutating func set(_ target: EntryTarget, blocked: Bool) {
+    /// The user's choice for a whole device. Replaces the rules of its parts. A rule that only has
+    /// a name may also hold for other devices: those in `known` keep it, as their own.
+    mutating func set(_ target: EntryTarget, blocked: Bool, known: [EntryTarget] = []) {
         let whole = target.whole
+        if let id = whole.id {
+            for other in known.map({ $0.whole }) where other.id != nil && other.id != id {
+                guard let rule = rule(for: other), rule.stableID == nil, rule.matches(whole) else { continue }
+                rules.append(DeviceRule(name: other.name, stableID: other.id, isBlocked: rule.isBlocked))
+            }
+        }
         rules.removeAll { rule in
             if rule.matches(whole) { return true }
             let part = EntryTarget(name: rule.name, id: rule.stableID).whole
@@ -154,6 +161,15 @@ struct DeviceChoice: Identifiable, Equatable {
         for (sightings, source) in [(nearby, Source.nearby), (remote, .nearcast)] {
             for sighting in sightings {
                 let name = DevicePart.wholeName(sighting.device.name)
+                // Known, and renamed since it was blocked: the registry only follows devices that are read
+                let alias = DeviceIdentity.normalizedID(DevicePart.split(sighting.device).id)
+                if source == .nearby, let record = records.first(where: { $0.aliases.contains(alias) }),
+                   let index = rows.firstIndex(where: { $0.id == record.id }) {
+                    if sighting.lastSeen > rows[index].lastSeen {
+                        rows[index] = choice(id: record.id, name: name, type: record.type, model: record.model, source: .known, lastSeen: sighting.lastSeen)
+                    }
+                    continue
+                }
                 if rows.contains(where: { DeviceIdentity.sameName($0.name, name) }) { continue }
                 rows.append(choice(id: "\(source):\(name)", name: name, type: sighting.device.type, model: sighting.device.model, source: source, lastSeen: sighting.lastSeen))
             }

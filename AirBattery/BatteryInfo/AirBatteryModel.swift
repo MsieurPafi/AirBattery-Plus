@@ -222,9 +222,12 @@ class AirBatteryModel {
         ud.set(rules.blocksNew, forKey: "whitelistMode")
     }
 
+    /// Every device in the registry, listed or not.
+    private static var knownTargets: [EntryTarget] { return registry?.records.map { EntryTarget(name: $0.name, id: $0.id) } ?? [] }
+
     static func setBlocked(_ target: EntryTarget, _ blocked: Bool) {
         var rules = self.rules
-        rules.set(target, blocked: blocked)
+        rules.set(target, blocked: blocked, known: knownTargets)
         save(rules)
     }
 
@@ -245,7 +248,7 @@ class AirBatteryModel {
     static func bindRules() {
         guard let registry = registry else { return }
         let rules = self.rules
-        let bound = rules.bound(to: registry.records.map { EntryTarget(name: $0.name, id: $0.id) }, isKnown: registry.isKnown, isOnlyOne: registry.isOnlyOneNamed)
+        let bound = rules.bound(to: knownTargets, isKnown: registry.isKnown, isOnlyOne: registry.isOnlyOneNamed)
         if bound != rules { save(bound) }
     }
 

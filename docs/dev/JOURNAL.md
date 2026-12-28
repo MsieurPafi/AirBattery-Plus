@@ -1783,3 +1783,10 @@ Une entrée par session, en ajout seulement. Une entrée fausse n'est jamais eff
 - `bindRules` ne passe pas `successor` : un iPhone bloqué ne transmet pas son blocage à celui de même nom qui le remplace.
 - Côme a essayé la page et « Masquer / Bloquer » dans le DMG 1.16.0-beta2 (2026-12-27) : bloquer un appareil puis le réactiver fonctionne. Ce DMG date d'avant les corrections de la #94.
 - **Limite :** quand deux iPhone ont le même nom, la fiche « non identifiée » lue en Bluetooth (D-034) a sa propre ligne dans la page.
+
+### Suite : corrections après relecture de la #98 (2026-12-28)
+
+- **Deux appareils de même nom, une ancienne règle par nom :** changer l'un changeait aussi l'autre. `DeviceRules.set` reçoit les appareils connus, et l'autre garde son choix par une règle à lui.
+- Appareil Bluetooth LE renommé pendant qu'il est bloqué : une seule ligne, avec le nouveau nom, et l'interrupteur agit bien sur lui.
+- Menu de l'œil : la ligne cachée est retrouvée par appareil, plus par position. `import Combine` manquant (deux avertissements).
+- **Non testé dans l'app.**

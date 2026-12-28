@@ -44,6 +44,34 @@ final class DeviceRulesTests: XCTestCase {
         XCTAssertEqual(bound.bound(to: [target("New", "a")], isKnown: { _ in true }, isOnlyOne: { _ in true }).legacyNames, ["New"])
     }
 
+    func testOneOfTwoDevicesWithTheSameName() {
+        let a = target("iPhone", "a"), b = target("iPhone", "b")
+        for blocksNew in [false, true] { // an older list holds both: blocked, then allowed
+            var rules = DeviceRules(saved: [], names: ["iPhone"], blocksNew: blocksNew)
+            rules.set(b, blocked: blocksNew, known: [a, b, target("Mouse", "m")])
+            XCTAssertEqual(rules.isBlocked(a), !blocksNew)
+            XCTAssertEqual(rules.isBlocked(b), blocksNew)
+            XCTAssertEqual(rules.rules.count, 2)
+            // Unchanged once saved with the list of names
+            XCTAssertEqual(DeviceRules(saved: rules.rules, names: rules.legacyNames, blocksNew: blocksNew), rules)
+        }
+    }
+
+    func testRenamedWhileBlocked() {
+        let record = DeviceRecord(id: "m", aliases: ["UUID"], name: "Mouse", type: "Mouse", lastSeen: 50)
+        var rules = DeviceRules(rules: [DeviceRule(name: "Mouse", stableID: "m", isBlocked: true)])
+        func rows(_ name: String, seen: Double) -> [DeviceChoice] {
+            let sighting = BlockedSightings.Sighting(device: DeviceSighting(id: "UUID", name: name, type: "general_bt"), lastSeen: seen)
+            return DeviceChoice.list(records: [record], nearby: [sighting], remote: [], parents: [:], rules: rules, now: 100)
+        }
+        let renamed = rows("MX", seen: 90)
+        XCTAssertEqual(renamed.map(\.name), ["MX"])
+        XCTAssertEqual(renamed.map(\.isBlocked), [true])
+        XCTAssertEqual(rows("Older", seen: 40).map(\.name), ["Mouse"])
+        rules.set(renamed[0].target, blocked: false)
+        XCTAssertFalse(rules.isBlocked(target("MX", "m")))
+    }
+
     func testAirPodsAreOneDevice() {
         var rules = DeviceRules()
         rules.set(target("AirPods 🄻🅁", "a:pods"), blocked: true)

@@ -629,7 +629,8 @@ struct popover: View {
                                                         case .block: AirBatteryModel.setBlocked(device.target, true)
                                                         case nil: return
                                                         }
-                                                        hidden.append(index)
+                                                        // The list may have been reloaded while the menu was open
+                                                        if let index = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(index) }
                                                         refreshPinnedBar()
                                                     }, label: {
                                                         Image("eye.slash.circle")
