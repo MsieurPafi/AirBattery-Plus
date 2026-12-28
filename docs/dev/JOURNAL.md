@@ -1891,3 +1891,41 @@ Conflits vus dans une fusion à blanc : `AirBatteryModel.swift`, `BugReportView.
 Branche locale jetable `test/1.16.0-beta3` (`dbb3a51`) : `a63a794` + numéros de version. `worktrees/personalization/build/AirBattery-Plus-1.16.0-beta3.dmg` (build 1153), SHA-256 `7a14ce405127fa21a35ffa04b227f41bdd830a88d1d034b86af9f8e8b3aee7d2`. Ni poussé, ni publié. Monté et contrôlé : app et widget 1153, signature, exigence de signature de la beta2 installée satisfaite, `abtp` présent, mêmes fichiers que la beta2, pas de mode démo. Copies de build désenregistrées : le widget enregistré est celui de `/Applications`.
 
 **Prochaine étape :** test du DMG par Côme, en réglant un petit widget par nom avant l'installation.
+
+## 2026-12-28 — Retours de la beta3 : widgets, survol, Dock (D-042 à D-044)
+
+**Contexte :** macOS 27.2.1 (26B131), Xcode 27.3 (27C47). Branche locale `feat/personalization`, depuis `bdb472b`. Feu vert de Côme sur les trois sujets.
+**Test de la beta3 par Côme :** étapes 4 à 10 validées. Étape 11 (appareil éteint, 20 min) en cours. Étape 12 impossible (pas de second Mac).
+
+**Causes trouvées (journaux de `chronod` et de l'app) :**
+- Petit widget vide avec la beta2 : la beta3 avait été installée avant (10:47), puis la beta2 remise (10:51). macOS refusait le rendu : `bundleStubNotSupported`, « Bundle version did not match; LaunchServices DB may need to be rebuilt ». Pas un défaut de l'app.
+- « Recherche : iPhone » avec la beta3 : données réécrites 2 s après l'ouverture (10:53:38), iPhone relu à 10:54:43, 7 s après le rechargement périodique, donc visible à 10:55:36. Sur les ouvertures du 27 et du 28, l'iPhone est relu entre 5 s et 2 min après.
+
+**Fait :** `5031980` widgets, `fd2fc53` survol, `a92c7d3` Dock, `0729ec6` documentation. La couleur du bouton « … » est dans le commit du Dock.
+
+**Échecs :**
+- Dock, première version fondée sur `isVisible` : une fenêtre qui sort du Dock n'est un instant ni visible ni réduite, l'app repassait en arrière-plan et perdait le clavier. Corrigé en suivant les fenêtres de l'ouverture à la fermeture.
+- Passage au mode « Aucun » avec les Réglages ouverts : fenêtre envoyée derrière ; réactiver l'app aussitôt ne fait rien, il faut attendre (0,2 s).
+- `Menu` en `.borderlessButton` ignore la couleur de son icône ; `.button` + `.plain` la respecte (macOS 13 et plus).
+- Outil de test : fermer un menu dès `didBeginTracking` empêche SwiftUI de le rouvrir ; le fermer 0,4 s après. Le pointeur réel au-dessus de la fenêtre de test change la ligne survolée. Le rapport `AirBattery Plus-2026-12-28-111950.ips` vient de cette copie (fenêtre créée hors du fil principal), pas de l'app.
+
+**Testé :** 122 tests, build Debug. Copie jetable (autre bundle ID, faux appareils) :
+- widgets : niveaux gardés avec leur heure, retirés à 20 min, « – » ensuite ; menu et `abtp` sans ces niveaux ; appareil masqué ou bloqué non proposé ; appareil Nearcast gardé ; un seul signal de retour pour deux lectures ;
+- menu : captures claires et sombres, menu identique par « … » et par clic droit, 8 ouvertures sur 8 ;
+- Dock : ouverture, deux fenêtres, fermeture, réduction, retour, réouverture immédiate, ⌘H, changement de mode ; clavier et premier plan relevés à chaque étape.
+
+**Non testé :** vrais widgets posés, vrai Nearcast, icône vue dans le Dock et ⌘-Tab, vrai clic sur cette icône, VoiceOver, macOS 12 à 26.
+**Testé sur appareil réel :** non.
+
+### DMG d'essai 1.16.0-beta4, avec la PR #94
+
+Branche locale jetable `test/1.16.0-beta4` (`10a69d5`) : `0729ec6` + fusion de `7c177e6` (tête de la PR #94, déjà fusionnée dans `main`) + numéros de version. `worktrees/personalization/build/AirBattery-Plus-1.16.0-beta4.dmg` (build 1154), SHA-256 `192469da0ce6ed06184503c1c825ea0e9278b50cba0fe5790fdea9f6b89b5f16`. Ni poussé, ni publié. 127 tests, `ci-checks.sh`, builds Debug et Release sur cette branche. App et widget 1154, signature, exigence de signature de la beta3 installée satisfaite, mêmes fichiers que la beta3. Essai des widgets refait sur le code fusionné.
+
+**À reporter dans les vraies branches, quand elles passeront sur `main` :**
+- `AirBatteryModel.updateDevice` : garder à la fois l'identité d'un appareil Magic lu sans adresse (#94) et le signal `deviceReturned` (D-042).
+- `command-line.md` EN et FR : `realName` (D-039) et l'`id` propre à chaque Mac (#94), les deux phrases.
+- Changelog : retirer d'*Unreleased* ce qui est sorti en 1.15.0 (manettes, appareils liés, assistant de démarrage).
+- `bindRules` : rien à changer, il ne passe pas `successor` ; ne pas l'ajouter (un iPhone bloqué ferait bloquer celui de même nom dont on se sert).
+
+**Reste à décider :** un iPhone remplacé par un neuf de même nom transmet ses alertes et son épingle (#94), mais pas son nom et son icône choisis, sa place dans « Mon ordre », ni son choix dans un widget.
+**Prochaine étape :** test du DMG par Côme.
