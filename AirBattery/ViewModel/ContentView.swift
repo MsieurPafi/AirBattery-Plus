@@ -320,10 +320,6 @@ struct popover: View {
     @State private var allDevices = [Device]()
     @State private var hiddenDevices = AirBatteryModel.getBlackList()
     @State private var overReloadButton = false
-    @State private var overCopyButton = false
-    @State private var overHideButton = false
-    @State private var overAlertButton = false
-    @State private var overPinButton = false
     @State private var overInfoButton = false
     @State private var overQuitButton = false
     @State private var overSettButton = false
@@ -516,6 +512,7 @@ struct popover: View {
                                         .frame(width: 22, height: 22, alignment: .center)
                                     HStack(spacing: 1) {
                                         Text("\(((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(allDevices[index].displayName)")
+                                            .lineLimit(1)
                                             .font(.system(size: 12))
                                             .foregroundColor(.blackWhite)
                                             .frame(height: 24, alignment: .center)
@@ -532,123 +529,9 @@ struct popover: View {
                                                 .offset(y: 0.2)
                                         }
                                     }.padding(.horizontal, 7)
-                                    Spacer()
-                                    if allDevices[index].hasBattery {
-                                        if overStack == index {
-                                            HStack(spacing: 3) {
-                                                if copied.key == allDevices[index].key {
-                                                    Text("Copied")
-                                                        .font(.system(size: 11, weight: .medium))
-                                                        .foregroundColor(.secondary)
-                                                } else if allDevices[index].deviceID == "@MacInternalBattery" {
-                                                    Text(allDevices[index].isCharging != 0 ? "Until Full:" : "Until Empty:")
-                                                        .font(.system(size: 11, weight: .medium))
-                                                        .foregroundColor(.secondary)
-                                                    Text(InternalBattery.status.timeLeft)
-                                                        .font(.system(size: 11, weight: .medium))
-                                                        .foregroundColor(.secondary)
-                                                } else {
-                                                    if allDevices[index].realUpdate != 0.0 {
-                                                        Text(String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - allDevices[index].realUpdate) / 60)))
-                                                            .font(.system(size: 11, weight: .medium))
-                                                            .foregroundColor(.secondary)
-                                                    } else {
-                                                        Text(String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - allDevices[index].lastUpdate) / 60)))
-                                                            .font(.system(size: 11, weight: .medium))
-                                                            .foregroundColor(.secondary)
-                                                    }
-                                                }
-                                                Spacer().frame(width: 1)
-                                                if !alertList.contains(allDevices[index].target) {
-                                                    Button(action: {
-                                                        btAlert.edit(allDevices[index]) { alertList = $0 }
-                                                    }, label: {
-                                                        Image("bell.circle")
-                                                            .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
-                                                            .foregroundColor(overAlertButton ? .accentColor : .secondary)
-                                                    })
-                                                    .buttonStyle(PlainButtonStyle())
-                                                    .onHover{ hovering in overAlertButton = hovering }
-                                                } else {
-                                                    Button(action: {
-                                                        btAlert.edit(allDevices[index]) { alertList = $0 }
-                                                    }, label: {
-                                                        Image("bell.circle.fill")
-                                                            .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
-                                                            .foregroundColor(overAlertButton ? .accentColor : .secondary)
-                                                    })
-                                                    .buttonStyle(PlainButtonStyle())
-                                                    .onHover{ hovering in overAlertButton = hovering }
-                                                }
-                                                if allDevices[index].deviceID != "@MacInternalBattery" {
-                                                    if !pinnedList.contains(allDevices[index].target) {
-                                                        Button(action: {
-                                                            pinnedList = togglePin(allDevices[index])
-                                                        }, label: {
-                                                            Image("pin.circle")
-                                                                .resizable().scaledToFit()
-                                                                .frame(width: 18, height: 18, alignment: .center)
-                                                                .foregroundColor(overPinButton ? .accentColor : .secondary)
-                                                        })
-                                                        .buttonStyle(PlainButtonStyle())
-                                                        .onHover{ hovering in overPinButton = hovering }
-                                                    } else {
-                                                        Button(action: {
-                                                            pinnedList = togglePin(allDevices[index])
-                                                        }, label: {
-                                                            Image("pin.circle.fill")
-                                                                .resizable().scaledToFit()
-                                                                .frame(width: 18, height: 18, alignment: .center)
-                                                                .foregroundColor(overPinButton ? .accentColor : .secondary)
-                                                        })
-                                                        .buttonStyle(PlainButtonStyle())
-                                                        .onHover{ hovering in overPinButton = hovering }
-                                                    }
-                                                }
-                                                if #available(macOS 14, *) {
-                                                    Button(action: {
-                                                        copied.copyName(of: allDevices[index])
-                                                    }, label: {
-                                                        Image("list.clipboard.fill.circle")
-                                                            .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
-                                                            .foregroundColor(overCopyButton ? .accentColor : .secondary)
-                                                    })
-                                                    .buttonStyle(PlainButtonStyle())
-                                                    .onHover{ hovering in overCopyButton = hovering }
-                                                }
-                                                
-                                                if allDevices[index].deviceID != "@MacInternalBattery" {
-                                                    Button(action: {
-                                                        let device = allDevices[index]
-                                                        switch HideMenu.choose(for: device) {
-                                                        case .hide: AirBatteryModel.DeviceList.hidden.add(device)
-                                                        case .block: AirBatteryModel.setBlocked(device.target, true)
-                                                        case nil: return
-                                                        }
-                                                        // The list may have been reloaded while the menu was open
-                                                        if let index = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(index) }
-                                                        refreshPinnedBar()
-                                                    }, label: {
-                                                        Image("eye.slash.circle")
-                                                            .resizable().scaledToFit()
-                                                            .frame(width: 18, height: 18, alignment: .center)
-                                                            .foregroundColor(overHideButton ? .accentColor : .secondary)
-                                                    })
-                                                    .buttonStyle(PlainButtonStyle())
-                                                    .onHover{ hovering in overHideButton = hovering }
-                                                }
-                                            }
-                                        } else {
-                                            Text("\(allDevices[index].batteryLevel)%")
-                                                .foregroundColor((allDevices[index].batteryLevel <= 10) ? Color.darkMyRed : .primary)
-                                                .font(.system(size: 11))
-                                            BatteryView(item: allDevices[index])
-                                                .scaleEffect(0.85)
-                                        }
-                                    }
+                                    Spacer(minLength: 0)
+                                    DeviceRowEnd(device: allDevices[index], isHovered: overStack == index, isCopied: copied.key == allDevices[index].key,
+                                                 menu: menu(for: allDevices[index]))
                                 }
                                 .padding(.vertical, 6)
                                 .padding(.horizontal, 10)
@@ -659,15 +542,7 @@ struct popover: View {
                                     overStackNC = -1
                                     if overStack != index { overStack = index }
                                 }
-                                .contextMenu {
-                                    DeviceMenu(device: allDevices[index], isPinned: pinnedList.contains(allDevices[index].target),
-                                               setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName) { device in
-                                        AirBatteryModel.DeviceList.hidden.add(device)
-                                        // The list may have changed while the menu was open
-                                        if let row = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(row) }
-                                        refreshPinnedBar()
-                                    }
-                                }
+                                .contextMenu { menu(for: allDevices[index]) }
                             }
                             if index != allDevices.count-1 && !DeviceOrder.isNested(index + 1, in: allDevices) { Divider() }
                         }
@@ -761,6 +636,19 @@ struct popover: View {
             }
         }
     }
+
+    private func menu(for device: Device) -> DeviceMenu {
+        return DeviceMenu(device: device, isPinned: pinnedList.contains(device.target),
+                          setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName) { device, choice in
+            switch choice {
+            case .hide: AirBatteryModel.DeviceList.hidden.add(device)
+            case .block: AirBatteryModel.setBlocked(device.target, true)
+            }
+            // The list may have changed while the menu was open
+            if let row = allDevices.firstIndex(where: { $0.key == device.key }) { hidden.append(row) }
+            refreshPinnedBar()
+        }
+    }
 }
 
 /// The device whose name was just copied: "Copied" replaces its last reading for 2 seconds.
@@ -785,9 +673,6 @@ struct nearcastView: View {
     @Binding var overStackNC: Int
     @StateObject private var copied = CopiedName()
     @State private var overStack = -1
-    @State private var overCopyButton = false
-    @State private var overAlertButton = false
-    @State private var overPinButton = false
     @State private var alertList = btAlert.saved
     @State private var pinnedList = AirBatteryModel.DeviceList.pinned.refs
     
@@ -807,6 +692,7 @@ struct nearcastView: View {
                             .frame(width: 22, height: 22, alignment: .center)
                         HStack(spacing: 1) {
                             Text("\(((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60) > 10 ? "⚠︎ " : "")\(devices[index].displayName)")
+                                .lineLimit(1)
                                 .font(.system(size: 12))
                                 .foregroundColor(.blackWhite)
                                 .frame(height: 24, alignment: .center)
@@ -824,92 +710,15 @@ struct nearcastView: View {
                                     .offset(y: 0.2)
                             }
                         }.padding(.horizontal, 7)
-                        if overStackNC == mainIndex && overStack == index {
-                            Spacer()
-                            HStack(spacing: 3) {
-                                Text(copied.key == devices[index].key ? "Copied".local : String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - devices[index].lastUpdate) / 60)))
-                                    .font(.system(size: 11))
-                                if devices[index].hasBattery {
-                                    Spacer().frame(width: 1)
-                                    if !alertList.contains(devices[index].target) {
-                                        Button(action: {
-                                            btAlert.edit(devices[index]) { alertList = $0 }
-                                        }, label: {
-                                            Image("bell.circle")
-                                                .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
-                                                .foregroundColor(overAlertButton ? .accentColor : .secondary)
-                                        })
-                                        .buttonStyle(PlainButtonStyle())
-                                        .onHover{ hovering in overAlertButton = hovering }
-                                    } else {
-                                        Button(action: {
-                                            btAlert.edit(devices[index]) { alertList = $0 }
-                                        }, label: {
-                                            Image("bell.circle.fill")
-                                                .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
-                                                .foregroundColor(overAlertButton ? .accentColor : .secondary)
-                                        })
-                                        .buttonStyle(PlainButtonStyle())
-                                        .onHover{ hovering in overAlertButton = hovering }
-                                    }
-                                    if !pinnedList.contains(devices[index].target) {
-                                        Button(action: {
-                                            pinnedList = togglePin(devices[index])
-                                        }, label: {
-                                            Image("pin.circle")
-                                                .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
-                                                .foregroundColor(overPinButton ? .accentColor : .secondary)
-                                        })
-                                        .buttonStyle(PlainButtonStyle())
-                                        .onHover{ hovering in overPinButton = hovering }
-                                    } else {
-                                        Button(action: {
-                                            pinnedList = togglePin(devices[index])
-                                        }, label: {
-                                            Image("pin.circle.fill")
-                                                .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
-                                                .foregroundColor(overPinButton ? .accentColor : .secondary)
-                                        })
-                                        .buttonStyle(PlainButtonStyle())
-                                        .onHover{ hovering in overPinButton = hovering }
-                                    }
-                                    if #available(macOS 14, *) {
-                                        Button(action: {
-                                            copied.copyName(of: devices[index])
-                                        }, label: {
-                                            Image("list.clipboard.fill.circle")
-                                                .resizable().scaledToFit()
-                                                .frame(width: 18, height: 18, alignment: .center)
-                                                .foregroundColor(overCopyButton ? .accentColor : .secondary)
-                                        })
-                                        .buttonStyle(PlainButtonStyle())
-                                        .onHover{ hovering in overCopyButton = hovering }
-                                    }
-                                }
-                            }
-                        } else {
-                            Spacer()
-                            if devices[index].hasBattery {
-                                Text("\(devices[index].batteryLevel)%")
-                                    .foregroundColor((devices[index].batteryLevel <= 10) ? Color.darkMyRed : .primary)
-                                    .font(.system(size: 11))
-                                BatteryView(item: devices[index])
-                                    .scaleEffect(0.85)
-                            }
-                        }
+                        Spacer(minLength: 0)
+                        DeviceRowEnd(device: devices[index], isHovered: overStackNC == mainIndex && overStack == index, isCopied: copied.key == devices[index].key,
+                                     menu: menu(for: devices[index]))
                     }
                     .padding(.vertical, 6)
                     .padding(.horizontal, 10)
                     // Clear the highlight when the cursor leaves (upstream #159).
                     .onHover{ hovering in overStack = hovering ? index : -1 }
-                    .contextMenu {
-                        DeviceMenu(device: devices[index], isPinned: pinnedList.contains(devices[index].target),
-                                   setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName)
-                    }
+                    .contextMenu { menu(for: devices[index]) }
                 }
                 .background((overStackNC == mainIndex && overStack == index) ? Color.blackWhite.opacity(0.15) : .clear)
                 .clipShape(RoundedCornersShape(radius: ListMetrics.rowCornerRadius, corners: index == devices.count - 1 ? [.bottomLeft, .bottomRight] : (index == 0 ? [.topLeft, .topRight] : [])))
@@ -922,6 +731,11 @@ struct nearcastView: View {
         .offset(y: 2.5)
     }
 
+    /// Another Mac's devices are named, hidden and blocked there.
+    private func menu(for device: Device) -> DeviceMenu {
+        return DeviceMenu(device: device, isPinned: pinnedList.contains(device.target),
+                          setAlerts: { alertList = $0 }, setPinned: { pinnedList = $0 }, copyName: copied.copyName)
+    }
 }
 
 func openAboutPanel() {
@@ -973,34 +787,4 @@ func findNSSplitVIew(view: NSView?) -> NSSplitView? {
         }
     }
     return nil
-}
-
-/// The menu behind a device's eye button: hide it (kept at the bottom of the list) or block it
-/// (ignored everywhere).
-enum HideMenu {
-    enum Choice: Int { case hide = 1, block }
-
-    /// Opens the menu under the pointer; nil if it is closed without a choice.
-    static func choose(for device: Device) -> Choice? {
-        let menu = NSMenu()
-        menu.autoenablesItems = false
-        let target = Target()
-        func add(_ choice: Choice, _ title: String, _ detail: String) {
-            let item = NSMenuItem(title: title, action: #selector(Target.pick(_:)), keyEquivalent: "")
-            item.target = target
-            item.tag = choice.rawValue
-            if #available(macOS 14.4, *) { item.subtitle = detail } else { item.toolTip = detail }
-            menu.addItem(item)
-        }
-        add(.hide, "Hide".local, "Kept at the bottom of this menu".local)
-        add(.block, "Block".local, "Ignored everywhere. Show it again in Settings › Devices".local)
-        // Returns once the menu is closed, after the action
-        menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
-        return target.choice
-    }
-
-    private final class Target: NSObject {
-        var choice: Choice?
-        @objc func pick(_ item: NSMenuItem) { choice = Choice(rawValue: item.tag) }
-    }
 }

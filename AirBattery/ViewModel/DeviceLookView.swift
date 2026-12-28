@@ -179,15 +179,17 @@ final class DeviceLookWindow: NSObject, NSWindowDelegate {
     }
 }
 
-/// Right-click on a device of the menu: its name and icon, then the buttons shown on hover.
+/// The actions on a device of the menu: right-click, or the "…" button shown on hover.
 struct DeviceMenu: View {
     let device: Device
     let isPinned: Bool
     let setAlerts: ([btAlert]) -> Void
     let setPinned: ([DeviceRef]) -> Void
     let copyName: (Device) -> Void
+    /// Hidden: kept at the bottom of the menu. Blocked: ignored everywhere.
+    enum Removal { case hide, block }
     /// Nil for the other Macs' devices.
-    var hide: ((Device) -> Void)?
+    var remove: ((Device, Removal) -> Void)?
 
     private var isThisMac: Bool { return device.deviceID == DeviceOrder.macID && device.isRemote != true }
 
@@ -201,7 +203,67 @@ struct DeviceMenu: View {
             if !isThisMac { Button((isPinned ? "Unpin" : "Pin").local) { setPinned(togglePin(device)) } }
         }
         Button("Copy Name".local) { copyName(device) }
-        if let hide = hide, !isThisMac { Button("Hide".local) { hide(device) } }
+        if let remove = remove, !isThisMac {
+            Divider()
+            item("Hide", detail: "Kept at the bottom of this menu") { remove(device, .hide) }
+            item("Block", detail: "Ignored everywhere. Show it again in Settings › Devices") { remove(device, .block) }
+        }
+    }
+
+    /// macOS shows the second text as a subtitle, or leaves it out on older versions.
+    private func item(_ title: String, detail: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Text(title.local)
+            Text(detail.local)
+        }
+    }
+}
+
+/// The end of a device's row in the menu. On hover, its last reading (for this Mac, the time left)
+/// and the "…" button appear before the level, which doesn't move: the button always has its place.
+struct DeviceRowEnd: View {
+    let device: Device
+    let isHovered: Bool
+    let isCopied: Bool
+    let menu: DeviceMenu
+    @State private var isOverButton = false
+
+    var body: some View {
+        HStack(spacing: 5) {
+            if isHovered || isCopied {
+                Text(isCopied ? "Copied".local : reading)
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundColor(.secondary)
+                    .fixedSize()
+            }
+            Menu { menu } label: {
+                Image(systemName: "ellipsis.circle")
+                    .font(.system(size: 14))
+                    .foregroundColor(isOverButton ? .accentColor : .secondary)
+            }
+            .menuStyle(.borderlessButton)
+            .menuIndicator(.hidden)
+            .frame(width: 20, height: 20)
+            .focusable(false)
+            .onHover { isOverButton = $0 }
+            .opacity(isHovered ? 1 : 0)
+            .accessibilityLabel("Actions for %@".local(device.displayName))
+        }
+        if device.hasBattery {
+            Text("\(device.batteryLevel)%")
+                .foregroundColor((device.batteryLevel <= 10) ? Color.darkMyRed : .primary)
+                .font(.system(size: 11))
+            BatteryView(item: device)
+                .scaleEffect(0.85)
+        }
+    }
+
+    private var reading: String {
+        if device.deviceID == DeviceOrder.macID && device.isRemote != true {
+            return (device.isCharging != 0 ? "Until Full:" : "Until Empty:").local + " " + InternalBattery.status.timeLeft
+        }
+        let time = device.isRemote != true && device.realUpdate != 0 ? device.realUpdate : device.lastUpdate
+        return String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - time) / 60))
     }
 }
 

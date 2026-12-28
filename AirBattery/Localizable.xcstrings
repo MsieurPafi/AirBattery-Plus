@@ -4438,6 +4438,17 @@
           }
         }
       }
+    },
+    "Actions for %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Actions pour %@"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
