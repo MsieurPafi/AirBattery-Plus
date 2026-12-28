@@ -241,7 +241,7 @@ struct DeviceRowEnd: View {
                     .font(.system(size: 14))
                     .foregroundColor(isOverButton ? .accentColor : .secondary)
             }
-            .menuStyle(.borderlessButton)
+            .plainMenu()
             .menuIndicator(.hidden)
             .frame(width: 20, height: 20)
             .focusable(false)
@@ -264,6 +264,13 @@ struct DeviceRowEnd: View {
         }
         let time = device.isRemote != true && device.realUpdate != 0 ? device.realUpdate : device.lastUpdate
         return String(format: "%d mins ago".local, Int((Date().timeIntervalSince1970 - time) / 60))
+    }
+}
+
+private extension View {
+    /// Without a background, and with the label's own color, which macOS 12 leaves out.
+    @ViewBuilder func plainMenu() -> some View {
+        if #available(macOS 13.0, *) { menuStyle(.button).buttonStyle(.plain) } else { menuStyle(.borderlessButton) }
     }
 }
 

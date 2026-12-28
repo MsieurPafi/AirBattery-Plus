@@ -105,7 +105,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
         // 用户点击 Dock 图标时会调用这个方法
         if showOn == "sbar" || showOn == "none" {
-            openSettingPanel()
+            if !DockPresence.shared.showWindows() { openSettingPanel() }
             return false
         }
         if dockWindow.isVisible {
@@ -227,7 +227,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
         deviceName = getMacDeviceName()
         InternalBattery.status = getPowerState()
         
-        if showOn == "dock" || showOn == "both" { NSApp.setActivationPolicy(.regular) }
+        DockPresence.shared.start()
         isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds, .withTimeZone]
         menu.addItem(withTitle:"Settings...".local, action: #selector(openSetting), keyEquivalent: "")
         menu.addItem(withTitle:"About AirBattery Plus".local, action: #selector(openAbout), keyEquivalent: "")
@@ -327,8 +327,6 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             button.action = #selector(togglePopover(_ :))
         }
         statusBarItem.isVisible = !(showOn == "dock" || showOn == "none")
-        NSApp.dockTile.contentView = NSHostingView(rootView: MultiBatteryView())
-        NSApp.dockTile.display()
         if nearCast {
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
                 netcastService.refreshAll()
