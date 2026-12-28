@@ -271,7 +271,9 @@ struct Row<Control: View, Below: View>: View {
     private func detailText(_ detail: String) -> some View {
         var text = AttributedString(detail)
         if let more = more {
-            var link = AttributedString("Learn more".local)
+            // Chinese has no spaces: word joiners keep the link on one line
+            let learnMore = "Learn more".local
+            var link = AttributedString(learnMore.contains(" ") ? learnMore : learnMore.map(String.init).joined(separator: "\u{2060}"))
             link.link = more
             text += " " + link
         }

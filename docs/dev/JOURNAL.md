@@ -2013,3 +2013,9 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **À corriger (proposé) :** « min » de « Actualiser toutes les » est écrit en dur (`SettingsView.swift:188`), à traduire en 分钟 / 分鐘 ; le lien « En savoir plus » peut se couper au milieu (进 / 一步了解), défaut d'aspect seulement.
 - **Non regardé :** widgets, menus déroulants ouverts, bulles d'aide, notifications.
 - **Piège :** les Réglages ont une hauteur fixe ; pour capturer une page entière, l'augmenter dans la copie. Un code Nearcast inventé est refusé : utiliser `Nearcast.newGroupCode()`.
+
+### Suite : beta7 validée, « min » et lien en chinois (2026-12-28)
+
+- **beta7 essayée par Côme** en français et en chinois : tout est bon.
+- **Corrigé**, branche `fix/chinese-details` : « min » traduit (分钟 / 分鐘) ; le lien « En savoir plus » ne se coupe plus au milieu en chinois (caractère invisible U+2060 entre les signes, dans `Interface.swift`). Vérifié en captures dans les deux écritures ; le français ne change pas.
+- **Piège :** les `.xcstrings` du dépôt s'écrivent avec `json.dumps(…, ensure_ascii=False, indent=2)`, séparateurs par défaut. Avec les séparateurs d'Xcode (`" : "`), tout le fichier change.

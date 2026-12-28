@@ -185,7 +185,7 @@ struct NearbilityView: View {
                           more: Guide.accessories, beta: true, isOn: $readBLEDevice)
             }
             Card("Reading".local) {
-                NumberRow(title: "Refresh every".local, detail: "How often batteries are read.".local, unit: "min", value: $updateInterval, range: 1...99)
+                NumberRow(title: "Refresh every".local, detail: "How often batteries are read.".local, unit: "min".local, value: $updateInterval, range: 1...99)
                 if updateDelay != updateInterval {
                     Row(symbol: StateSymbol.problem.name, color: StateSymbol.problem.color, title: "Relaunch AirBattery Plus to apply this change".local)
                 }
