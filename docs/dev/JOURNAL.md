@@ -2040,3 +2040,10 @@ Même branche. Remplace deux points de l'entrée précédente : le retard de « 
 - **Flux :** `appcast.xml` reçoit la 1.16.0, canal normal, signature EdDSA vérifiée sur le DMG retéléchargé. La mise à jour n'est proposée qu'une fois la PR de version fusionnée.
 - **Non testé :** la mise à jour depuis la 1.15.0 par Sparkle.
 - **Prochaine étape :** fusion de la PR de version (accord de Côme), contrôle du flux en ligne, puis site chinois (`feat/chinese-website`).
+
+### Suite : 1.16.0 proposée en mise à jour, site chinois prêt (2026-12-28)
+
+- **PR #104 fusionnée** (`main` @ `f6b9103`) avec l'accord de Côme, `mac-check` vert sur `b833e86`. Flux en ligne identique à `main`, première entrée 1.16.0 (1160), DMG téléchargé depuis l'adresse du flux : somme identique.
+- **Site chinois :** `feat/chinese-website` posée sur ce `main`, sans conflit. Pages anglaise, française et chinoise rendues dans Chrome, `ci-checks.sh` passe.
+- **CI GitHub :** toujours pas de machine `xcode-27` (« The job was not acquired by Runner »), ce ne sont pas des échecs de build. La publication du site utilise une autre machine (`ubuntu-latest`) et a marché ce matin.
+- **Piège :** une capture Chrome prise trop tôt montre une page sans niveaux ni appareils ; ajouter `--virtual-time-budget=5000`.
