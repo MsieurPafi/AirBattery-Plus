@@ -284,6 +284,8 @@ class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUserNotifi
             }
             // Devices already connected are reported too: deviceIsConnected skips the first 10 s
             self.startTime = Date()
+            // Before the sources: some answer at once, from another thread
+            AirBatteryModel.deviceReturned = { Scheduler.shared.reloadWidgetsSoon() }
             IOBluetoothDevice.register(forConnectNotifications: self, selector: #selector(self.deviceIsConnected(notification:fromDevice:)))
             bleBattery.startScan()
             btdBattery.startScan()
@@ -617,7 +619,6 @@ final class Scheduler {
 
     func start() {
         let interval = TimeInterval(60 * max(updateInterval, 1))
-        AirBatteryModel.deviceReturned = { [weak self] in self?.reloadWidgetsSoon() }
         every(300) { batteryAlert() }
         every(60) { bindDeviceSettings() }
         every(interval) {

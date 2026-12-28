@@ -104,8 +104,8 @@ class AirBatteryModel {
     /// widget also compiles this file, without the Bluetooth sources.
     static var pairedAddresses: () -> Set<String>? = { nil }
 
-    /// A device that wasn't listed is again, or for the first time. Set by Scheduler; called with
-    /// a lock held, from any thread.
+    /// A device that wasn't listed is again, or for the first time. Set by the app before
+    /// the first scan; called with a lock held, from any thread.
     static var deviceReturned: () -> Void = {}
 
     private static func stableID(id: String, name: String, type: String, model: String? = nil) -> String? {
